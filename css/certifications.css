@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CERTIFICATIONS SECTION STYLES
+   CERTIFICATIONS SECTION STYLES — GLOBAL NEO-BRUTALIST ALIGNMENT
    Arman Singh — Portfolio
    ========================================================================== */
 
@@ -8,39 +8,39 @@
    ------------------------------------------------------------------------ */
 .certifications-section {
   position: relative;
-  border-top: 1px solid var(--color-border-subtle);
-  background-color: var(--color-bg-primary);
+  border-top: 2px solid var(--on-bg-line);
+  background-color: transparent;
 }
 
 .cert-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-4);
+  gap: var(--space-5);
   margin-top: var(--space-8);
 }
 
 @media (min-width: 768px) {
   .cert-grid {
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-5);
+    gap: var(--space-6);
   }
 }
 
 /* ------------------------------------------------------------------------
-   2. Certification Item Card
+   2. Certification Item Card (Paper & Ink)
    ------------------------------------------------------------------------ */
 .cert-card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background-color: var(--color-bg-surface);
-  border: 1px solid var(--color-border);
+  background-color: var(--white);
+  color: var(--ink);
+  border: var(--border-ink);
   border-radius: var(--radius-md);
-  padding: var(--space-5) var(--space-6);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-6);
   position: relative;
-  transition: 
-    background-color var(--transition-base),
-    border-color var(--transition-base),
+  transition:
     transform var(--transition-base),
     box-shadow var(--transition-base);
 }
@@ -50,35 +50,15 @@
 }
 
 .cert-card:hover {
-  background-color: rgba(15, 22, 38, 0.95);
-  border-color: var(--color-border-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 28px -4px rgba(0, 0, 0, 0.45);
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-card-hover);
 }
 
-/* Technical Certifications Priority Styling */
-.cert-card--technical {
-  border-color: rgba(59, 130, 246, 0.2);
-}
-
-.cert-card--technical:hover {
-  border-color: rgba(59, 130, 246, 0.45);
-  box-shadow: 0 10px 32px -6px rgba(0, 0, 0, 0.5), 0 0 18px rgba(59, 130, 246, 0.08);
-}
-
-/* Additional Non-Technical Certification Styling */
 .cert-card--additional {
-  background-color: rgba(15, 22, 38, 0.5);
-  border-color: var(--color-border-subtle);
-  opacity: 0.92;
+  background-color: var(--paper-alt);
 }
 
-.cert-card--additional:hover {
-  opacity: 1;
-  border-color: var(--color-border);
-}
-
-/* Card Header (Number + Badges) */
+/* Card Header */
 .cert-card-header {
   display: flex;
   align-items: center;
@@ -91,48 +71,40 @@
 .cert-header-left {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-2);
 }
 
 .cert-num {
   font-family: var(--font-mono);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-bold);
-  color: var(--color-accent);
+  color: var(--ink);
+  background-color: var(--lavender);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-full);
+  padding: 0.12rem 0.55rem;
   letter-spacing: var(--letter-spacing-mono);
-}
-
-.cert-card--additional .cert-num {
-  color: var(--color-text-tertiary);
-}
-
-.cert-badges-group {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  flex-wrap: wrap;
 }
 
 .cert-category-badge {
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-bold);
   letter-spacing: 0.06em;
-  padding: 0.15rem 0.5rem;
-  border-radius: var(--radius-xs);
+  padding: 0.18rem 0.6rem;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--ink);
   text-transform: uppercase;
 }
 
 .cert-category-badge--technical {
-  background-color: var(--color-accent-subtle);
-  border: 1px solid var(--color-accent-border);
-  color: var(--color-accent);
+  background-color: var(--yellow);
+  color: var(--ink);
 }
 
 .cert-category-badge--additional {
-  background-color: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--color-border-subtle);
-  color: var(--color-text-tertiary);
+  background-color: var(--white);
+  color: var(--ink);
 }
 
 /* Status / Verified Badge */
@@ -142,51 +114,38 @@
   gap: 5px;
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  font-weight: var(--font-weight-medium);
+  font-weight: var(--font-weight-bold);
   letter-spacing: 0.04em;
-  padding: 0.15rem 0.5rem;
+  padding: 0.2rem 0.65rem;
   border-radius: var(--radius-full);
-  background-color: rgba(16, 185, 129, 0.08);
-  border: 1px solid rgba(16, 185, 129, 0.25);
-  color: #34d399;
+  background-color: var(--mint);
+  border: 2px solid var(--ink);
+  color: var(--ink);
 }
 
 .cert-status-badge--proctored {
-  background-color: rgba(59, 130, 246, 0.08);
-  border-color: rgba(59, 130, 246, 0.25);
-  color: #60a5fa;
+  background-color: var(--pink);
+  color: var(--ink);
 }
 
 .cert-status-badge--course {
-  background-color: rgba(255, 255, 255, 0.03);
-  border-color: var(--color-border-subtle);
-  color: var(--color-text-tertiary);
+  background-color: var(--white);
+  color: var(--ink);
 }
 
 .cert-status-dot {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background-color: #10b981;
-  box-shadow: 0 0 6px rgba(16, 185, 129, 0.6);
-}
-
-.cert-status-badge--proctored .cert-status-dot {
-  background-color: #3b82f6;
-  box-shadow: 0 0 6px rgba(59, 130, 246, 0.6);
-}
-
-.cert-status-badge--course .cert-status-dot {
-  background-color: var(--color-text-tertiary);
-  box-shadow: none;
+  background-color: var(--ink);
 }
 
 /* Card Title */
 .cert-title {
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-size: var(--font-size-md);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-text-primary);
+  font-weight: var(--font-weight-regular);
+  color: var(--ink);
   letter-spacing: -0.01em;
   line-height: var(--line-height-snug);
   margin-bottom: var(--space-2);
@@ -196,7 +155,8 @@
 .cert-issuer-line {
   font-family: var(--font-sans);
   font-size: var(--font-size-xs);
-  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-bold);
+  color: var(--primary);
   margin-bottom: var(--space-3);
   display: flex;
   align-items: center;
@@ -205,8 +165,9 @@
 }
 
 .cert-partner-tag {
-  color: var(--color-text-tertiary);
-  font-size: 0.72rem;
+  color: var(--ink-muted);
+  font-size: 0.74rem;
+  font-weight: var(--font-weight-medium);
 }
 
 /* Credential ID row */
@@ -217,61 +178,64 @@
   margin-bottom: var(--space-4);
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: var(--color-text-tertiary);
-  background-color: rgba(9, 13, 22, 0.6);
-  padding: 0.3rem 0.6rem;
+  color: var(--ink);
+  background-color: var(--paper-alt);
+  padding: 0.35rem 0.7rem;
   border-radius: var(--radius-sm);
-  border: 1px dashed rgba(255, 255, 255, 0.08);
+  border: 2px dashed var(--ink);
   width: fit-content;
   max-width: 100%;
 }
 
 .cert-id-label {
-  color: var(--color-text-tertiary);
+  color: var(--ink-muted);
+  font-weight: var(--font-weight-bold);
 }
 
 .cert-id-value {
-  color: var(--color-accent-hover);
+  color: var(--primary-dark);
+  font-weight: var(--font-weight-bold);
   letter-spacing: 0.03em;
   word-break: break-all;
 }
 
 .cert-copy-id-btn {
-  background: transparent;
-  border: none;
+  background: var(--white);
+  border: 1.5px solid var(--ink);
   cursor: pointer;
-  color: var(--color-text-tertiary);
+  color: var(--ink);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 2px 4px;
-  border-radius: var(--radius-xs);
-  transition: color var(--transition-fast), background-color var(--transition-fast);
+  padding: 3px 5px;
+  border-radius: var(--radius-full);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .cert-copy-id-btn:hover {
-  color: var(--color-accent);
-  background-color: var(--color-accent-subtle);
+  background-color: var(--yellow);
+  transform: translate(-1px, -1px);
 }
 
 .cert-copy-id-btn.is-copied {
-  color: #34d399;
+  background-color: var(--mint);
 }
 
-/* Card Footer Meta (Issuer + Date + View Button) */
+/* Card Footer Meta */
 .cert-footer-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding-top: var(--space-3);
-  border-top: 1px solid var(--color-border-subtle);
+  border-top: 2px solid rgba(16, 16, 32, 0.16);
   font-family: var(--font-mono);
   font-size: var(--font-size-xs);
   gap: var(--space-3);
 }
 
 .cert-date {
-  color: var(--color-text-tertiary);
+  color: var(--ink-muted);
+  font-weight: var(--font-weight-bold);
   letter-spacing: 0.02em;
 }
 
@@ -281,44 +245,38 @@
   gap: 6px;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-accent);
-  background-color: var(--color-accent-subtle);
-  border: 1px solid var(--color-accent-border);
-  padding: 0.35rem 0.75rem;
-  border-radius: var(--radius-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--ink);
+  background-color: var(--orange);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-full);
   cursor: pointer;
-  transition: 
+  transition:
     background-color var(--transition-fast),
-    border-color var(--transition-fast),
-    color var(--transition-fast),
-    transform var(--transition-fast);
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .cert-view-btn:hover {
-  background-color: rgba(59, 130, 246, 0.2);
-  border-color: var(--color-accent);
-  color: #fff;
-  transform: translateY(-1px);
+  background-color: var(--yellow);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--ink);
 }
 
-.cert-view-btn svg {
-  transition: transform var(--transition-fast);
-}
-
-.cert-view-btn:hover svg {
-  transform: scale(1.15);
+.cert-view-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 
 /* ------------------------------------------------------------------------
-   3. Certificate Viewer Modal
+   3. Certificate Viewer Modal (Neo-Brutalist Paper & Ink)
    ------------------------------------------------------------------------ */
 .cert-modal-backdrop {
   position: fixed;
   inset: 0;
-  background-color: rgba(5, 8, 15, 0.88);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background-color: var(--color-modal-backdrop);
   z-index: var(--z-modal);
   display: flex;
   align-items: center;
@@ -326,7 +284,7 @@
   padding: var(--space-4);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity var(--transition-smooth);
 }
 
 .cert-modal-backdrop.is-active {
@@ -335,20 +293,19 @@
 }
 
 .cert-modal-dialog {
-  background-color: var(--color-bg-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
+  background-color: var(--white);
+  color: var(--ink);
+  border: var(--border-ink-thick);
+  border-radius: var(--radius-md);
   width: 100%;
   max-width: 860px;
   max-height: 90vh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 
-    0 24px 60px -12px rgba(0, 0, 0, 0.8),
-    0 0 35px rgba(59, 130, 246, 0.08);
+  box-shadow: 10px 10px 0 var(--ink);
   transform: scale(0.96) translateY(8px);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform var(--transition-smooth);
 }
 
 .cert-modal-backdrop.is-active .cert-modal-dialog {
@@ -360,8 +317,8 @@
   align-items: flex-start;
   justify-content: space-between;
   padding: var(--space-5) var(--space-6);
-  border-bottom: 1px solid var(--color-border-subtle);
-  background-color: rgba(15, 22, 38, 0.7);
+  border-bottom: var(--border-ink);
+  background-color: var(--yellow);
   gap: var(--space-4);
 }
 
@@ -380,8 +337,8 @@
 .cert-modal-issuer {
   font-family: var(--font-mono);
   font-size: var(--font-size-xs);
-  color: var(--color-accent);
-  font-weight: var(--font-weight-medium);
+  color: var(--primary-dark);
+  font-weight: var(--font-weight-bold);
 }
 
 .cert-verified-pill {
@@ -390,25 +347,25 @@
   gap: 5px;
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  color: #34d399;
-  background-color: rgba(16, 185, 129, 0.1);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  padding: 0.15rem 0.5rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--ink);
+  background-color: var(--mint);
+  border: 2px solid var(--ink);
+  padding: 0.15rem 0.6rem;
   border-radius: var(--radius-full);
 }
 
 .cert-verified-dot {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background-color: #10b981;
+  background-color: var(--ink);
 }
 
 .cert-modal-title {
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-text-primary);
+  color: var(--ink);
   line-height: var(--line-height-tight);
   margin-bottom: var(--space-2);
 }
@@ -419,7 +376,8 @@
   gap: var(--space-4);
   font-family: var(--font-mono);
   font-size: var(--font-size-xs);
-  color: var(--color-text-tertiary);
+  font-weight: var(--font-weight-semibold);
+  color: var(--ink-muted);
   flex-wrap: wrap;
 }
 
@@ -427,31 +385,28 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--color-accent-hover);
+  color: var(--primary-dark);
 }
 
 .cert-modal-close {
-  background: transparent;
-  border: 1px solid transparent;
-  color: var(--color-text-tertiary);
-  width: 36px;
-  height: 36px;
+  background: var(--white);
+  border: var(--border-ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  color: var(--ink);
+  width: 38px;
+  height: 38px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-full);
   cursor: pointer;
-  transition: 
-    background-color var(--transition-fast),
-    border-color var(--transition-fast),
-    color var(--transition-fast);
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
   flex-shrink: 0;
 }
 
 .cert-modal-close:hover {
-  background-color: rgba(255, 255, 255, 0.05);
-  border-color: var(--color-border);
-  color: var(--color-text-primary);
+  background-color: var(--pink);
+  transform: translate(-1px, -1px);
 }
 
 .cert-modal-body {
@@ -465,11 +420,11 @@
 
 .cert-modal-img-container {
   width: 100%;
-  background-color: #060911;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  background-color: var(--paper-alt);
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
   overflow: hidden;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.6);
+  box-shadow: 4px 4px 0 var(--ink);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -485,12 +440,12 @@
 .cert-modal-description {
   font-family: var(--font-sans);
   font-size: var(--font-size-sm);
-  color: var(--color-text-secondary);
+  color: var(--ink);
   line-height: var(--line-height-relaxed);
-  background-color: rgba(15, 22, 38, 0.4);
-  padding: var(--space-3) var(--space-4);
+  background-color: var(--paper-alt);
+  padding: var(--space-4);
   border-radius: var(--radius-sm);
-  border-left: 2px solid var(--color-accent);
+  border: 2px solid var(--ink);
 }
 
 .cert-modal-footer {
@@ -498,8 +453,8 @@
   align-items: center;
   justify-content: space-between;
   padding: var(--space-4) var(--space-6);
-  border-top: 1px solid var(--color-border-subtle);
-  background-color: rgba(15, 22, 38, 0.5);
+  border-top: var(--border-ink);
+  background-color: var(--paper-alt);
   gap: var(--space-4);
 }
 
@@ -521,24 +476,15 @@
 .certifications-reveal {
   opacity: 0;
   transform: translateY(18px);
-  transition: 
-    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    opacity 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .certifications-reveal.is-revealed {
   opacity: 1;
   transform: translateY(0);
 }
-
-/* Stagger delays across the 7 cards */
-.cert-grid .cert-card:nth-child(1) { transition-delay: 0.04s; }
-.cert-grid .cert-card:nth-child(2) { transition-delay: 0.08s; }
-.cert-grid .cert-card:nth-child(3) { transition-delay: 0.12s; }
-.cert-grid .cert-card:nth-child(4) { transition-delay: 0.16s; }
-.cert-grid .cert-card:nth-child(5) { transition-delay: 0.20s; }
-.cert-grid .cert-card:nth-child(6) { transition-delay: 0.24s; }
-.cert-grid .cert-card:nth-child(7) { transition-delay: 0.28s; }
 
 @media (prefers-reduced-motion: reduce) {
   .certifications-reveal {
@@ -572,10 +518,7 @@
     max-height: 94vh;
   }
 
-  .cert-modal-header {
-    padding: var(--space-4);
-  }
-
+  .cert-modal-header,
   .cert-modal-body {
     padding: var(--space-4);
   }

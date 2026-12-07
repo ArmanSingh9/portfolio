@@ -1,104 +1,133 @@
 /* ==========================================================================
-   NAVBAR & RESPONSIVE NAVIGATION
-   Arman Singh — Portfolio Visual Foundation
+   FLOATING CAPSULE NAVBAR & MOBILE NAVIGATION — NEO-BRUTALIST
+   Arman Singh — Portfolio
    ========================================================================== */
 
 /* ------------------------------------------------------------------------
-   1. Site Header & Container
+   1. Floating Capsule Container & Entrance Animation
    ------------------------------------------------------------------------ */
-.site-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  width: 100%;
-  height: var(--header-height);
-  z-index: var(--z-header);
-  background-color: transparent;
-  border-bottom: 1px solid transparent;
-  transition: 
-    background-color var(--transition-base),
-    border-color var(--transition-base),
-    backdrop-filter var(--transition-base),
-    box-shadow var(--transition-base);
+@keyframes navCapsuleEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(-50%, -22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+  }
 }
 
-/* Scrolled state: applied via JavaScript on scroll > 20px */
+.site-header {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  transform: translate3d(-50%, 0, 0);
+  width: calc(100vw - 24px);
+  max-width: 1120px;
+  z-index: var(--z-header);
+  background-color: var(--white);
+  color: var(--ink);
+  border: var(--border-ink);
+  border-radius: var(--radius-full);
+  box-shadow: 5px 5px 0 var(--ink);
+  animation: navCapsuleEnter 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition:
+    top var(--transition-base),
+    padding var(--transition-base),
+    box-shadow var(--transition-base),
+    background-color var(--transition-base);
+}
+
+@media (min-width: 960px) {
+  .site-header {
+    width: max-content;
+    max-width: calc(100vw - 32px);
+  }
+}
+
+/* Slightly compact capsule after scrolling */
 .site-header--scrolled {
-  background-color: rgba(9, 13, 22, 0.88);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border-bottom-color: var(--color-border);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  top: 12px;
+  box-shadow: 4px 4px 0 var(--ink);
 }
 
 .navbar {
-  height: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-4);
+  gap: 8px;
+  padding: 7px 9px 7px 16px;
+  transition: padding var(--transition-base), gap var(--transition-base);
 }
 
-/* ------------------------------------------------------------------------
-   2. Brand Identity
-   ------------------------------------------------------------------------ */
-.nav-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-  text-decoration: none;
-  color: var(--color-text-primary);
-  font-weight: var(--font-weight-bold);
-  font-size: var(--font-size-md);
-  letter-spacing: var(--letter-spacing-tight);
-  white-space: nowrap;
-  flex-shrink: 0;
+.site-header--scrolled .navbar {
+  padding: 5px 8px 5px 14px;
 }
 
-.nav-brand:hover {
-  color: #ffffff;
-}
+@media (min-width: 960px) {
+  .navbar {
+    justify-content: center;
+    gap: 10px;
+    padding: 8px 10px 8px 18px;
+  }
 
-.nav-brand-name {
-  color: var(--color-text-primary);
-  transition: color var(--transition-fast);
-}
-
-.nav-brand:hover .nav-brand-name {
-  color: var(--color-accent);
-}
-
-.nav-brand-tag {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-regular);
-  color: var(--color-text-tertiary);
-  padding: 0.125rem 0.375rem;
-  background-color: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-xs);
-  display: none; /* revealed on tablet/desktop */
-}
-
-@media (min-width: 640px) {
-  .nav-brand-tag {
-    display: inline-block;
+  .site-header--scrolled .navbar {
+    gap: 8px;
+    padding: 6px 9px 6px 16px;
   }
 }
 
 /* ------------------------------------------------------------------------
-   3. Desktop Navigation Menu
+   2. Bold Typographic Logo ("as.")
    ------------------------------------------------------------------------ */
-.nav-menu {
-  display: none; /* hidden on mobile/small screens, handled via mobile drawer */
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  padding-right: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.nav-brand-mark {
+  display: inline-flex;
+  align-items: baseline;
+  color: var(--ink);
+}
+
+.nav-brand-dot {
+  color: var(--orange);
+  -webkit-text-stroke: 1px var(--ink);
+  margin-left: 1px;
+}
+
+.nav-brand:hover .nav-brand-mark {
+  color: var(--primary);
+}
+
+/* ------------------------------------------------------------------------
+   3. Desktop Navigation Links (Playful Underline + Active Pill)
+   ------------------------------------------------------------------------ */
+.nav-menu-wrapper {
+  display: none;
 }
 
 @media (min-width: 960px) {
+  .nav-menu-wrapper {
+    display: block;
+  }
+
   .nav-menu {
     display: flex;
     align-items: center;
-    gap: var(--space-1);
+    gap: 2px;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -109,112 +138,255 @@
   }
 
   .nav-link {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    padding: var(--space-2) var(--space-3);
-    font-size: var(--font-size-sm);
-    font-weight: var(--font-weight-medium);
-    color: var(--color-text-secondary);
+    padding: 0.42rem 0.72rem;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--ink);
     text-decoration: none;
-    position: relative;
-    border-radius: var(--radius-xs);
-    transition: 
+    border-radius: var(--radius-full);
+    border: 2px solid transparent;
+    white-space: nowrap;
+    transition:
       color var(--transition-fast),
-      background-color var(--transition-fast);
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+
+  /* Playful underline on hover */
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.72rem;
+    right: 0.72rem;
+    bottom: 0.24rem;
+    height: 2.5px;
+    background-color: var(--orange);
+    border-radius: var(--radius-full);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   .nav-link:hover {
-    color: var(--color-text-primary);
-    background-color: rgba(255, 255, 255, 0.04);
+    background-color: var(--paper-alt);
   }
 
-  /* Active state on desktop */
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+
   .nav-link.is-active {
-    color: var(--color-text-primary);
-    font-weight: var(--font-weight-semibold);
+    background-color: var(--yellow);
+    color: var(--ink);
+    border-color: var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
   }
 
   .nav-link.is-active::after {
-    content: "";
-    position: absolute;
-    bottom: -4px;
-    left: var(--space-3);
-    right: var(--space-3);
-    height: 2px;
-    background-color: var(--color-accent);
-    border-radius: var(--radius-full);
+    display: none;
+  }
+}
+
+@media (min-width: 1180px) {
+  .nav-link {
+    padding: 0.44rem 0.85rem;
+    font-size: 0.92rem;
+  }
+
+  .nav-link::after {
+    left: 0.85rem;
+    right: 0.85rem;
   }
 }
 
 /* ------------------------------------------------------------------------
-   4. Right Actions (Resume Button & Hamburger)
+   4. Right Actions: Resume Icon (with Tooltip), 3 Theme Dots, Say Hi CTA
    ------------------------------------------------------------------------ */
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: 8px;
   flex-shrink: 0;
 }
 
-/* Resume CTA */
+/* Compact Resume Icon Button with Neo-Brutalist Tooltip */
 .nav-resume-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  font-family: var(--font-sans);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: 0.02em;
-  padding: 0.5rem 0.9375rem;
-  border-radius: var(--radius-sm);
-  background-color: transparent;
-  color: var(--color-text-primary);
-  border: 1px solid var(--color-border);
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  background-color: var(--white);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
   text-decoration: none;
-  transition: 
+  flex-shrink: 0;
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+  transition:
     background-color var(--transition-fast),
-    border-color var(--transition-fast),
-    color var(--transition-fast),
+    transform var(--transition-fast),
     box-shadow var(--transition-fast);
 }
 
 .nav-resume-btn:hover {
-  background-color: rgba(255, 255, 255, 0.05);
-  border-color: var(--color-accent-border);
-  color: #ffffff;
+  background-color: var(--mint);
+  transform: translate3d(calc(var(--mag-x, 0px) - 2px), calc(var(--mag-y, 0px) - 2px), 0);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.nav-resume-btn:active {
+  transform: translate3d(2px, 2px, 0);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 
 .nav-resume-btn svg {
-  width: 14px;
-  height: 14px;
+  width: 15px;
+  height: 15px;
   stroke: currentColor;
-  transition: transform var(--transition-fast);
 }
 
-.nav-resume-btn:hover svg {
-  transform: translateY(-1px);
+/* Tooltip (Desktop hover & keyboard focus) */
+@media (min-width: 960px) {
+  .nav-resume-btn::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translate3d(-50%, -4px, 0);
+    padding: 0.3rem 0.65rem;
+    background-color: var(--ink);
+    color: var(--white);
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--orange);
+    border-radius: var(--radius-full);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: var(--font-weight-bold);
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity var(--transition-fast),
+      transform var(--transition-fast),
+      visibility var(--transition-fast);
+  }
+
+  .nav-resume-btn:hover::after,
+  .nav-resume-btn:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Three Circular Colour Theme Selector Buttons */
+.nav-theme-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  border-left: 2px solid var(--ink);
+}
+
+.nav-theme-group--drawer {
+  padding: 0;
+  border-left: none;
+  gap: 8px;
+}
+
+.nav-theme-dot {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--ink);
+  background: linear-gradient(135deg, var(--swatch-a) 50%, var(--swatch-b) 50%);
+  cursor: pointer;
+  flex-shrink: 0;
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.nav-theme-dot:hover {
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0) scale(1.18) rotate(14deg);
+}
+
+.nav-theme-dot.is-active {
+  box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--ink);
+}
+
+/* Black Pill CTA ("Say Hi") — Desktop */
+.nav-cta-btn {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .nav-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1.1rem;
+    border-radius: var(--radius-full);
+    background-color: var(--ink);
+    color: var(--white);
+    border: 2px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--orange);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-bold);
+    white-space: nowrap;
+    flex-shrink: 0;
+    transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+    transition:
+      background-color var(--transition-fast),
+      transform var(--transition-fast),
+      box-shadow var(--transition-fast);
+  }
+
+  .nav-cta-btn:hover {
+    background-color: var(--primary);
+    color: var(--white);
+    transform: translate3d(calc(var(--mag-x, 0px) - 2px), calc(var(--mag-y, 0px) - 2px), 0);
+    box-shadow: 5px 5px 0 var(--orange);
+  }
+
+  .nav-cta-btn:active {
+    transform: translate3d(2px, 2px, 0);
+    box-shadow: 1px 1px 0 var(--orange);
+  }
 }
 
 /* ------------------------------------------------------------------------
-   5. Mobile Hamburger Button
+   5. Mobile Hamburger Button (< 960px)
    ------------------------------------------------------------------------ */
 .nav-toggle {
   display: inline-flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 5px;
-  width: 40px;
-  height: 40px;
+  gap: 4.5px;
+  width: 36px;
+  height: 36px;
   padding: 0;
-  border-radius: var(--radius-sm);
-  background-color: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--color-border);
-  color: var(--color-text-primary);
+  border-radius: var(--radius-full);
+  background-color: var(--yellow);
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  color: var(--ink);
   cursor: pointer;
-  transition: 
+  flex-shrink: 0;
+  transition:
     background-color var(--transition-fast),
-    border-color var(--transition-fast);
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 @media (min-width: 960px) {
@@ -224,21 +396,26 @@
 }
 
 .nav-toggle:hover {
-  background-color: rgba(255, 255, 255, 0.08);
-  border-color: var(--color-border-hover);
+  background-color: var(--orange);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.nav-toggle:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--ink);
 }
 
 .nav-toggle-bar {
-  width: 18px;
-  height: 1.5px;
-  background-color: var(--color-text-primary);
+  width: 16px;
+  height: 2px;
+  background-color: var(--ink);
   border-radius: var(--radius-full);
-  transition: 
+  transition:
     transform var(--transition-smooth),
     opacity var(--transition-fast);
 }
 
-/* Hamburger active transformation */
 .nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) {
   transform: translateY(6.5px) rotate(45deg);
 }
@@ -251,20 +428,55 @@
   transform: translateY(-6.5px) rotate(-45deg);
 }
 
+/* Ultra-compact adjustment at 320px */
+@media (max-width: 374px) {
+  .site-header {
+    width: calc(100vw - 16px);
+    top: 12px;
+  }
+
+  .navbar {
+    gap: 6px;
+    padding: 6px 8px 6px 12px;
+  }
+
+  .nav-brand {
+    font-size: 1.2rem;
+  }
+
+  .nav-actions {
+    gap: 6px;
+  }
+
+  .nav-theme-group {
+    gap: 5px;
+    padding: 0 6px;
+  }
+
+  .nav-theme-dot {
+    width: 17px;
+    height: 17px;
+  }
+
+  .nav-resume-btn,
+  .nav-toggle {
+    width: 32px;
+    height: 32px;
+  }
+}
+
 /* ------------------------------------------------------------------------
-   6. Polished Mobile Menu Drawer / Overlay
+   6. Mobile Navigation Drawer & Backdrop Overlay
    ------------------------------------------------------------------------ */
 .mobile-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(4, 7, 12, 0.7);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background-color: rgba(16, 16, 32, 0.7);
   z-index: var(--z-mobile-menu);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: 
+  transition:
     opacity var(--transition-smooth),
     visibility var(--transition-smooth);
 }
@@ -280,19 +492,20 @@
   top: 0;
   right: 0;
   bottom: 0;
-  width: min(82vw, 360px);
-  background-color: var(--color-bg-surface);
-  border-left: 1px solid var(--color-border);
+  width: min(86vw, 360px);
+  background-color: var(--white);
+  color: var(--ink);
+  border-left: var(--border-ink-thick);
   z-index: calc(var(--z-mobile-menu) + 1);
   display: flex;
   flex-direction: column;
-  padding: var(--space-6) var(--space-6);
+  padding: var(--space-5);
   transform: translateX(100%);
   visibility: hidden;
-  transition: 
+  transition:
     transform var(--transition-smooth),
     visibility var(--transition-smooth);
-  box-shadow: var(--shadow-lg);
+  box-shadow: -8px 0 0 var(--ink);
   overflow-y: auto;
 }
 
@@ -305,45 +518,39 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: var(--space-6);
-  border-bottom: 1px solid var(--color-border-subtle);
-  margin-bottom: var(--space-6);
-}
-
-.mobile-drawer-title {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-xs);
-  color: var(--color-text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
+  padding-bottom: var(--space-4);
+  border-bottom: 2.5px solid var(--ink);
+  margin-bottom: var(--space-4);
 }
 
 .mobile-header-actions {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
 }
 
 .mobile-close-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius-xs);
-  border: 1px solid var(--color-border);
-  color: var(--color-text-secondary);
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--ink);
+  background-color: var(--white);
+  box-shadow: 2px 2px 0 var(--ink);
+  color: var(--ink);
   cursor: pointer;
-  transition: 
-    color var(--transition-fast),
+  transition:
     background-color var(--transition-fast),
-    border-color var(--transition-fast);
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .mobile-close-btn:hover {
-  color: var(--color-text-primary);
-  border-color: var(--color-border-hover);
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: var(--pink);
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--ink);
 }
 
 .mobile-nav-list {
@@ -360,53 +567,66 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-3) var(--space-4);
+  min-height: 48px;
+  padding: 0.75rem 1.1rem;
   font-size: var(--font-size-base);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-bold);
+  color: var(--ink);
   text-decoration: none;
-  border-radius: var(--radius-sm);
-  border: 1px solid transparent;
-  transition: 
-    color var(--transition-fast),
+  border-radius: var(--radius-full);
+  border: 2px solid transparent;
+  transition:
     background-color var(--transition-fast),
-    border-color var(--transition-fast);
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 .mobile-nav-link:hover {
-  color: var(--color-text-primary);
-  background-color: var(--color-bg-surface-elevated);
-  border-color: var(--color-border-subtle);
+  background-color: var(--paper-alt);
+  border-color: var(--ink);
 }
 
 .mobile-nav-link.is-active {
-  color: var(--color-accent);
-  background-color: var(--color-accent-subtle);
-  border-color: var(--color-accent-border);
-  font-weight: var(--font-weight-semibold);
+  color: var(--ink);
+  background-color: var(--yellow);
+  border-color: var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
 }
 
 .mobile-nav-arrow {
   font-family: var(--font-mono);
   font-size: var(--font-size-sm);
-  color: var(--color-text-tertiary);
-  transition: transform var(--transition-fast), color var(--transition-fast);
+  color: var(--ink);
+  transition: transform var(--transition-fast);
 }
 
 .mobile-nav-link:hover .mobile-nav-arrow {
-  color: var(--color-accent);
-  transform: translateX(3px);
+  transform: translateX(4px);
 }
 
 .mobile-drawer-footer {
-  padding-top: var(--space-6);
-  border-top: 1px solid var(--color-border-subtle);
-  margin-top: auto;
+  padding-top: var(--space-5);
+  border-top: 2.5px solid var(--ink);
+  margin-top: var(--space-4);
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
+  gap: var(--space-3);
 }
 
+.mobile-sayhi-btn,
 .mobile-resume-btn {
   width: 100%;
+  justify-content: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header {
+    animation: none !important;
+  }
+
+  .js-magnetic,
+  .nav-theme-dot:hover {
+    transform: none !important;
+  }
 }

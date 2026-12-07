@@ -1,276 +1,244 @@
 /* ==========================================================================
-   GLOBAL DESIGN SYSTEM & THEME TOKENS
-   Arman Singh — Portfolio Visual Foundation
-   Full Dual-Theme Architecture (Dark Mode & Light Mode)
+   GLOBAL DESIGN SYSTEM & NEO-BRUTALIST TOKENS
+   Arman Singh — Portfolio
+   Default Palette: Electric Blue + Paper & Ink Neo-Brutalism
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   1. SHARED DESIGN TOKENS (Typography, Spacing, Transitions, Radii)
-   -------------------------------------------------------------------------- */
 :root {
-  /* Typography System */
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace;
+  /* ------------------------------------------------------------------------
+     1. Core Neo-Brutalist Palette
+     ------------------------------------------------------------------------ */
+  --primary: #3030F5;
+  --primary-dark: #1717B8;
+  --primary-light: #5151FF;
+  --yellow: #FFE45C;
+  --orange: #FF652F;
+  --pink: #FF91C8;
+  --mint: #69F5C7;
+  --white: #F8F6FF;
+  --ink: #101020;
+  --lavender: #C9B8FF;
 
-  /* Font Sizes */
-  --font-size-xs: 0.75rem;              /* 12px: metadata, tags */
-  --font-size-sm: 0.875rem;             /* 14px: navigation, secondary buttons, fine copy */
-  --font-size-base: 1rem;               /* 16px: default body text */
-  --font-size-md: 1.125rem;             /* 18px: lead text, card titles */
-  --font-size-lg: 1.25rem;              /* 20px: subsection headings */
-  --font-size-xl: 1.5rem;               /* 24px: group headings */
-  --font-size-2xl: 2rem;                /* 32px: large section titles */
-  --font-size-3xl: clamp(2rem, 3.5vw, 2.75rem);   /* Fluid major section headings */
-  --font-size-hero: clamp(2.75rem, 6vw, 4.5rem);  /* Fluid hero statement */
+  /* Supporting Accessible Ink Shades */
+  --ink-muted: #3B385C;
+  --ink-subtle: #524F75;
+  --paper-alt: #EFEAFF;
+  --on-bg-muted: rgba(248, 246, 255, 0.90);
+  --on-bg-line: rgba(248, 246, 255, 0.35);
+
+  /* ------------------------------------------------------------------------
+     2. Typography System
+     ------------------------------------------------------------------------ */
+  --font-display: 'Archivo Black', 'Arial Black', Impact, system-ui, sans-serif;
+  --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'SF Mono', Consolas, monospace;
+  --font-hand: 'Caveat', cursive;
+
+  /* Fluid Type Scale */
+  --font-size-xs: 0.75rem;      /* 12px */
+  --font-size-sm: 0.875rem;     /* 14px */
+  --font-size-base: 1.0625rem;  /* 17px body */
+  --font-size-md: 1.125rem;     /* 18px */
+  --font-size-lg: 1.25rem;      /* 20px */
+  --font-size-xl: clamp(1.35rem, 2.2vw, 1.85rem);
+  --font-size-2xl: clamp(1.65rem, 3vw, 2.35rem);
+
+  /* Section Headings: Mobile 36px-52px -> Desktop 60px-90px */
+  --font-size-section: clamp(36px, 9.5vw, 52px);
+  --font-size-3xl: var(--font-size-section);
+
+  /* Hero Heading: Mobile 48px-76px -> Tablet 75px-105px -> Desktop 110px-170px */
+  --font-size-hero: clamp(48px, 12vw, 76px);
 
   /* Font Weights */
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
+  --font-weight-black: 900;
 
   /* Line Heights */
-  --line-height-tight: 1.15;
-  --line-height-snug: 1.35;
-  --line-height-base: 1.65;
-  --line-height-relaxed: 1.8;
+  --line-height-display: 0.98;
+  --line-height-tight: 1.08;
+  --line-height-snug: 1.3;
+  --line-height-base: 1.6;
+  --line-height-relaxed: 1.72;
 
   /* Letter Spacing */
-  --letter-spacing-tight: -0.025em;
+  --letter-spacing-display: -0.025em;
+  --letter-spacing-tight: -0.02em;
   --letter-spacing-normal: 0em;
   --letter-spacing-wide: 0.05em;
   --letter-spacing-mono: 0.02em;
 
-  /* Spacing System */
+  /* ------------------------------------------------------------------------
+     3. Spacing & Layout
+     ------------------------------------------------------------------------ */
   --space-1: 0.25rem;   /* 4px */
   --space-2: 0.5rem;    /* 8px */
   --space-3: 0.75rem;   /* 12px */
   --space-4: 1rem;      /* 16px */
   --space-5: 1.25rem;   /* 20px */
   --space-6: 1.5rem;    /* 24px */
+  --space-7: 1.75rem;   /* 28px */
   --space-8: 2rem;      /* 32px */
   --space-10: 2.5rem;   /* 40px */
   --space-12: 3rem;     /* 48px */
+  --space-14: 3.5rem;   /* 56px */
   --space-16: 4rem;     /* 64px */
   --space-20: 5rem;     /* 80px */
   --space-24: 6rem;     /* 96px */
-  --space-32: 8rem;     /* 128px */
 
-  /* Container & Layout */
   --container-max-width: 1200px;
   --container-padding: clamp(1.25rem, 4vw, 2.5rem);
   --section-spacing-y: clamp(4.5rem, 8vw, 7.5rem);
-  --header-height: 72px;
+  --header-height: 78px;
 
-  /* Precision Radii */
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  /* ------------------------------------------------------------------------
+     4. Neo-Brutalist Borders, Radii & Hard Offset Shadows
+     ------------------------------------------------------------------------ */
+  --border-width: 2.5px;
+  --border-width-thick: 3px;
+  --border-ink: var(--border-width) solid var(--ink);
+  --border-ink-thick: var(--border-width-thick) solid var(--ink);
+
+  /* Card Radii: 18px to 32px */
+  --radius-xs: 18px;
+  --radius-sm: 18px;
+  --radius-md: 24px;
+  --radius-lg: 28px;
+  --radius-xl: 32px;
   --radius-full: 9999px;
 
-  /* Transitions & Timings */
-  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-base: 220ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-smooth: 320ms cubic-bezier(0.16, 1, 0.3, 1);
-  --theme-transition: background-color 220ms ease, border-color 220ms ease, color 220ms ease, box-shadow 220ms ease;
+  /* Hard Offset Shadows (Zero Blur) */
+  --shadow-sm: 4px 4px 0 var(--ink);
+  --shadow-btn: 4px 4px 0 var(--ink);
+  --shadow-btn-hover: 7px 7px 0 var(--ink);
+  --shadow-btn-active: 1px 1px 0 var(--ink);
+  --shadow-card: 6px 6px 0 var(--ink);
+  --shadow-card-hover: 9px 9px 0 var(--ink);
+  --shadow-md: 6px 6px 0 var(--ink);
+  --shadow-lg: 8px 8px 0 var(--ink);
 
-  /* Z-Index System */
+  /* Transitions (180ms to 280ms) */
+  --transition-fast: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-base: 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --transition-smooth: 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Z-Index Scale */
   --z-base: 1;
   --z-elevated: 10;
   --z-sticky: 100;
   --z-header: 500;
   --z-mobile-menu: 900;
   --z-modal: 1000;
-}
 
-/* --------------------------------------------------------------------------
-   2. DARK THEME TOKENS (Default / High-End Architectural Developer Aesthetic)
-   -------------------------------------------------------------------------- */
-:root,
-[data-theme="dark"] {
-  color-scheme: dark;
-
-  /* Backgrounds */
-  --color-bg-primary: #090D16;          /* Deep dark slate primary canvas */
-  --color-bg-surface: #0F1626;          /* Surface for cards and panels */
-  --color-bg-surface-elevated: #162035; /* Elevated elements (modals, dropdowns) */
-  --color-bg-surface-hover: #1C2842;    /* Interactive surface hover */
-  --color-bg-subtle: rgba(255, 255, 255, 0.035);
-  --color-bg-subtle-hover: rgba(255, 255, 255, 0.07);
-
-  /* Text & Content */
-  --color-text-primary: #F8FAFC;        /* High-contrast crisp off-white */
-  --color-text-secondary: #94A3B8;      /* Readable slate muted secondary */
-  --color-text-tertiary: #64748B;       /* Low-emphasis meta and structural info */
-  --color-text-muted: #64748B;
-  --color-text-inverse: #090D16;        /* Inverse text for light buttons */
-
-  /* Precision Engineered Accent (Electric Cobalt) */
-  --color-accent: #3B82F6;              /* Primary accent: links, focus, active states */
-  --color-accent-hover: #2563EB;        /* Interactive accent hover */
-  --color-accent-subtle: rgba(59, 130, 246, 0.12); /* Subtle accent tint */
-  --color-accent-border: rgba(59, 130, 246, 0.28); /* Accent outline */
-  --color-accent-glow: rgba(59, 130, 246, 0.20);   /* Controlled micro-glow */
-
-  /* Structural Borders */
-  --color-border: rgba(255, 255, 255, 0.08);        /* Standard card/section border */
-  --color-border-subtle: rgba(255, 255, 255, 0.04); /* Subtle separator */
-  --color-border-hover: rgba(255, 255, 255, 0.18);  /* Card hover outline */
-
-  /* Semantic Status Indicators */
-  --color-status-success: #10B981;      /* Emerald */
-  --color-status-success-bg: rgba(16, 185, 129, 0.12);
-  --color-emerald: #10B981;
-
-  /* Buttons */
-  --color-btn-primary-bg: #3B82F6;
-  --color-btn-primary-text: #FFFFFF;
-  --color-btn-primary-hover-bg: #2563EB;
-  --color-btn-outline-bg: transparent;
-  --color-btn-outline-text: #F8FAFC;
-  --color-btn-outline-border: rgba(255, 255, 255, 0.12);
-  --color-btn-outline-hover-bg: rgba(255, 255, 255, 0.05);
-  --color-btn-outline-hover-border: rgba(255, 255, 255, 0.24);
-
-  /* Card Surfaces & Gradients */
-  --color-card-bg: #0F1626;
-  --color-card-hover-bg: rgba(15, 22, 38, 0.95);
-  --color-card-border: rgba(255, 255, 255, 0.08);
-  --color-card-hover-border: rgba(255, 255, 255, 0.18);
-  --color-card-featured-bg: linear-gradient(180deg, rgba(15, 22, 38, 1) 0%, rgba(11, 16, 28, 1) 100%);
-  --color-card-featured-border: rgba(59, 130, 246, 0.28);
-
-  /* Badges & Tags */
-  --color-tag-bg: rgba(255, 255, 255, 0.03);
-  --color-tag-border: rgba(255, 255, 255, 0.08);
-  --color-tag-text: #94A3B8;
-
-  /* Code / Terminal Technical Surfaces */
-  --color-code-bg: #0A0E18;
-  --color-code-header-bg: #0E1422;
-  --color-code-border: rgba(255, 255, 255, 0.09);
-  --color-code-text: #E2E8F0;
-  --color-watermark: rgba(255, 255, 255, 0.02);
-
-  /* Navbar & Header */
-  --color-nav-bg: transparent;
-  --color-nav-scrolled-bg: rgba(9, 13, 22, 0.88);
-  --color-nav-border: rgba(255, 255, 255, 0.08);
-  --color-nav-scrolled-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
-
-  /* Modals */
-  --color-modal-backdrop: rgba(5, 8, 15, 0.88);
-  --color-modal-bg: #0F1626;
-  --color-modal-header-bg: rgba(15, 22, 38, 0.7);
-  --color-modal-footer-bg: rgba(15, 22, 38, 0.5);
-  --color-modal-border: rgba(255, 255, 255, 0.1);
-
-  /* Footer */
-  --color-footer-bg: #090D16;
-  --color-footer-border: rgba(255, 255, 255, 0.06);
-
-  /* Focus Ring */
-  --color-focus-ring: #3B82F6;
-
-  /* Shadows */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 16px -2px rgba(0, 0, 0, 0.5);
-  --shadow-lg: 0 12px 32px -4px rgba(0, 0, 0, 0.6);
-  --shadow-card: 0 8px 24px -4px rgba(0, 0, 0, 0.45);
-}
-
-/* --------------------------------------------------------------------------
-   3. LIGHT THEME TOKENS (Clean, Editorial, High-Readability Studio Aesthetic)
-   -------------------------------------------------------------------------- */
-[data-theme="light"] {
+  /* ------------------------------------------------------------------------
+     5. Semantic Theme Mappings (Default: Electric Blue Neo-Brutalist)
+     ------------------------------------------------------------------------ */
   color-scheme: light;
 
-  /* Backgrounds: Warm/neutral off-white canvas with clean white cards */
-  --color-bg-primary: #F8FAFC;          /* Slate 50 (clean, comfortable neutral canvas) */
-  --color-bg-surface: #FFFFFF;          /* Pure crisp white card/panel */
-  --color-bg-surface-elevated: #F1F5F9; /* Slate 100 elevated elements & headers */
-  --color-bg-surface-hover: #E2E8F0;    /* Slate 200 interactive surface hover */
-  --color-bg-subtle: rgba(15, 23, 42, 0.04);
-  --color-bg-subtle-hover: rgba(15, 23, 42, 0.07);
+  /* Canvas & Surfaces */
+  --color-bg-primary: var(--primary);
+  --color-bg-deep: var(--primary-dark);
+  --color-bg-highlight: var(--primary-light);
+  --color-bg-surface: var(--white);
+  --color-bg-surface-elevated: var(--paper-alt);
+  --color-bg-surface-hover: var(--lavender);
+  --color-bg-subtle: var(--paper-alt);
+  --color-bg-subtle-hover: var(--lavender);
 
-  /* Text & Content: Meticulously calibrated for WCAG AAA contrast */
-  --color-text-primary: #0F172A;        /* Slate 900 (ultra-readable, 15.8:1 contrast) */
-  --color-text-secondary: #475569;      /* Slate 600 (strong legible body text, 6.2:1) */
-  --color-text-tertiary: #64748B;       /* Slate 500 (metadata/mono, 4.6:1 contrast) */
-  --color-text-muted: #64748B;
-  --color-text-inverse: #FFFFFF;        /* Inverse text for dark/accent buttons */
+  /* Text on Canvas vs Text on Paper Cards */
+  --color-text-on-bg: var(--white);
+  --color-text-on-bg-muted: var(--on-bg-muted);
+  --color-text-primary: var(--ink);
+  --color-text-secondary: var(--ink-muted);
+  --color-text-tertiary: var(--ink-subtle);
+  --color-text-muted: var(--ink-subtle);
+  --color-text-inverse: var(--white);
 
-  /* Precision Engineered Accent: Royal Cobalt (tested 5.1:1+ on light canvas) */
-  --color-accent: #2563EB;              /* Royal Blue 600 (accessible & vibrant) */
-  --color-accent-hover: #1D4ED8;        /* Deep Royal Blue 700 (6.8:1) */
-  --color-accent-subtle: rgba(37, 99, 235, 0.08); /* Subtle blue tint */
-  --color-accent-border: rgba(37, 99, 235, 0.25); /* Accent outline */
-  --color-accent-glow: rgba(37, 99, 235, 0.15);   /* Controlled micro-glow */
+  /* Accents (WCAG AA compliant pairings) */
+  --color-accent: var(--primary);
+  --color-accent-hover: var(--primary-dark);
+  --color-accent-pop: var(--orange);
+  --color-accent-yellow: var(--yellow);
+  --color-accent-pink: var(--pink);
+  --color-accent-mint: var(--mint);
+  --color-accent-lavender: var(--lavender);
+  --color-accent-subtle: var(--paper-alt);
+  --color-accent-border: var(--ink);
 
-  /* Structural Borders: Clean, defined neutral boundaries */
-  --color-border: #E2E8F0;              /* Slate 200 standard card border */
-  --color-border-subtle: #EEF2F6;       /* Slate 150 subtle divider */
-  --color-border-hover: #CBD5E1;        /* Slate 300 hover definition */
+  /* Borders */
+  --color-border: var(--ink);
+  --color-border-subtle: rgba(16, 16, 32, 0.22);
+  --color-border-hover: var(--ink);
 
-  /* Semantic Status Indicators */
-  --color-status-success: #059669;      /* Emerald 600 */
-  --color-status-success-bg: rgba(5, 150, 105, 0.10);
-  --color-emerald: #059669;
+  /* Semantic Status */
+  --color-status-success: #0E7C5B;
+  --color-status-success-bg: var(--mint);
+  --color-emerald: #0E7C5B;
 
   /* Buttons */
-  --color-btn-primary-bg: #2563EB;
-  --color-btn-primary-text: #FFFFFF;
-  --color-btn-primary-hover-bg: #1D4ED8;
-  --color-btn-outline-bg: #FFFFFF;
-  --color-btn-outline-text: #0F172A;
-  --color-btn-outline-border: #CBD5E1;
-  --color-btn-outline-hover-bg: #F1F5F9;
-  --color-btn-outline-hover-border: #94A3B8;
+  --color-btn-primary-bg: var(--orange);
+  --color-btn-primary-text: var(--ink);
+  --color-btn-primary-hover-bg: var(--yellow);
+  --color-btn-outline-bg: var(--white);
+  --color-btn-outline-text: var(--ink);
+  --color-btn-outline-border: var(--ink);
+  --color-btn-outline-hover-bg: var(--mint);
+  --color-btn-outline-hover-border: var(--ink);
 
-  /* Card Surfaces & Gradients */
-  --color-card-bg: #FFFFFF;
-  --color-card-hover-bg: #FFFFFF;
-  --color-card-border: #E2E8F0;
-  --color-card-hover-border: #CBD5E1;
-  --color-card-featured-bg: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
-  --color-card-featured-border: rgba(37, 99, 235, 0.35);
+  /* Card Surfaces */
+  --color-card-bg: var(--white);
+  --color-card-hover-bg: var(--white);
+  --color-card-border: var(--ink);
+  --color-card-hover-border: var(--ink);
+  --color-card-featured-bg: var(--white);
+  --color-card-featured-border: var(--ink);
 
-  /* Badges & Tags */
-  --color-tag-bg: rgba(15, 23, 42, 0.04);
-  --color-tag-border: #E2E8F0;
-  --color-tag-text: #475569;
+  /* Tags & Badges */
+  --color-tag-bg: var(--paper-alt);
+  --color-tag-border: var(--ink);
+  --color-tag-text: var(--ink);
 
-  /* Code / Terminal Technical Surfaces (Preserve authentic developer IDE styling) */
-  --color-code-bg: #0F172A;             /* Maintain authentic dark developer IDE */
-  --color-code-header-bg: #1E293B;
-  --color-code-border: #334155;
-  --color-code-text: #E2E8F0;
-  --color-watermark: rgba(15, 23, 42, 0.035);
+  /* Code / Terminal Surfaces */
+  --color-code-bg: var(--ink);
+  --color-code-header-bg: #1B1B36;
+  --color-code-border: var(--ink);
+  --color-code-text: var(--white);
 
-  /* Navbar & Header */
-  --color-nav-bg: transparent;
-  --color-nav-scrolled-bg: rgba(248, 250, 252, 0.92);
-  --color-nav-border: #E2E8F0;
-  --color-nav-scrolled-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  /* Navbar */
+  --color-nav-bg: var(--white);
+  --color-nav-scrolled-bg: var(--white);
+  --color-nav-border: var(--ink);
+  --color-nav-scrolled-shadow: var(--shadow-sm);
 
   /* Modals */
-  --color-modal-backdrop: rgba(15, 23, 42, 0.65);
-  --color-modal-bg: #FFFFFF;
-  --color-modal-header-bg: #F8FAFC;
-  --color-modal-footer-bg: #F8FAFC;
-  --color-modal-border: #E2E8F0;
+  --color-modal-backdrop: rgba(16, 16, 32, 0.72);
+  --color-modal-bg: var(--white);
+  --color-modal-header-bg: var(--yellow);
+  --color-modal-footer-bg: var(--paper-alt);
+  --color-modal-border: var(--ink);
 
   /* Footer */
-  --color-footer-bg: #F1F5F9;           /* Slate 100 clean grounded base */
-  --color-footer-border: #E2E8F0;
+  --color-footer-bg: var(--primary-dark);
+  --color-footer-border: var(--on-bg-line);
 
   /* Focus Ring */
-  --color-focus-ring: #2563EB;
+  --color-focus-ring: var(--yellow);
+}
 
-  /* Shadows: Soft, natural diffuse lighting for light theme */
-  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
-  --shadow-md: 0 4px 16px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
-  --shadow-lg: 0 16px 36px -4px rgba(15, 23, 42, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
-  --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+/* Tablet Hero Heading Scale (768px - 1023px) */
+@media (min-width: 768px) {
+  :root {
+    --font-size-section: clamp(60px, 5.2vw, 90px);
+    --font-size-hero: clamp(75px, 9.8vw, 105px);
+  }
+}
+
+/* Desktop Hero Heading Scale (>= 1024px) */
+@media (min-width: 1024px) {
+  :root {
+    --font-size-hero: clamp(110px, 8.2vw, 170px);
+  }
 }

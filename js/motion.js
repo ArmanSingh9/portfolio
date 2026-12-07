@@ -1,4 +1,4 @@
-﻿/**
+/**
  * PREMIUM MOTION SYSTEM
  * Arman Singh — Portfolio
  * Custom cursor, background particles, scroll reveals
@@ -288,7 +288,6 @@ function initScrollReveal() {
    ============================================================ */
 export function initMotion() {
   initCustomCursor();
-  initLightParticles();
 }
 
 export { initScrollReveal };

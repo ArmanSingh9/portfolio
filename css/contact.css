@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CONTACT SECTION & GLOBAL FOOTER STYLES
+   CONTACT SECTION & GLOBAL FOOTER STYLES — NEO-BRUTALIST ALIGNMENT
    Arman Singh — Portfolio
    ========================================================================== */
 
@@ -8,25 +8,11 @@
    ------------------------------------------------------------------------ */
 .contact-section {
   position: relative;
-  background-color: var(--color-bg-surface);
-  border-top: 1px solid var(--color-border);
+  background-color: transparent;
+  border-top: 2px solid var(--on-bg-line);
   padding-top: var(--space-20);
   padding-bottom: var(--space-20);
   overflow: hidden;
-}
-
-/* Subtle architectural ambient accent glow */
-.contact-section::before {
-  content: "";
-  position: absolute;
-  top: -100px;
-  right: -50px;
-  width: 450px;
-  height: 450px;
-  background: radial-gradient(circle, rgba(59, 130, 246, 0.06) 0%, transparent 70%);
-  border-radius: var(--radius-full);
-  pointer-events: none;
-  z-index: 0;
 }
 
 .contact-grid {
@@ -46,7 +32,7 @@
 }
 
 /* ------------------------------------------------------------------------
-   2. Contact Left Column (Editorial Invitation)
+   2. Contact Left Column
    ------------------------------------------------------------------------ */
 .contact-left {
   display: flex;
@@ -59,39 +45,57 @@
   gap: var(--space-2);
   font-family: var(--font-mono);
   font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-accent);
+  font-weight: var(--font-weight-bold);
+  color: var(--ink);
+  background-color: var(--yellow);
+  border: var(--border-ink);
+  border-radius: var(--radius-full);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 0.35rem 0.9rem;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
-  margin-bottom: var(--space-4);
+  letter-spacing: 0.1em;
+  width: fit-content;
+  margin-bottom: var(--space-5);
 }
 
 .contact-kicker::before {
   content: "";
   display: inline-block;
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: var(--radius-full);
-  background-color: var(--color-accent);
+  background-color: var(--orange);
+  border: 1.5px solid var(--ink);
 }
 
 .contact-heading {
-  font-family: var(--font-sans);
-  font-size: clamp(2.25rem, 4.5vw, 3.5rem);
-  font-weight: var(--font-weight-bold);
-  line-height: 1.12;
-  letter-spacing: var(--letter-spacing-tight);
-  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: var(--font-size-section);
+  font-weight: var(--font-weight-regular);
+  line-height: 1.02;
+  letter-spacing: var(--letter-spacing-display);
+  color: var(--white);
+  text-shadow: 4px 4px 0 var(--ink);
   margin-bottom: var(--space-5);
+}
+
+[data-theme="paper"] .contact-heading {
+  color: var(--ink);
+  text-shadow: 4px 4px 0 var(--lavender);
 }
 
 .contact-paragraph {
   font-family: var(--font-sans);
   font-size: var(--font-size-md);
-  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+  color: var(--on-bg-muted);
   line-height: var(--line-height-relaxed);
   max-width: 540px;
   margin-bottom: var(--space-8);
+}
+
+[data-theme="paper"] .contact-paragraph {
+  color: var(--ink-muted);
 }
 
 .contact-actions {
@@ -101,29 +105,16 @@
   flex-wrap: wrap;
 }
 
-.contact-btn-email {
-  background-color: var(--color-accent);
-  color: #FFFFFF;
-  border-color: var(--color-accent);
-  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.28);
-}
-
-.contact-btn-email:hover {
-  background-color: var(--color-accent-hover);
-  border-color: var(--color-accent-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
-}
-
 /* ------------------------------------------------------------------------
    3. Contact Right Column (Direct Channels Panel)
    ------------------------------------------------------------------------ */
 .contact-channels-panel {
-  background-color: var(--color-bg-primary);
-  border: 1px solid var(--color-border);
+  background-color: var(--white);
+  color: var(--ink);
+  border: var(--border-ink-thick);
   border-radius: var(--radius-lg);
   padding: var(--space-7);
-  box-shadow: 0 16px 40px -8px rgba(0, 0, 0, 0.4);
+  box-shadow: 8px 8px 0 var(--ink);
 }
 
 .channels-header {
@@ -132,14 +123,14 @@
   justify-content: space-between;
   padding-bottom: var(--space-4);
   margin-bottom: var(--space-5);
-  border-bottom: 1px solid var(--color-border-subtle);
+  border-bottom: 2px solid var(--ink);
 }
 
 .channels-title {
   font-family: var(--font-mono);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-bold);
-  color: var(--color-text-tertiary);
+  color: var(--ink);
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
@@ -147,19 +138,22 @@
 .channels-status {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.45rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  color: var(--color-emerald);
-  font-weight: var(--font-weight-medium);
+  color: var(--ink);
+  background-color: var(--mint);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-full);
+  padding: 0.2rem 0.65rem;
+  font-weight: var(--font-weight-bold);
 }
 
 .channels-status-dot {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
   border-radius: var(--radius-full);
-  background-color: var(--color-emerald);
-  box-shadow: 0 0 6px rgba(16, 185, 129, 0.6);
+  background-color: var(--ink);
 }
 
 /* Channel Items List */
@@ -174,22 +168,22 @@
   align-items: center;
   justify-content: space-between;
   padding: var(--space-4) var(--space-5);
-  background-color: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
+  background-color: var(--paper-alt);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  box-shadow: 3px 3px 0 var(--ink);
   text-decoration: none;
-  transition: 
+  transition:
     background-color var(--transition-base),
-    border-color var(--transition-base),
     transform var(--transition-base),
     box-shadow var(--transition-base);
 }
 
 .channel-card:hover {
-  background-color: rgba(59, 130, 246, 0.06);
-  border-color: rgba(59, 130, 246, 0.35);
-  transform: translateX(4px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  background-color: var(--yellow);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
 }
 
 .channel-left {
@@ -200,23 +194,21 @@
 }
 
 .channel-icon-wrap {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-sm);
-  background-color: rgba(255, 255, 255, 0.04);
-  border: 1px solid var(--color-border);
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-full);
+  background-color: var(--white);
+  border: 2px solid var(--ink);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-accent);
+  color: var(--ink);
   flex-shrink: 0;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
+  transition: background-color var(--transition-fast);
 }
 
 .channel-card:hover .channel-icon-wrap {
-  background-color: var(--color-accent-subtle);
-  border-color: var(--color-accent-border);
-  color: var(--color-text-primary);
+  background-color: var(--mint);
 }
 
 .channel-info {
@@ -228,8 +220,8 @@
 .channel-label {
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text-tertiary);
+  font-weight: var(--font-weight-bold);
+  color: var(--primary);
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
@@ -237,21 +229,21 @@
 .channel-value {
   font-family: var(--font-sans);
   font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-text-primary);
+  font-weight: var(--font-weight-bold);
+  color: var(--ink);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .channel-arrow {
-  color: var(--color-text-tertiary);
+  color: var(--ink);
   font-size: 1.1rem;
-  transition: transform var(--transition-fast), color var(--transition-fast);
+  font-weight: var(--font-weight-bold);
+  transition: transform var(--transition-fast);
 }
 
 .channel-card:hover .channel-arrow {
-  color: var(--color-accent);
   transform: translate(2px, -2px);
 }
 
@@ -259,11 +251,13 @@
    4. Global Footer Styles
    ------------------------------------------------------------------------ */
 .site-footer {
-  background-color: var(--color-bg-primary);
-  border-top: 1px solid var(--color-border);
+  background-color: var(--color-footer-bg);
+  color: var(--white);
+  border-top: var(--border-ink-thick);
   padding-top: var(--space-12);
   padding-bottom: var(--space-10);
   position: relative;
+  z-index: var(--z-base);
 }
 
 .footer-top-row {
@@ -273,31 +267,28 @@
   flex-wrap: wrap;
   gap: var(--space-6);
   padding-bottom: var(--space-8);
-  border-bottom: 1px solid var(--color-border-subtle);
+  border-bottom: 2px solid var(--on-bg-line);
 }
 
-/* Brand Area */
 .footer-brand {
   display: flex;
   flex-direction: column;
 }
 
 .footer-name {
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-size: var(--font-size-md);
-  font-weight: var(--font-weight-bold);
-  color: var(--color-text-primary);
+  color: var(--white);
   letter-spacing: -0.01em;
 }
 
 .footer-role {
   font-family: var(--font-mono);
   font-size: var(--font-size-xs);
-  color: var(--color-text-tertiary);
+  color: var(--yellow);
   letter-spacing: 0.02em;
 }
 
-/* Compact Navigation */
 .footer-nav {
   display: flex;
   align-items: center;
@@ -308,20 +299,22 @@
 .footer-nav-link {
   font-family: var(--font-sans);
   font-size: var(--font-size-sm);
-  color: var(--color-text-secondary);
+  color: var(--white);
   text-decoration: none;
-  font-weight: var(--font-weight-medium);
-  transition: color var(--transition-fast);
+  font-weight: var(--font-weight-bold);
+  border-bottom: 2px solid transparent;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
 }
 
 .footer-nav-link:hover {
-  color: var(--color-accent);
+  color: var(--yellow);
+  border-bottom-color: var(--yellow);
 }
 
-/* Social Icon Links in Footer */
 .footer-socials {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--space-3);
 }
 
@@ -329,18 +322,20 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: 0.35rem 0.65rem;
-  background-color: rgba(255, 255, 255, 0.02);
-  border: 1px solid var(--color-border-subtle);
-  border-radius: var(--radius-sm);
-  color: var(--color-text-secondary);
+  padding: 0.4rem 0.85rem;
+  background-color: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-full);
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
   text-decoration: none;
   font-family: var(--font-mono);
   font-size: var(--font-size-xs);
-  transition: 
-    color var(--transition-fast), 
-    border-color var(--transition-fast), 
-    background-color var(--transition-fast);
+  font-weight: var(--font-weight-bold);
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .footer-social-link svg {
@@ -350,12 +345,11 @@
 }
 
 .footer-social-link:hover {
-  color: var(--color-text-primary);
-  border-color: var(--color-border-hover);
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: var(--mint);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--ink);
 }
 
-/* Footer Bottom Row (Copyright & Meta) */
 .footer-bottom-row {
   display: flex;
   align-items: center;
@@ -365,7 +359,7 @@
   padding-top: var(--space-6);
   font-family: var(--font-mono);
   font-size: var(--font-size-xs);
-  color: var(--color-text-tertiary);
+  color: var(--on-bg-muted);
 }
 
 .footer-copy {
@@ -384,9 +378,9 @@
 .contact-reveal {
   opacity: 0;
   transform: translateY(18px);
-  transition: 
-    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    opacity 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .contact-reveal.is-revealed {
@@ -401,8 +395,7 @@
     transition: none !important;
   }
 
-  .channel-card:hover,
-  .contact-btn-email:hover {
+  .channel-card:hover {
     transform: none !important;
   }
 }

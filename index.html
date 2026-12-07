@@ -5,25 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Arman Singh — Aspiring Software Developer</title>
   <meta name="description" content="Portfolio of Arman Singh, B.Tech CSE student and Aspiring Software Developer specializing in Full-Stack Development, Backend Systems, and Data Structures & Algorithms.">
-  <meta name="theme-color" content="#090D16">
+  <meta name="theme-color" content="#3030F5">
 
   <!-- Pre-render theme synchronization to prevent FOUT (Flash of Unstyled Theme) -->
   <script>
     (function() {
       try {
         var s = localStorage.getItem('portfolio-theme');
-        var m = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
-        var t = s || (m ? 'light' : 'dark');
+        var t = (s === 'grape' || s === 'paper') ? s : 'electric';
         document.documentElement.setAttribute('data-theme', t);
-        document.documentElement.style.colorScheme = t;
+        document.documentElement.style.colorScheme = 'light';
       } catch (e) {}
     })();
   </script>
 
-  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <!-- Google Fonts: Archivo Black, Instrument Sans, JetBrains Mono & Caveat -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Caveat:wght@600;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <!-- Core Stylesheet Foundation -->
   <link rel="stylesheet" href="css/variables.css">
@@ -63,36 +62,35 @@
   <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
 
   <!-- ======================================================================
-       GLOBAL HEADER & NAVBAR
+       GLOBAL FLOATING CAPSULE NAVBAR
        ====================================================================== -->
   <header class="site-header" id="site-header">
-    <div class="container navbar">
-      <!-- Brand / Monogram -->
-      <a href="#home" class="nav-brand" aria-label="Arman Singh — Home">
-        <span class="nav-brand-name">Arman Singh</span>
-        <span class="nav-brand-tag" aria-hidden="true">B.Tech CSE</span>
+    <div class="navbar">
+      <!-- Bold Typographic Logo -->
+      <a href="#home" class="nav-brand js-magnetic" aria-label="Arman Singh — Home">
+        <span class="nav-brand-mark">as<span class="nav-brand-dot" aria-hidden="true">.</span></span>
       </a>
 
       <!-- Desktop Navigation Menu -->
       <nav class="nav-menu-wrapper" aria-label="Main Navigation">
         <ul class="nav-menu" role="menubar">
           <li class="nav-item" role="none">
-            <a href="#home" class="nav-link is-active" role="menuitem">Home</a>
-          </li>
-          <li class="nav-item" role="none">
             <a href="#about" class="nav-link" role="menuitem">About</a>
           </li>
           <li class="nav-item" role="none">
-            <a href="#skills" class="nav-link" role="menuitem">Skills</a>
+            <a href="#skills" class="nav-link" role="menuitem">Stack</a>
           </li>
           <li class="nav-item" role="none">
-            <a href="#projects" class="nav-link" role="menuitem">Projects</a>
+            <a href="#projects" class="nav-link" role="menuitem">Work</a>
           </li>
           <li class="nav-item" role="none">
             <a href="#coding-activity" class="nav-link" role="menuitem">Coding</a>
           </li>
           <li class="nav-item" role="none">
-            <a href="#education" class="nav-link" role="menuitem">Education</a>
+            <a href="#education" class="nav-link" role="menuitem">Journey</a>
+          </li>
+          <li class="nav-item" role="none">
+            <a href="#certifications" class="nav-link" role="menuitem">Certs</a>
           </li>
           <li class="nav-item" role="none">
             <a href="#contact" class="nav-link" role="menuitem">Contact</a>
@@ -100,36 +98,55 @@
         </ul>
       </nav>
 
-      <!-- Right Action Area: Theme Toggle + Resume Button + Mobile Hamburger -->
+      <!-- Right Action Area: Resume Icon + Theme Selector Dots + Say Hi CTA + Mobile Hamburger -->
       <div class="nav-actions">
-        <!-- Theme Toggle Button (Desktop & Tablet) -->
-        <button type="button" class="theme-toggle-btn js-theme-toggle" aria-label="Switch to light theme" title="Switch theme (Shift+T)">
-          <span class="theme-toggle-icon theme-toggle-icon--dark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="5"></circle>
-              <line x1="12" y1="1" x2="12" y2="3"></line>
-              <line x1="12" y1="21" x2="12" y2="23"></line>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-              <line x1="1" y1="12" x2="3" y2="12"></line>
-              <line x1="21" y1="12" x2="23" y2="12"></line>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-            </svg>
-          </span>
-          <span class="theme-toggle-icon theme-toggle-icon--light" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-          </span>
-        </button>
-
-        <a href="assets/docs/Arman_Singh_Resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-resume-btn" aria-label="View Arman Singh's verified resume (opens in new tab)">
-          <span>Resume</span>
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 17l9.2-9.2M17 17V7.8H7.8"/>
+        <a
+          href="assets/docs/Arman_Singh_Resume.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nav-resume-btn js-magnetic"
+          data-tooltip="View Resume (PDF)"
+          aria-label="View Arman Singh's verified resume (opens in new tab)"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
           </svg>
         </a>
+
+        <div class="nav-theme-group" role="group" aria-label="Color theme selector">
+          <button
+            type="button"
+            class="nav-theme-dot js-theme-swatch js-magnetic is-active"
+            data-theme="electric"
+            style="--swatch-a:#3030F5;--swatch-b:#FF652F"
+            aria-label="Electric Blue theme"
+            aria-pressed="true"
+            title="Electric Blue theme (Shift+T)"
+          ></button>
+          <button
+            type="button"
+            class="nav-theme-dot js-theme-swatch js-magnetic"
+            data-theme="grape"
+            style="--swatch-a:#6A2BE0;--swatch-b:#69F5C7"
+            aria-label="Cyber Grape theme"
+            aria-pressed="false"
+            title="Cyber Grape theme (Shift+T)"
+          ></button>
+          <button
+            type="button"
+            class="nav-theme-dot js-theme-swatch js-magnetic"
+            data-theme="paper"
+            style="--swatch-a:#F8F6FF;--swatch-b:#FFE45C"
+            aria-label="Paper Light theme"
+            aria-pressed="false"
+            title="Paper Light theme (Shift+T)"
+          ></button>
+        </div>
+
+        <a href="#contact" class="nav-cta-btn js-magnetic">Say Hi</a>
 
         <!-- Mobile Menu Toggle Button -->
         <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
@@ -145,32 +162,19 @@
   <div class="mobile-overlay" id="mobile-overlay" aria-hidden="true"></div>
 
   <!-- Mobile Drawer Menu -->
-  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Mobile Navigation">
     <div class="mobile-drawer-header">
-      <span class="mobile-drawer-title">Navigation</span>
+      <a href="#home" class="nav-brand mobile-drawer-brand" aria-label="Arman Singh — Home">
+        <span class="nav-brand-mark">as<span class="nav-brand-dot" aria-hidden="true">.</span></span>
+      </a>
       <div class="mobile-header-actions">
-        <button type="button" class="theme-toggle-btn js-theme-toggle" aria-label="Switch to light theme" title="Switch theme (Shift+T)">
-          <span class="theme-toggle-icon theme-toggle-icon--dark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="5"></circle>
-              <line x1="12" y1="1" x2="12" y2="3"></line>
-              <line x1="12" y1="21" x2="12" y2="23"></line>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-              <line x1="1" y1="12" x2="3" y2="12"></line>
-              <line x1="21" y1="12" x2="23" y2="12"></line>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-            </svg>
-          </span>
-          <span class="theme-toggle-icon theme-toggle-icon--light" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-          </span>
-        </button>
+        <div class="nav-theme-group nav-theme-group--drawer" role="group" aria-label="Color theme selector">
+          <button type="button" class="nav-theme-dot js-theme-swatch is-active" data-theme="electric" style="--swatch-a:#3030F5;--swatch-b:#FF652F" aria-label="Electric Blue theme" aria-pressed="true"></button>
+          <button type="button" class="nav-theme-dot js-theme-swatch" data-theme="grape" style="--swatch-a:#6A2BE0;--swatch-b:#69F5C7" aria-label="Cyber Grape theme" aria-pressed="false"></button>
+          <button type="button" class="nav-theme-dot js-theme-swatch" data-theme="paper" style="--swatch-a:#F8F6FF;--swatch-b:#FFE45C" aria-label="Paper Light theme" aria-pressed="false"></button>
+        </div>
         <button type="button" class="mobile-close-btn" aria-label="Close navigation menu">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
@@ -193,13 +197,13 @@
       </li>
       <li role="none">
         <a href="#skills" class="mobile-nav-link" role="menuitem">
-          <span>Skills</span>
+          <span>Stack</span>
           <span class="mobile-nav-arrow" aria-hidden="true">→</span>
         </a>
       </li>
       <li role="none">
         <a href="#projects" class="mobile-nav-link" role="menuitem">
-          <span>Projects</span>
+          <span>Work</span>
           <span class="mobile-nav-arrow" aria-hidden="true">→</span>
         </a>
       </li>
@@ -211,7 +215,13 @@
       </li>
       <li role="none">
         <a href="#education" class="mobile-nav-link" role="menuitem">
-          <span>Education</span>
+          <span>Journey</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li role="none">
+        <a href="#certifications" class="mobile-nav-link" role="menuitem">
+          <span>Certs</span>
           <span class="mobile-nav-arrow" aria-hidden="true">→</span>
         </a>
       </li>
@@ -224,9 +234,10 @@
     </ul>
 
     <div class="mobile-drawer-footer">
-      <a href="assets/docs/Arman_Singh_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary mobile-resume-btn" aria-label="View Arman Singh's verified resume (opens in new tab)">
-        <span>View Resume</span>
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <a href="#contact" class="btn btn-ink mobile-sayhi-btn">Say Hi</a>
+      <a href="assets/docs/Arman_Singh_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline mobile-resume-btn" aria-label="View Arman Singh's verified resume (opens in new tab)">
+        <span>View Resume (PDF)</span>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M7 17l9.2-9.2M17 17V7.8H7.8"/>
         </svg>
       </a>

@@ -1,6 +1,6 @@
 /* ==========================================================================
-   BASE & RESET STYLES
-   Arman Singh — Portfolio Visual Foundation
+   BASE & RESET STYLES — NEO-BRUTALIST FOUNDATION
+   Arman Singh — Portfolio
    ========================================================================== */
 
 /* ------------------------------------------------------------------------
@@ -16,8 +16,8 @@ html {
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: var(--line-height-base);
-  color: var(--color-text-primary);
-  background-color: var(--color-bg-primary);
+  color: var(--color-text-on-bg);
+  background-color: var(--color-bg-deep);
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + 1rem);
   -webkit-text-size-adjust: 100%;
@@ -28,14 +28,19 @@ html {
 
 body {
   min-height: 100vh;
-  background-color: var(--color-bg-primary);
-  color: var(--color-text-primary);
+  background-color: var(--color-bg-deep);
+  color: var(--color-text-on-bg);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
   overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
 }
 
-/* Prevent body scroll when mobile menu is active */
-body.menu-open {
+/* Lock body scroll when mobile menu or modal dialog is active */
+body.menu-open,
+body.modal-open {
   overflow: hidden;
 }
 
@@ -43,19 +48,21 @@ body.menu-open {
    2. Typography Hierarchy
    ------------------------------------------------------------------------ */
 h1, h2, h3, h4, h5, h6 {
-  color: var(--color-text-primary);
-  font-family: var(--font-sans);
-  font-weight: var(--font-weight-bold);
+  font-family: var(--font-display);
+  font-weight: var(--font-weight-regular);
   line-height: var(--line-height-tight);
-  letter-spacing: var(--letter-spacing-tight);
+  letter-spacing: var(--letter-spacing-display);
+  overflow-wrap: break-word;
 }
 
 h1 {
   font-size: var(--font-size-hero);
+  line-height: var(--line-height-display);
 }
 
 h2 {
-  font-size: var(--font-size-3xl);
+  font-size: var(--font-size-section);
+  line-height: 1.02;
 }
 
 h3 {
@@ -65,15 +72,15 @@ h3 {
 
 h4 {
   font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-semibold);
+  font-family: var(--font-sans);
+  font-weight: var(--font-weight-bold);
 }
 
 p {
-  color: var(--color-text-secondary);
   font-size: var(--font-size-base);
   line-height: var(--line-height-base);
   margin-bottom: var(--space-4);
-  max-width: 68ch; /* Enforce comfortable reading line length */
+  max-width: 68ch;
 }
 
 p:last-child {
@@ -83,11 +90,7 @@ p:last-child {
 a {
   color: inherit;
   text-decoration: none;
-  transition: color var(--transition-fast);
-}
-
-a:hover {
-  color: var(--color-accent);
+  transition: color var(--transition-fast), transform var(--transition-fast);
 }
 
 ul, ol {
@@ -121,34 +124,34 @@ code, pre, kbd {
    3. Accessible Focus & Selection
    ------------------------------------------------------------------------ */
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 3px solid var(--yellow);
   outline-offset: 3px;
-  border-radius: var(--radius-xs);
 }
 
 ::selection {
-  background-color: var(--color-accent-subtle);
-  color: var(--color-text-primary);
+  background-color: var(--yellow);
+  color: var(--ink);
 }
 
 /* ------------------------------------------------------------------------
-   4. Custom Subtle Scrollbar
+   4. Custom Neo-Brutalist Scrollbar
    ------------------------------------------------------------------------ */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-bg-primary);
+  background: var(--primary-dark);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--yellow);
+  border: 2px solid var(--ink);
   border-radius: var(--radius-full);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: var(--orange);
 }
 
 /* ------------------------------------------------------------------------
@@ -158,7 +161,7 @@ code, pre, kbd {
   html {
     scroll-behavior: auto;
   }
-  
+
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
