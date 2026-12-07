@@ -1,0 +1,646 @@
+/* ============================================================================
+   CODING ACTIVITY & GITHUB SECTION
+   Arman Singh — Portfolio
+   ============================================================================ */
+
+/* ─── Section Container ────────────────────────────────────────────────────── */
+.coding-activity-section {
+  background: var(--color-bg-primary);
+  position: relative;
+}
+
+/* ─── Section Grid: Two Columns on Desktop ──────────────────────────────────── */
+.coding-activity-grid {
+  display: grid;
+  gap: 2rem;
+  /* Mobile: 1 col → split on wider screens */
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "github"
+    "platforms";
+}
+
+@media (min-width: 900px) {
+  .coding-activity-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "github platforms";
+  }
+}
+
+/* ─── Column Headers ────────────────────────────────────────────────────────── */
+.coding-col-header {
+  margin-bottom: 1.25rem;
+}
+
+.coding-col-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  margin-bottom: 0.25rem;
+}
+
+/* ─── BASE CARD ──────────────────────────────────────────────────────────────── */
+.coding-card {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-card-border);
+  border-radius: 14px;
+  padding: 1.5rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.coding-card:hover {
+  border-color: var(--color-border-hover);
+  box-shadow: var(--shadow-card);
+}
+
+/* ─── DATA STATE SYSTEM (loading / loaded / error) ───────────────────────────── */
+/* Skeleton shimmer elements */
+.coding-card[data-state="loading"] .skel {
+  background: linear-gradient(
+    90deg,
+    var(--color-bg-subtle) 25%,
+    var(--color-bg-surface-elevated) 50%,
+    var(--color-bg-subtle) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-pulse 1.5s ease infinite;
+  border-radius: 6px;
+  color: transparent !important;
+  user-select: none;
+  pointer-events: none;
+}
+
+.coding-card[data-state="loading"] .live-data {
+  opacity: 0;
+}
+
+.coding-card[data-state="loaded"] .skel {
+  background: none;
+  animation: none;
+}
+
+.coding-card[data-state="loaded"] .live-data {
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+
+.coding-card[data-state="error"] .live-data {
+  display: none;
+}
+
+.coding-card[data-state="error"] .error-fallback {
+  display: flex !important;
+}
+
+.error-fallback {
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-text-tertiary);
+  font-size: 0.8rem;
+}
+
+@keyframes skeleton-pulse {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ─── GITHUB CARD ─────────────────────────────────────────────────────────────── */
+.github-col {
+  grid-area: github;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.gh-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.gh-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.gh-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--color-bg-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-primary);
+  flex-shrink: 0;
+}
+
+.gh-icon svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.gh-username {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: 1.2;
+}
+
+.gh-username-tag {
+  font-size: 0.72rem;
+  color: var(--color-text-tertiary);
+  display: block;
+  font-weight: 400;
+}
+
+.gh-profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+  border: 1px solid var(--color-accent-border);
+  border-radius: 6px;
+  padding: 0.35rem 0.75rem;
+  transition: background 0.15s ease, color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.gh-profile-link:hover {
+  background: var(--color-accent-subtle);
+  color: var(--color-accent-hover);
+}
+
+.gh-profile-link svg {
+  width: 11px;
+  height: 11px;
+}
+
+/* GitHub Stats Row */
+.gh-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.gh-stat {
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 10px;
+  padding: 0.875rem 0.75rem;
+  text-align: center;
+}
+
+.gh-stat-number {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+  min-height: 1.8rem;
+}
+
+.gh-stat-number.skel {
+  width: 2.5rem;
+  height: 1.4rem;
+  margin: 0 auto 0.2rem;
+}
+
+.gh-stat-label {
+  font-size: 0.68rem;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-weight: 600;
+}
+
+/* Contribution Graph */
+.gh-graph-area {
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.gh-graph-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--color-text-tertiary);
+  margin-bottom: 0.75rem;
+}
+
+.gh-graph-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  opacity: 0.88;
+  transition: opacity 0.3s ease;
+}
+
+.gh-graph-img:hover {
+  opacity: 1;
+}
+
+/* Project Repos List */
+.gh-repos-section {
+  border-top: 1px solid var(--color-border-subtle);
+  padding-top: 1.25rem;
+}
+
+.gh-repos-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-tertiary);
+  margin-bottom: 0.875rem;
+}
+
+.gh-repo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.gh-repo-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0.875rem;
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 8px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.gh-repo-item:hover {
+  border-color: var(--color-border);
+  background: var(--color-bg-surface-hover);
+}
+
+.gh-repo-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gh-repo-lang {
+  font-size: 0.68rem;
+  color: var(--color-text-tertiary);
+  background: var(--color-bg-surface-elevated);
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid var(--color-border-subtle);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.gh-repo-link {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+.gh-repo-link:hover {
+  color: var(--color-accent-hover);
+}
+
+.gh-repo-link svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* ─── PLATFORM CARDS ──────────────────────────────────────────────────────────── */
+.platforms-col {
+  grid-area: platforms;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.platform-card-inner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Platform Header */
+.platform-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.platform-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.platform-logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  border: 1px solid var(--color-border);
+}
+
+/* Platform-specific logo colors (restrained, blends with portfolio) */
+.platform-logo--lc {
+  background: #FFA1161A;
+  color: #FFA116;
+  border-color: #FFA11630;
+}
+
+.platform-logo--cc {
+  background: #73BFC21A;
+  color: #5B8DBE;
+  border-color: #5B8DBE30;
+}
+
+.platform-logo--gfg {
+  background: #2F8D461A;
+  color: #2F8D46;
+  border-color: #2F8D4630;
+}
+
+.platform-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  line-height: 1.2;
+}
+
+.platform-username {
+  font-size: 0.7rem;
+  color: var(--color-text-tertiary);
+  display: block;
+  font-weight: 400;
+  font-family: var(--font-mono, monospace);
+}
+
+.platform-view-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  text-decoration: none;
+  border: 1px solid var(--color-accent-border);
+  border-radius: 6px;
+  padding: 0.3rem 0.65rem;
+  transition: background 0.15s ease;
+  flex-shrink: 0;
+}
+
+.platform-view-link:hover {
+  background: var(--color-accent-subtle);
+}
+
+.platform-view-link svg {
+  width: 10px;
+  height: 10px;
+}
+
+/* Stats Grid within platform cards */
+.platform-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.625rem;
+  margin-bottom: 1rem;
+}
+
+.platform-stats-grid--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.platform-stat {
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 8px;
+  padding: 0.75rem 0.65rem;
+  text-align: center;
+}
+
+.platform-stat-num {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+  min-height: 1.6rem;
+}
+
+.platform-stat-num.skel {
+  width: 2rem;
+  height: 1.2rem;
+  margin: 0 auto 0.2rem;
+}
+
+.platform-stat-label {
+  font-size: 0.65rem;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Recent Submission */
+.platform-recent {
+  border-top: 1px solid var(--color-border-subtle);
+  padding-top: 0.875rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+}
+
+.platform-recent-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-tertiary);
+  white-space: nowrap;
+  padding-top: 0.1rem;
+}
+
+.platform-recent-value {
+  font-size: 0.78rem;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.platform-recent-value.skel {
+  width: 100%;
+  height: 1rem;
+}
+
+.platform-lang-tag {
+  display: inline-block;
+  margin-left: 0.35rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  font-family: var(--font-mono, monospace);
+  color: var(--color-accent);
+  background: var(--color-accent-subtle);
+  border: 1px solid var(--color-accent-border);
+  border-radius: 3px;
+  padding: 0.05rem 0.35rem;
+  vertical-align: middle;
+}
+
+/* Fallback card state (CodeChef, GFG — no live API) */
+.platform-no-api-note {
+  font-size: 0.75rem;
+  color: var(--color-text-tertiary);
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  flex: 1;
+}
+
+.platform-cta-area {
+  border-top: 1px solid var(--color-border-subtle);
+  padding-top: 0.875rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.platform-cta-text {
+  font-size: 0.72rem;
+  color: var(--color-text-tertiary);
+}
+
+.platform-cta-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.platform-cta-link:hover {
+  color: var(--color-accent-hover);
+}
+
+.platform-cta-link svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Focus area pill for the platform card */
+.platform-focus-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  color: var(--color-text-secondary);
+  background: var(--color-bg-subtle);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 6px;
+  padding: 0.35rem 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.platform-focus-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  flex-shrink: 0;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.75); }
+}
+
+/* ─── Light Mode overrides ────────────────────────────────────────────────────── */
+[data-theme="light"] .gh-graph-img {
+  opacity: 1;
+  /* Invert the graph colors for light mode since ghchart uses dark-styled SVG */
+  filter: none;
+}
+
+[data-theme="light"] .coding-card {
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="light"] .coding-card:hover {
+  box-shadow: var(--shadow-card);
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────────────────── */
+@media (max-width: 540px) {
+  .coding-card {
+    padding: 1.125rem;
+  }
+
+  .gh-stats-row {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+  }
+
+  .platform-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .platform-stats-grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .gh-stat-number {
+    font-size: 1.1rem;
+  }
+
+  .platform-stat-num {
+    font-size: 1.05rem;
+  }
+}

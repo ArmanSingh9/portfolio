@@ -1,0 +1,598 @@
+/* ==========================================================================
+   THEME COMPONENT & DUAL-MODE COMPATIBILITY STYLES
+   Arman Singh — Portfolio
+   Ensures seamless, accessible, high-contrast aesthetics in both Light & Dark modes
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Theme Transitions (Smooth & Non-Intrusive)
+   -------------------------------------------------------------------------- */
+html {
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+body,
+.site-header,
+.card,
+.about-info-card,
+.skill-category-card,
+.project-card,
+.training-card,
+.edu-card-col,
+.cert-card,
+.activity-card,
+.contact-channels-panel,
+.channel-card,
+.site-footer,
+.project-modal-dialog,
+.cert-modal-dialog,
+.btn,
+.mobile-drawer {
+  transition: 
+    background-color var(--transition-base),
+    border-color var(--transition-base),
+    color var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  .site-header,
+  .card,
+  .project-card,
+  .training-card,
+  .edu-card-col,
+  .cert-card,
+  .activity-card,
+  .btn,
+  .mobile-drawer {
+    transition: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Theme Toggle Button Component (Navbar & Mobile Drawer)
+   -------------------------------------------------------------------------- */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-subtle);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  position: relative;
+  flex-shrink: 0;
+  transition: 
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.theme-toggle-btn:hover {
+  background-color: var(--color-bg-surface-elevated);
+  border-color: var(--color-border-hover);
+  color: var(--color-accent);
+  transform: translateY(-1px);
+}
+
+.theme-toggle-btn:active {
+  transform: translateY(1px);
+}
+
+.theme-toggle-btn:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.theme-toggle-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.theme-toggle-icon svg {
+  width: 18px;
+  height: 18px;
+  transition: transform var(--transition-fast);
+}
+
+.theme-toggle-btn:hover .theme-toggle-icon svg {
+  transform: rotate(15deg);
+}
+
+/* Dark Mode: show Sun icon to switch to light mode */
+:root[data-theme="dark"] .theme-toggle-icon--light,
+:root:not([data-theme="light"]) .theme-toggle-icon--light {
+  display: none !important;
+}
+
+:root[data-theme="dark"] .theme-toggle-icon--dark,
+:root:not([data-theme="light"]) .theme-toggle-icon--dark {
+  display: flex !important;
+}
+
+/* Light Mode: show Moon icon to switch to dark mode */
+:root[data-theme="light"] .theme-toggle-icon--dark {
+  display: none !important;
+}
+
+:root[data-theme="light"] .theme-toggle-icon--light {
+  display: flex !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. Light Mode Semantic Component Refinements
+   -------------------------------------------------------------------------- */
+[data-theme="light"] {
+  /* Scrollbar for Light Theme */
+  --scrollbar-thumb: rgba(15, 23, 42, 0.18);
+  --scrollbar-thumb-hover: rgba(15, 23, 42, 0.32);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.18);
+}
+
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.32);
+}
+
+/* Global Selection */
+[data-theme="light"] ::selection {
+  background-color: rgba(37, 99, 235, 0.15);
+  color: #0F172A;
+}
+
+/* Section dividers in Light Mode */
+[data-theme="light"] .section {
+  border-top-color: var(--color-border);
+}
+
+/* --------------------------------------------------------------------------
+   4. Component-Specific Light Mode Refinements
+   -------------------------------------------------------------------------- */
+
+/* --- Navbar in Light Mode --- */
+[data-theme="light"] .site-header--scrolled {
+  background-color: var(--color-nav-scrolled-bg);
+  border-bottom-color: var(--color-nav-border);
+  box-shadow: var(--color-nav-scrolled-shadow);
+}
+
+[data-theme="light"] .nav-brand:hover {
+  color: var(--color-accent);
+}
+
+[data-theme="light"] .nav-brand-tag {
+  background-color: var(--color-bg-subtle);
+  border-color: var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+[data-theme="light"] .nav-link:hover {
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-subtle);
+}
+
+[data-theme="light"] .nav-resume-btn {
+  background-color: #FFFFFF;
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="light"] .nav-resume-btn:hover {
+  background-color: var(--color-bg-surface-elevated);
+  border-color: var(--color-accent-border);
+  color: var(--color-accent);
+}
+
+[data-theme="light"] .nav-toggle {
+  background-color: var(--color-bg-subtle);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+[data-theme="light"] .nav-toggle:hover {
+  background-color: var(--color-bg-surface-elevated);
+  border-color: var(--color-border-hover);
+}
+
+[data-theme="light"] .mobile-drawer {
+  background-color: #FFFFFF;
+  border-color: var(--color-border);
+  box-shadow: -10px 0 30px rgba(15, 23, 42, 0.12);
+}
+
+[data-theme="light"] .mobile-overlay {
+  background-color: rgba(15, 23, 42, 0.45);
+}
+
+[data-theme="light"] .mobile-close-btn:hover {
+  background-color: var(--color-bg-subtle);
+  border-color: var(--color-border-hover);
+}
+
+[data-theme="light"] .mobile-nav-link:hover {
+  background-color: var(--color-bg-surface-elevated);
+}
+
+/* --- Hero in Light Mode --- */
+[data-theme="light"] .hero-role-pill {
+  background-color: var(--color-bg-subtle);
+  border-color: var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+[data-theme="light"] .hero-focus-pill {
+  background-color: var(--color-bg-subtle);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+[data-theme="light"] .hero-social-link {
+  background-color: #FFFFFF;
+  border-color: var(--color-border);
+  color: var(--color-text-secondary);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="light"] .hero-social-link:hover {
+  background-color: var(--color-bg-surface-elevated);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+[data-theme="light"] .hero-avatar-wrap {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.25);
+  background-color: #FFFFFF;
+}
+
+/* Code Panel in Light Mode: Maintain authentic high-contrast developer IDE */
+[data-theme="light"] .code-panel {
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 16px 36px -10px rgba(15, 23, 42, 0.16);
+}
+
+/* Outline Buttons in Light Mode */
+[data-theme="light"] .btn-outline {
+  background-color: var(--color-btn-outline-bg);
+  color: var(--color-btn-outline-text);
+  border-color: var(--color-btn-outline-border);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="light"] .btn-outline:hover {
+  background-color: var(--color-btn-outline-hover-bg);
+  border-color: var(--color-btn-outline-hover-border);
+  color: var(--color-btn-outline-text);
+}
+
+/* --- About in Light Mode --- */
+[data-theme="light"] .about-meta-note {
+  background-color: var(--color-bg-subtle);
+  border-color: var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+[data-theme="light"] .about-portrait-frame {
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 16px 36px -12px rgba(15, 23, 42, 0.14);
+}
+
+[data-theme="light"] .about-portrait-badge {
+  background-color: rgba(15, 23, 42, 0.88);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+}
+
+[data-theme="light"] .about-info-card {
+  background-color: var(--color-card-bg);
+  border-color: var(--color-card-border);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="light"] .about-info-card:hover {
+  background-color: var(--color-card-hover-bg);
+  border-color: var(--color-card-hover-border);
+  box-shadow: var(--shadow-md);
+}
+
+/* --- Skills in Light Mode --- */
+[data-theme="light"] .skill-category-card {
+  background-color: var(--color-card-bg);
+  border-color: var(--color-card-border);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="light"] .skill-category-card:hover {
+  background-color: var(--color-card-hover-bg);
+  border-color: var(--color-card-hover-border);
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="light"] .skill-tag {
+  background-color: var(--color-tag-bg);
+  border-color: var(--color-tag-border);
+  color: var(--color-text-secondary);
+}
+
+[data-theme="light"] .skill-tag:hover {
+  background-color: var(--color-accent-subtle);
+  border-color: var(--color-accent-border);
+  color: var(--color-accent);
+}
+
+/* --- Projects in Light Mode --- */
+[data-theme="light"] .project-card {
+  background-color: var(--color-card-bg);
+  border-color: var(--color-card-border);
+  box-shadow: var(--shadow-card);
+}
+
+[data-theme="light"] .project-card:hover {
+  background-color: var(--color-card-hover-bg);
+  border-color: var(--color-card-hover-border);
+  box-shadow: var(--shadow-lg);
+}
+
+[data-theme="light"] .project-card--featured {
+  background: var(--color-card-featured-bg);
+  border-color: var(--color-card-featured-border);
+  box-shadow: 0 16px 40px -8px rgba(15, 23, 42, 0.08), 0 0 20px rgba(37, 99, 235, 0.05);
+}
+
+[data-theme="light"] .project-tech-tag {
+  background-color: var(--color-tag-bg);
+  border-color: var(--color-tag-border);
+  color: var(--color-text-secondary);
+}
+
+[data-theme="light"] .project-stat-pill {
+  background-color: var(--color-bg-subtle);
+  border-color: var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+[data-theme="light"] .project-visual-container {
+  border-color: var(--color-border);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+/* Screenshot frame retains its authentic dark canvas */
+[data-theme="light"] .project-visual-image-frame {
+  background-color: #070A10;
+}
+
+[data-theme="light"] .project-modal-backdrop {
+  background-color: var(--color-modal-backdrop);
+}
+
+[data-theme="light"] .project-modal-dialog {
+  background-color: var(--color-modal-bg);
+  border-color: var(--color-modal-border);
+  box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.25);
+}
+
+[data-theme="light"] .project-modal-header {
+  background-color: var(--color-modal-header-bg);
+  border-bottom-color: var(--color-border-subtle);
+}
+
+[data-theme="light"] .project-modal-footer {
+  background-color: var(--color-modal-footer-bg);
+  border-top-color: var(--color-border-subtle);
+}
+
+[data-theme="light"] .project-modal-close {
+  background-color: transparent;
+  border-color: var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+[data-theme="light"] .project-modal-close:hover {
+  background-color: var(--color-bg-subtle);
+  color: var(--color-text-primary);
+}
+
+/* --- Experience & Training in Light Mode --- */
+[data-theme="light"] .timeline-card-col {
+  background-color: var(--color-card-bg);
+  border-color: var(--color-card-border);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="light"] .timeline-card-col:hover {
+  background-color: var(--color-card-hover-bg);
+  border-color: var(--color-card-hover-border);
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="light"] .timeline-node {
+  background-color: #FFFFFF;
+  border-color: var(--color-accent);
+}
+
+[data-theme="light"] .timeline-line {
+  background: linear-gradient(180deg, rgba(37, 99, 235, 0.45) 0%, rgba(15, 23, 42, 0.08) 100%);
+}
+
+[data-theme="light"] .timeline-type-badge {
+  background-color: var(--color-bg-subtle);
+  border-color: var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+[data-theme="light"] .context-item {
+  background-color: var(--color-bg-subtle);
+  border-color: var(--color-border);
+}
+
+/* --- Education in Light Mode --- */
+[data-theme="light"] .edu-card-col {
+  background-color: var(--color-card-bg);
+  border-color: var(--color-card-border);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="light"] .edu-card-col:hover {
+  background-color: var(--color-card-hover-bg);
+  border-color: var(--color-card-hover-border);
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="light"] .edu-item--primary .edu-card-col {
+  background: var(--color-card-featured-bg);
+  border-color: var(--color-card-featured-border);
+  box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08);
+}
+
+[data-theme="light"] .edu-node {
+  background-color: #FFFFFF;
+  border-color: var(--color-accent);
+}
+
+[data-theme="light"] .edu-line {
+  background: linear-gradient(180deg, rgba(37, 99, 235, 0.45) 0%, rgba(15, 23, 42, 0.08) 100%);
+}
+
+[data-theme="light"] .edu-coursework-pill {
+  background-color: var(--color-tag-bg);
+  border-color: var(--color-tag-border);
+  color: var(--color-text-secondary);
+}
+
+/* --- Certifications in Light Mode --- */
+[data-theme="light"] .cert-card {
+  background-color: var(--color-card-bg);
+  border-color: var(--color-card-border);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="light"] .cert-card:hover {
+  background-color: #FAFCFF;
+  border-color: var(--color-card-hover-border);
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="light"] .cert-card--additional {
+  background-color: var(--color-bg-subtle);
+  border-color: var(--color-border);
+}
+
+[data-theme="light"] .cert-credential-row {
+  background-color: var(--color-bg-subtle);
+  border-color: var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+[data-theme="light"] .cert-modal-backdrop {
+  background-color: var(--color-modal-backdrop);
+}
+
+[data-theme="light"] .cert-modal-dialog {
+  background-color: var(--color-modal-bg);
+  border-color: var(--color-modal-border);
+  box-shadow: 0 24px 60px -12px rgba(15, 23, 42, 0.25);
+}
+
+[data-theme="light"] .cert-modal-header {
+  background-color: var(--color-modal-header-bg);
+  border-bottom-color: var(--color-border-subtle);
+}
+
+[data-theme="light"] .cert-modal-footer {
+  background-color: var(--color-modal-footer-bg);
+  border-top-color: var(--color-border-subtle);
+}
+
+[data-theme="light"] .cert-modal-close:hover {
+  background-color: var(--color-bg-subtle);
+}
+
+[data-theme="light"] .cert-modal-description {
+  background-color: var(--color-bg-subtle);
+}
+
+/* --- Activity in Light Mode --- */
+[data-theme="light"] .activity-card {
+  background-color: var(--color-card-bg);
+  border-color: var(--color-card-border);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="light"] .activity-card:hover {
+  background-color: var(--color-card-hover-bg);
+  border-color: var(--color-card-hover-border);
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="light"] .activity-status {
+  background-color: var(--color-bg-subtle);
+  border-color: var(--color-border);
+}
+
+[data-theme="light"] .activity-platform-pill {
+  background-color: var(--color-tag-bg);
+  border-color: var(--color-tag-border);
+  color: var(--color-text-secondary);
+}
+
+[data-theme="light"] .activity-bg-watermark {
+  color: var(--color-watermark);
+}
+
+/* --- Contact & Footer in Light Mode --- */
+[data-theme="light"] .contact-channels-panel {
+  background-color: #FFFFFF;
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="light"] .channel-card {
+  background-color: var(--color-bg-subtle);
+  border-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+[data-theme="light"] .channel-card:hover {
+  background-color: #FFFFFF;
+  border-color: var(--color-accent);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="light"] .channel-icon-wrap {
+  background-color: #FFFFFF;
+  border-color: var(--color-border);
+  color: var(--color-accent);
+}
+
+[data-theme="light"] .site-footer {
+  background-color: var(--color-footer-bg);
+  border-top-color: var(--color-footer-border);
+}
+
+[data-theme="light"] .footer-social-link {
+  background-color: #FFFFFF;
+  border-color: var(--color-border);
+  color: var(--color-text-secondary);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+[data-theme="light"] .footer-social-link:hover {
+  background-color: var(--color-bg-surface-elevated);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}

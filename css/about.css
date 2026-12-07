@@ -1,0 +1,290 @@
+/* ==========================================================================
+   ABOUT SECTION STYLES
+   Arman Singh — Portfolio
+   ========================================================================== */
+
+/* ------------------------------------------------------------------------
+   1. About Section Layout & Separation
+   ------------------------------------------------------------------------ */
+.about-section {
+  position: relative;
+  border-top: 1px solid var(--color-border-subtle);
+  background-color: var(--color-bg-primary);
+}
+
+.about-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .about-container {
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: clamp(3rem, 6vw, 5rem);
+  }
+}
+
+/* ------------------------------------------------------------------------
+   2. Left Column: Headings & Positioning
+   ------------------------------------------------------------------------ */
+.about-col-left {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-headline {
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.15;
+  letter-spacing: var(--letter-spacing-tight);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-6);
+}
+
+.about-meta-note {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  letter-spacing: var(--letter-spacing-mono);
+  padding: 0.35rem 0.75rem;
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-xs);
+  width: fit-content;
+}
+
+.about-meta-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-accent);
+}
+
+/* Portrait Container & Image */
+.about-portrait-wrap {
+  margin: var(--space-5) 0 var(--space-5);
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+}
+
+.about-portrait-frame {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  background: var(--color-bg-surface);
+  box-shadow: 
+    0 16px 36px -12px rgba(0, 0, 0, 0.7),
+    0 0 25px rgba(59, 130, 246, 0.08);
+  aspect-ratio: 1 / 1;
+}
+
+.about-portrait-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 65%, rgba(9, 13, 22, 0.85) 100%);
+  pointer-events: none;
+}
+
+.about-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+  transition: transform var(--transition-base);
+}
+
+.about-portrait-frame:hover .about-portrait-img {
+  transform: scale(1.03);
+}
+
+.about-portrait-badge {
+  position: absolute;
+  bottom: var(--space-3);
+  left: var(--space-3);
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #fff;
+  background-color: rgba(9, 13, 22, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.about-portrait-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #10b981;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.7);
+}
+
+/* ------------------------------------------------------------------------
+   3. Right Column: Narrative & Typography
+   ------------------------------------------------------------------------ */
+.about-col-right {
+  display: flex;
+  flex-direction: column;
+}
+
+.about-text {
+  margin-bottom: var(--space-8);
+}
+
+.about-text p {
+  font-size: clamp(1rem, 1.15vw, 1.0625rem);
+  line-height: var(--line-height-relaxed);
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-4);
+  max-width: 62ch;
+}
+
+.about-text p:last-child {
+  margin-bottom: 0;
+}
+
+.about-text strong {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.about-text em {
+  color: var(--color-text-primary);
+  font-style: normal;
+  font-weight: var(--font-weight-medium);
+}
+
+/* ------------------------------------------------------------------------
+   4. Compact Information Cards Grid
+   ------------------------------------------------------------------------ */
+.about-info-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.about-info-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: var(--space-4) var(--space-5);
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: 
+    background-color var(--transition-base),
+    border-color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.about-info-card:hover {
+  background-color: var(--color-bg-surface-elevated);
+  border-color: var(--color-border-hover);
+  transform: translateY(-1px);
+}
+
+.about-info-label {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.about-info-value {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  letter-spacing: -0.01em;
+  line-height: var(--line-height-snug);
+}
+
+.about-resume-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-accent) !important;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.about-resume-link:hover {
+  color: var(--color-accent-hover) !important;
+}
+
+.about-resume-link svg {
+  transition: transform var(--transition-fast);
+}
+
+.about-resume-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* ------------------------------------------------------------------------
+   5. Accessible Viewport Entrance Transitions
+   ------------------------------------------------------------------------ */
+.about-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: 
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger for compact info items */
+.about-info-card:nth-child(1) { transition-delay: 0.05s; }
+.about-info-card:nth-child(2) { transition-delay: 0.12s; }
+.about-info-card:nth-child(3) { transition-delay: 0.19s; }
+.about-info-card:nth-child(4) { transition-delay: 0.26s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .about-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .about-info-card:hover {
+    transform: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------------
+   6. Responsiveness
+   ------------------------------------------------------------------------ */
+@media (max-width: 640px) {
+  .about-section {
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-12);
+  }
+
+  .about-headline {
+    margin-bottom: var(--space-4);
+  }
+
+  .about-info-card {
+    padding: var(--space-3) var(--space-4);
+  }
+}

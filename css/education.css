@@ -1,0 +1,323 @@
+/* ==========================================================================
+   EDUCATION SECTION STYLES
+   Arman Singh — Portfolio
+   ========================================================================== */
+
+/* ------------------------------------------------------------------------
+   1. Section Layout & Rhythm
+   ------------------------------------------------------------------------ */
+.education-section {
+  position: relative;
+  border-top: 1px solid var(--color-border-subtle);
+  background-color: var(--color-bg-primary);
+}
+
+.education-timeline {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  margin-top: var(--space-8);
+  gap: var(--space-6);
+}
+
+/* ------------------------------------------------------------------------
+   2. Timeline Item Architecture
+   ------------------------------------------------------------------------ */
+.edu-item {
+  display: grid;
+  grid-template-columns: 1fr;
+  position: relative;
+  gap: var(--space-4);
+}
+
+@media (min-width: 900px) {
+  .edu-item {
+    grid-template-columns: 200px 48px 1fr;
+    gap: 0;
+    align-items: start;
+  }
+}
+
+/* Date / Period Column (Left on Desktop) */
+.edu-date-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+@media (min-width: 900px) {
+  .edu-date-col {
+    text-align: right;
+    padding-right: var(--space-6);
+    padding-top: var(--space-2);
+  }
+}
+
+.edu-year {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  letter-spacing: var(--letter-spacing-mono);
+  line-height: 1.2;
+}
+
+.edu-duration-detail {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-accent);
+  letter-spacing: 0.04em;
+}
+
+.edu-status-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #34D399;
+  padding: 0.15rem 0.5rem;
+  background-color: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.22);
+  border-radius: var(--radius-xs);
+  width: fit-content;
+  margin-top: var(--space-2);
+}
+
+@media (min-width: 900px) {
+  .edu-status-badge {
+    margin-left: auto;
+  }
+}
+
+/* Spine / Track Column (Center on Desktop) */
+.edu-spine-col {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .edu-spine-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    height: 100%;
+  }
+
+  .edu-node {
+    width: 14px;
+    height: 14px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg-primary);
+    border: 2px solid var(--color-accent);
+    box-shadow: 0 0 10px var(--color-accent-glow);
+    z-index: 2;
+    margin-top: 8px;
+    transition: transform var(--transition-base), background-color var(--transition-base);
+  }
+
+  .edu-item:hover .edu-node {
+    transform: scale(1.2);
+    background-color: var(--color-accent);
+  }
+
+  .edu-line {
+    position: absolute;
+    top: 26px;
+    bottom: -36px;
+    width: 2px;
+    background: linear-gradient(180deg, rgba(59, 130, 246, 0.35) 0%, rgba(255, 255, 255, 0.06) 100%);
+    z-index: 1;
+  }
+
+  /* Last item stops the spine */
+  .edu-item:last-child .edu-line {
+    display: none;
+  }
+}
+
+/* Content Card Column (Right on Desktop) */
+.edu-card-col {
+  background-color: var(--color-bg-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  position: relative;
+  transition: 
+    background-color var(--transition-base),
+    border-color var(--transition-base),
+    box-shadow var(--transition-base),
+    transform var(--transition-base);
+}
+
+.edu-card-col:hover {
+  background-color: rgba(15, 22, 38, 0.95);
+  border-color: var(--color-border-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.45);
+}
+
+/* Primary Degree Dominance (B.Tech LPU) */
+.edu-item--primary .edu-card-col {
+  border-color: rgba(59, 130, 246, 0.28);
+  background: linear-gradient(180deg, rgba(15, 22, 38, 1) 0%, rgba(11, 16, 28, 1) 100%);
+  box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.55), 0 0 20px rgba(59, 130, 246, 0.04);
+}
+
+.edu-item--primary:hover .edu-card-col {
+  border-color: rgba(59, 130, 246, 0.45);
+}
+
+/* Card Header */
+.edu-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.edu-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.edu-degree {
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  letter-spacing: var(--letter-spacing-tight);
+  line-height: var(--line-height-snug);
+}
+
+.edu-item--primary .edu-degree {
+  color: #ffffff;
+}
+
+.edu-institution {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-accent);
+}
+
+.edu-location {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-tertiary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Performance Score Pill (CGPA / Percentage) */
+.edu-score-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 0.35rem 0.85rem;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.edu-score-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.edu-score-val {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
+  letter-spacing: var(--letter-spacing-mono);
+}
+
+.edu-item--primary .edu-score-badge {
+  background-color: var(--color-accent-subtle);
+  border-color: var(--color-accent-border);
+}
+
+.edu-item--primary .edu-score-val {
+  color: var(--color-accent);
+}
+
+/* Metadata Row (Duration, Field, etc.) */
+.edu-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  padding-top: var(--space-3);
+  margin-top: var(--space-3);
+  border-top: 1px solid var(--color-border-subtle);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.edu-meta-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.edu-meta-dot {
+  color: var(--color-accent);
+}
+
+/* ------------------------------------------------------------------------
+   3. Viewport Transitions & Responsiveness
+   ------------------------------------------------------------------------ */
+.education-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: 
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.education-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger across items */
+.education-timeline .edu-item:nth-child(1) { transition-delay: 0.05s; }
+.education-timeline .edu-item:nth-child(2) { transition-delay: 0.12s; }
+.education-timeline .edu-item:nth-child(3) { transition-delay: 0.19s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .education-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .edu-card-col:hover,
+  .edu-node {
+    transform: none !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .edu-card-col {
+    padding: var(--space-4);
+  }
+
+  .edu-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .edu-score-badge {
+    align-items: flex-start;
+    width: 100%;
+    margin-top: var(--space-2);
+  }
+}

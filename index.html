@@ -1,0 +1,1857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arman Singh — Aspiring Software Developer</title>
+  <meta name="description" content="Portfolio of Arman Singh, B.Tech CSE student and Aspiring Software Developer specializing in Full-Stack Development, Backend Systems, and Data Structures & Algorithms.">
+  <meta name="theme-color" content="#090D16">
+
+  <!-- Pre-render theme synchronization to prevent FOUT (Flash of Unstyled Theme) -->
+  <script>
+    (function() {
+      try {
+        var s = localStorage.getItem('portfolio-theme');
+        var m = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var t = s || (m ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', t);
+        document.documentElement.style.colorScheme = t;
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Core Stylesheet Foundation -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/navbar.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/skills.css">
+  <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/education.css">
+  <link rel="stylesheet" href="css/certifications.css">
+  <link rel="stylesheet" href="css/coding-activity.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <!-- Premium Motion & Atmosphere System -->
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+<body>
+
+  <!-- ======================================================================
+       PREMIUM ANIMATED BACKGROUND SYSTEM
+       Decorative only — pointer-events: none, z-index: -2 / -1
+       ====================================================================== -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-blob bg-blob-1"></div>
+    <div class="bg-blob bg-blob-2"></div>
+    <div class="bg-blob bg-blob-3"></div>
+    <div class="bg-blob bg-blob-4"></div>
+  </div>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-vignette" aria-hidden="true"></div>
+  <canvas id="particles-canvas" aria-hidden="true" style="position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:100%;"></canvas>
+
+  <!-- Custom Cursor (Desktop only — hidden on touch devices via CSS) -->
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- ======================================================================
+       GLOBAL HEADER & NAVBAR
+       ====================================================================== -->
+  <header class="site-header" id="site-header">
+    <div class="container navbar">
+      <!-- Brand / Monogram -->
+      <a href="#home" class="nav-brand" aria-label="Arman Singh — Home">
+        <span class="nav-brand-name">Arman Singh</span>
+        <span class="nav-brand-tag" aria-hidden="true">B.Tech CSE</span>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="nav-menu-wrapper" aria-label="Main Navigation">
+        <ul class="nav-menu" role="menubar">
+          <li class="nav-item" role="none">
+            <a href="#home" class="nav-link is-active" role="menuitem">Home</a>
+          </li>
+          <li class="nav-item" role="none">
+            <a href="#about" class="nav-link" role="menuitem">About</a>
+          </li>
+          <li class="nav-item" role="none">
+            <a href="#skills" class="nav-link" role="menuitem">Skills</a>
+          </li>
+          <li class="nav-item" role="none">
+            <a href="#projects" class="nav-link" role="menuitem">Projects</a>
+          </li>
+          <li class="nav-item" role="none">
+            <a href="#coding-activity" class="nav-link" role="menuitem">Coding</a>
+          </li>
+          <li class="nav-item" role="none">
+            <a href="#education" class="nav-link" role="menuitem">Education</a>
+          </li>
+          <li class="nav-item" role="none">
+            <a href="#contact" class="nav-link" role="menuitem">Contact</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Right Action Area: Theme Toggle + Resume Button + Mobile Hamburger -->
+      <div class="nav-actions">
+        <!-- Theme Toggle Button (Desktop & Tablet) -->
+        <button type="button" class="theme-toggle-btn js-theme-toggle" aria-label="Switch to light theme" title="Switch theme (Shift+T)">
+          <span class="theme-toggle-icon theme-toggle-icon--dark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </span>
+          <span class="theme-toggle-icon theme-toggle-icon--light" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+        </button>
+
+        <a href="assets/docs/Arman_Singh_Resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-resume-btn" aria-label="View Arman Singh's verified resume (opens in new tab)">
+          <span>Resume</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17l9.2-9.2M17 17V7.8H7.8"/>
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button type="button" class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+          <span class="nav-toggle-bar"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Backdrop Overlay -->
+  <div class="mobile-overlay" id="mobile-overlay" aria-hidden="true"></div>
+
+  <!-- Mobile Drawer Menu -->
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+    <div class="mobile-drawer-header">
+      <span class="mobile-drawer-title">Navigation</span>
+      <div class="mobile-header-actions">
+        <button type="button" class="theme-toggle-btn js-theme-toggle" aria-label="Switch to light theme" title="Switch theme (Shift+T)">
+          <span class="theme-toggle-icon theme-toggle-icon--dark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </span>
+          <span class="theme-toggle-icon theme-toggle-icon--light" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+        </button>
+        <button type="button" class="mobile-close-btn" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <ul class="mobile-nav-list" role="menu">
+      <li role="none">
+        <a href="#home" class="mobile-nav-link is-active" role="menuitem">
+          <span>Home</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li role="none">
+        <a href="#about" class="mobile-nav-link" role="menuitem">
+          <span>About</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li role="none">
+        <a href="#skills" class="mobile-nav-link" role="menuitem">
+          <span>Skills</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li role="none">
+        <a href="#projects" class="mobile-nav-link" role="menuitem">
+          <span>Projects</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li role="none">
+        <a href="#coding-activity" class="mobile-nav-link" role="menuitem">
+          <span>Coding</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li role="none">
+        <a href="#education" class="mobile-nav-link" role="menuitem">
+          <span>Education</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li role="none">
+        <a href="#contact" class="mobile-nav-link" role="menuitem">
+          <span>Contact</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="mobile-drawer-footer">
+      <a href="assets/docs/Arman_Singh_Resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary mobile-resume-btn" aria-label="View Arman Singh's verified resume (opens in new tab)">
+        <span>View Resume</span>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17l9.2-9.2M17 17V7.8H7.8"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MAIN CONTENT CONTAINER
+       Section anchors configured for navigation alignment.
+       Content sections will be implemented sequentially per instructions.
+       ====================================================================== -->
+  <main id="main-content">
+    <!-- ====================================================================
+         HERO SECTION
+         ==================================================================== -->
+    <section id="home" class="hero-section" aria-label="Introduction & Overview">
+      <div class="container hero-container">
+        
+        <!-- Left Column: Identity, Headline, Value Proposition, Actions -->
+        <div class="hero-content">
+          
+          <!-- Candidate Availability & Status -->
+          <div class="hero-status-pill hero-animate-1" role="status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Available for Roles &amp; Internships</span>
+          </div>
+
+          <!-- Identity & Academic Foundation -->
+          <div class="hero-identity hero-animate-1">
+            <div class="hero-avatar-wrap" aria-hidden="true">
+              <img src="assets/images/arman-singh.jpg" alt="Arman Singh profile avatar" class="hero-avatar-img" width="40" height="40" />
+            </div>
+            <span class="hero-name-label">Arman Singh</span>
+            <span class="hero-role-pill">Aspiring Software Developer</span>
+          </div>
+
+          <!-- Main Visual Headline -->
+          <h1 class="hero-headline hero-animate-2">
+            Building Software That Solves Real Problems.
+          </h1>
+
+          <!-- Technical Focus Sub-heading Pills -->
+          <div class="hero-focus-tags hero-animate-3" aria-label="Core Engineering Focus Areas">
+            <span class="hero-focus-pill">Full-Stack Development</span>
+            <span class="hero-focus-dot" aria-hidden="true">•</span>
+            <span class="hero-focus-pill">Backend Development</span>
+            <span class="hero-focus-dot" aria-hidden="true">•</span>
+            <span class="hero-focus-pill">DSA</span>
+          </div>
+
+          <!-- Recruiter-Friendly Value Proposition -->
+          <p class="hero-description hero-animate-4">
+            B.Tech CSE student at <strong>Lovely Professional University</strong> focused on full-stack development, backend engineering, and problem solving. I enjoy building practical software, exploring systems-level concepts, and turning ideas into working products.
+          </p>
+
+          <!-- Primary Actions -->
+          <div class="hero-actions-row hero-animate-5">
+            <a href="#projects" class="btn btn-primary btn-lg hero-btn" aria-label="View My Projects">
+              <span>View My Projects</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+
+            <a href="assets/docs/Arman_Singh_Resume.pdf" target="_blank" rel="noopener noreferrer" download="Arman_Singh_Resume.pdf" class="btn btn-outline btn-lg hero-btn" aria-label="Download Arman Singh's verified resume (PDF)">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download Resume</span>
+            </a>
+          </div>
+
+          <!-- Verified Social Connect Links -->
+          <div class="hero-socials hero-animate-5">
+            <span class="hero-social-label">Connect:</span>
+            <div class="hero-social-list">
+              <a href="https://github.com/ArmanSingh9" target="_blank" rel="noopener noreferrer" class="hero-social-link" aria-label="Arman Singh GitHub Profile (opens in new tab)">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                </svg>
+                <span>GitHub</span>
+              </a>
+
+              <a href="https://www.linkedin.com/in/arman-singh9a3/" target="_blank" rel="noopener noreferrer" class="hero-social-link" aria-label="Arman Singh LinkedIn Profile (opens in new tab)">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                </svg>
+                <span>LinkedIn</span>
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Technical Identity Panel (Code / Development Identity) -->
+        <div class="hero-visual hero-animate-6" aria-hidden="false">
+          <div class="code-panel" role="region" aria-label="Interactive developer identity preview">
+            
+            <!-- Window Title Bar -->
+            <div class="code-panel-header">
+              <div class="code-window-controls" aria-hidden="true">
+                <span class="code-dot"></span>
+                <span class="code-dot"></span>
+                <span class="code-dot"></span>
+              </div>
+              <div class="code-tab">
+                <span class="code-tab-icon">TS</span>
+                <span>developer.ts</span>
+              </div>
+              <div class="code-status-tag">
+                <span class="code-status-dot"></span>
+                <span>Active</span>
+              </div>
+            </div>
+
+            <!-- Code Content Block -->
+            <pre class="code-content"><code><div class="code-line"><span class="code-num">1</span><span class="code-text"><span class="syn-comment">// Candidate Profile Configuration</span></span></div><div class="code-line"><span class="code-num">2</span><span class="code-text"><span class="syn-kw">const</span> <span class="syn-var">arman</span> <span class="syn-punct">=</span> <span class="syn-punct">{</span></span></div><div class="code-line"><span class="code-num">3</span><span class="code-text">  <span class="syn-prop">name</span><span class="syn-punct">:</span> <span class="syn-str">"Arman Singh"</span><span class="syn-punct">,</span></span></div><div class="code-line"><span class="code-num">4</span><span class="code-text">  <span class="syn-prop">education</span><span class="syn-punct">:</span> <span class="syn-str">"B.Tech CSE • LPU"</span><span class="syn-punct">,</span></span></div><div class="code-line"><span class="code-num">5</span><span class="code-text">  <span class="syn-prop">role</span><span class="syn-punct">:</span> <span class="syn-str">"Aspiring Software Developer"</span><span class="syn-punct">,</span></span></div><div class="code-line"><span class="code-num">6</span><span class="code-text">  <span class="syn-prop">focus</span><span class="syn-punct">:</span> <span class="syn-arr">[</span></span></div><div class="code-line"><span class="code-num">7</span><span class="code-text">    <span class="syn-str">"Full-Stack Development"</span><span class="syn-punct">,</span></span></div><div class="code-line"><span class="code-num">8</span><span class="code-text">    <span class="syn-str">"Backend Development"</span><span class="syn-punct">,</span></span></div><div class="code-line"><span class="code-num">9</span><span class="code-text">    <span class="syn-str">"Data Structures & Algorithms"</span></span></div><div class="code-line"><span class="code-num">10</span><span class="code-text">  <span class="syn-arr">]</span><span class="syn-punct">,</span></span></div><div class="code-line"><span class="code-num">11</span><span class="code-text">  <span class="syn-prop">coreStack</span><span class="syn-punct">:</span> <span class="syn-arr">[</span></span></div><div class="code-line"><span class="code-num">12</span><span class="code-text">    <span class="syn-str">"C++"</span><span class="syn-punct">,</span> <span class="syn-str">"Java"</span><span class="syn-punct">,</span> <span class="syn-str">"JavaScript"</span><span class="syn-punct">,</span></span></div><div class="code-line"><span class="code-num">13</span><span class="code-text">    <span class="syn-str">"Node.js"</span><span class="syn-punct">,</span> <span class="syn-str">"Express"</span><span class="syn-punct">,</span> <span class="syn-str">"MongoDB"</span><span class="syn-punct">,</span> <span class="syn-str">"SQL"</span></span></div><div class="code-line"><span class="code-num">14</span><span class="code-text">  <span class="syn-arr">]</span><span class="syn-punct">,</span></span></div><div class="code-line"><span class="code-num">15</span><span class="code-text">  <span class="syn-prop">building</span><span class="syn-punct">:</span> <span class="syn-bool">true</span></span></div><div class="code-line"><span class="code-num">16</span><span class="code-text"><span class="syn-punct">}</span><span class="syn-punct">;</span></span></div></code></pre>
+
+            <!-- Editor Status Bar Footer -->
+            <div class="code-panel-footer">
+              <div class="code-footer-left">
+                <span>UTF-8</span>
+                <span>TypeScript</span>
+              </div>
+              <div class="code-footer-right">
+                <span>● 0 errors</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ABOUT SECTION
+         ==================================================================== -->
+    <section id="about" class="section about-section" aria-label="About Arman Singh">
+      <div class="container about-container">
+        
+        <!-- Left Column: Section Kicker, Headline, Portrait, Positioning -->
+        <div class="about-col-left about-reveal">
+          <div class="section-kicker">About Me</div>
+          <h2 class="about-headline">
+            A developer who likes to understand how things work.
+          </h2>
+
+          <!-- Authentic Profile Portrait Frame -->
+          <div class="about-portrait-wrap">
+            <div class="about-portrait-frame">
+              <img src="assets/images/arman-singh.jpg" alt="Arman Singh — Aspiring Software Developer" class="about-portrait-img" width="400" height="400" loading="lazy" />
+              <div class="about-portrait-badge">
+                <span class="about-portrait-dot" aria-hidden="true"></span>
+                <span>Arman Singh · B.Tech CSE</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-meta-note">
+            <span class="about-meta-dot" aria-hidden="true"></span>
+            <span>Architecture · Core Systems · Problem Solving</span>
+          </div>
+        </div>
+
+        <!-- Right Column: Natural Narrative & Compact Info Cards -->
+        <div class="about-col-right about-reveal">
+          <div class="about-text">
+            <p>
+              I am a Computer Science student at <strong>Lovely Professional University</strong> with a strong curiosity for how software operates under the hood. My technical focus centers on full-stack web development, backend engineering, and foundational problem solving through Data Structures &amp; Algorithms.
+            </p>
+            <p>
+              Whether I am exploring process isolation and Linux system calls in C with my <em>Basic Container System</em>, designing APIs and schemas for <em>TemplateHub</em>, or collaborating in a team on <em>DSAverse</em>, I prefer building practical, well-engineered software. I am actively looking for software development opportunities where I can write clean code, learn from experienced engineering teams, and contribute to products that solve real problems.
+            </p>
+          </div>
+
+          <!-- Compact Information Cards -->
+          <div class="about-info-grid" role="list" aria-label="Key Profile Facts">
+            <div class="about-info-card" role="listitem">
+              <span class="about-info-label">Focus</span>
+              <span class="about-info-value">Full-Stack Development · Backend · DSA</span>
+            </div>
+            <div class="about-info-card" role="listitem">
+              <span class="about-info-label">Education</span>
+              <span class="about-info-value">B.Tech CSE · Lovely Professional University</span>
+            </div>
+            <div class="about-info-card" role="listitem">
+              <span class="about-info-label">Current Goal</span>
+              <span class="about-info-value">Software Development Opportunities</span>
+            </div>
+            <div class="about-info-card" role="listitem">
+              <span class="about-info-label">Curriculum Vitae</span>
+              <a href="assets/docs/Arman_Singh_Resume.pdf" target="_blank" rel="noopener noreferrer" class="about-info-value about-resume-link" aria-label="View Arman Singh's verified resume PDF">
+                <span>View Resume PDF</span>
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17l9.2-9.2M17 17V7.8H7.8"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         TECHNICAL SKILLS SECTION
+         ==================================================================== -->
+    <section id="skills" class="section skills-section" aria-label="Technical Skills">
+      <div class="container">
+        
+        <!-- Section Header -->
+        <div class="section-header skills-reveal">
+          <div class="section-kicker">Technical Skills</div>
+          <h2 class="section-title">Tools I use to build and solve.</h2>
+          <p class="section-description">
+            My technical foundation spans programming, full-stack development, databases, developer tooling and core computer science concepts.
+          </p>
+        </div>
+
+        <!-- 6-Category Skills Grid -->
+        <div class="skills-grid" role="list" aria-label="Skill Categories">
+          
+          <!-- 01 - Languages -->
+          <div class="skill-category-card skills-reveal" role="listitem">
+            <div class="skill-category-header">
+              <h3 class="skill-category-title">Languages</h3>
+              <span class="skill-category-num" aria-hidden="true">01</span>
+            </div>
+            <p class="skill-category-desc">
+              Programming foundations used across projects and core problem solving.
+            </p>
+            <div class="skill-tags-list" aria-label="Languages list">
+              <span class="skill-tag">C++</span>
+              <span class="skill-tag">Java</span>
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">HTML5</span>
+              <span class="skill-tag">CSS3</span>
+              <span class="skill-tag">SQL</span>
+            </div>
+          </div>
+
+          <!-- 02 - Backend -->
+          <div class="skill-category-card skills-reveal" role="listitem">
+            <div class="skill-category-header">
+              <h3 class="skill-category-title">Backend</h3>
+              <span class="skill-category-num" aria-hidden="true">02</span>
+            </div>
+            <p class="skill-category-desc">
+              Server-side runtimes and frameworks for web APIs and services.
+            </p>
+            <div class="skill-tags-list" aria-label="Backend technologies list">
+              <span class="skill-tag">Node.js</span>
+              <span class="skill-tag">Express.js</span>
+            </div>
+          </div>
+
+          <!-- 03 - Databases -->
+          <div class="skill-category-card skills-reveal" role="listitem">
+            <div class="skill-category-header">
+              <h3 class="skill-category-title">Databases</h3>
+              <span class="skill-category-num" aria-hidden="true">03</span>
+            </div>
+            <p class="skill-category-desc">
+              Relational and document storage solutions for structured data.
+            </p>
+            <div class="skill-tags-list" aria-label="Databases list">
+              <span class="skill-tag">MySQL</span>
+              <span class="skill-tag">MongoDB</span>
+            </div>
+          </div>
+
+          <!-- 04 - Developer Tools -->
+          <div class="skill-category-card skills-reveal" role="listitem">
+            <div class="skill-category-header">
+              <h3 class="skill-category-title">Developer Tools</h3>
+              <span class="skill-category-num" aria-hidden="true">04</span>
+            </div>
+            <p class="skill-category-desc">
+              Essential tooling for coding, testing, debugging, and version control.
+            </p>
+            <div class="skill-tags-list" aria-label="Developer tools list">
+              <span class="skill-tag">VS Code</span>
+              <span class="skill-tag">Postman</span>
+              <span class="skill-tag">npm</span>
+              <span class="skill-tag">Git</span>
+              <span class="skill-tag">GitHub</span>
+            </div>
+          </div>
+
+          <!-- 05 - Computer Science -->
+          <div class="skill-category-card skills-reveal" role="listitem">
+            <div class="skill-category-header">
+              <h3 class="skill-category-title">Computer Science</h3>
+              <span class="skill-category-num" aria-hidden="true">05</span>
+            </div>
+            <p class="skill-category-desc">
+              Core academic principles of computing, systems, and algorithms.
+            </p>
+            <div class="skill-tags-list" aria-label="Computer Science concepts list">
+              <span class="skill-tag">Data Structures &amp; Algorithms</span>
+              <span class="skill-tag">DBMS</span>
+              <span class="skill-tag">Operating Systems</span>
+              <span class="skill-tag">Computer Networks</span>
+            </div>
+          </div>
+
+          <!-- 06 - Soft Skills -->
+          <div class="skill-category-card skills-reveal" role="listitem">
+            <div class="skill-category-header">
+              <h3 class="skill-category-title">Soft Skills</h3>
+              <span class="skill-category-num" aria-hidden="true">06</span>
+            </div>
+            <p class="skill-category-desc">
+              Interpersonal attributes for collaborative and agile environments.
+            </p>
+            <div class="skill-tags-list" aria-label="Soft skills list">
+              <span class="skill-tag">Team Collaboration</span>
+              <span class="skill-tag">Adaptability</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+    <!-- ====================================================================
+         FEATURED PROJECTS SECTION
+         ==================================================================== -->
+    <section id="projects" class="section projects-section" aria-label="Featured Projects">
+      <div class="container">
+        
+        <!-- Section Header -->
+        <div class="section-header projects-reveal">
+          <div class="section-kicker">Featured Projects</div>
+          <h2 class="section-title">Engineering Systems &amp; Working Products.</h2>
+          <p class="section-description">
+            A selection of technical projects exploring process isolation, full-stack persistence, and collaborative platform architecture.
+          </p>
+        </div>
+
+        <!-- Editorial Projects Showcase -->
+        <div class="projects-list">
+
+          <!-- ================================================================
+               PROJECT 01: BASIC CONTAINER SYSTEM (Highest Priority)
+               ================================================================ -->
+          <article class="project-card project-card--featured projects-reveal" aria-labelledby="proj-01-title">
+            <div class="project-content">
+              <div>
+                <div class="project-meta-header">
+                  <span class="project-num">01</span>
+                  <span class="project-tag">Systems Programming • Linux Internals</span>
+                  <span class="project-badge">Featured System</span>
+                </div>
+                <h3 class="project-title" id="proj-01-title">Basic Container System</h3>
+                <p class="project-subtitle">Lightweight Docker-like Container Runtime</p>
+                <p class="project-desc">
+                  Designed a lightweight Docker-like container runtime from scratch in C using Linux system calls, creating an isolated execution environment without relying on an existing container framework.
+                </p>
+
+                <!-- Technical Highlights -->
+                <ul class="project-highlights-list" aria-label="Key engineering highlights">
+                  <li class="project-highlight-item">
+                    <span class="project-highlight-icon">›</span>
+                    <span>Process, hostname, and filesystem isolation using Linux namespaces</span>
+                  </li>
+                  <li class="project-highlight-item">
+                    <span class="project-highlight-icon">›</span>
+                    <span>Direct syscall integration: <code>clone()</code>, PID namespace, UTS namespace, <code>chroot()</code>, <code>execve()</code></span>
+                  </li>
+                  <li class="project-highlight-item">
+                    <span class="project-highlight-icon">›</span>
+                    <span>Node.js &amp; Express web dashboard streaming live container command execution to browser</span>
+                  </li>
+                  <li class="project-highlight-item">
+                    <span class="project-highlight-icon">›</span>
+                    <span>40+ Linux commands verified in sandboxed runtime</span>
+                  </li>
+                </ul>
+
+                <!-- Tech Stack Pills -->
+                <div class="project-tech-list" aria-label="Technologies used">
+                  <span class="project-tech-pill">C</span>
+                  <span class="project-tech-pill">Linux</span>
+                  <span class="project-tech-pill">System Calls</span>
+                  <span class="project-tech-pill">Process Management</span>
+                  <span class="project-tech-pill">Namespaces</span>
+                  <span class="project-tech-pill">Node.js</span>
+                  <span class="project-tech-pill">Express.js</span>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="project-actions">
+                <button type="button" class="btn btn-primary btn-sm js-open-case-study" data-project-id="basic-container-system" aria-haspopup="dialog">
+                  <span>View Case Study</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </button>
+                <a href="https://github.com/ArmanSingh9/basic-container-c" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" aria-label="View Basic Container System source code on GitHub (opens in new tab)">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                  </svg>
+                  <span>GitHub Repository</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Real Project Screenshot Visual -->
+            <div class="project-visual-wrapper">
+              <div class="project-visual-header">
+                <div class="project-visual-dots">
+                  <span class="project-visual-dot"></span>
+                  <span class="project-visual-dot"></span>
+                  <span class="project-visual-dot"></span>
+                </div>
+                <span>RUNTIME DASHBOARD // NODE.JS &amp; C RUNTIME</span>
+              </div>
+              <div class="project-visual-image-frame">
+                <img 
+                  src="assets/projects/basic-container-dashboard.png" 
+                  alt="BasicContainer web dashboard running isolated Linux terminal commands inside custom C container runtime with PID and UTS namespaces" 
+                  class="project-real-screenshot" 
+                  loading="lazy"
+                  width="1280"
+                  height="800"
+                />
+              </div>
+              <div class="project-visual-caption">
+                <span class="project-visual-caption-tag">
+                  <span class="project-visual-caption-dot" aria-hidden="true"></span>
+                  <span>Live Web Interface</span>
+                </span>
+                <span>Node.js / Express ➔ C Syscalls</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- ================================================================
+               PROJECT 02: TEMPLATEHUB
+               ================================================================ -->
+          <article class="project-card projects-reveal" aria-labelledby="proj-02-title">
+            <div class="project-content">
+              <div>
+                <div class="project-meta-header">
+                  <span class="project-num">02</span>
+                  <span class="project-tag">Full-Stack Web Development • REST API</span>
+                  <span class="project-badge">Full-Stack Platform</span>
+                </div>
+                <h3 class="project-title" id="proj-02-title">TemplateHub</h3>
+                <p class="project-subtitle">Full-Stack Template Sharing Platform</p>
+                <p class="project-desc">
+                  Developed a full-stack platform for uploading, discovering, rating and downloading reusable templates across multiple categories with complete persistence.
+                </p>
+
+                <!-- Technical Highlights -->
+                <ul class="project-highlights-list" aria-label="Key engineering highlights">
+                  <li class="project-highlight-item">
+                    <span class="project-highlight-icon">›</span>
+                    <span>End-to-end template lifecycle: upload, download, ratings, and discovery</span>
+                  </li>
+                  <li class="project-highlight-item">
+                    <span class="project-highlight-icon">›</span>
+                    <span>Dynamic category filtering across Education, Business, Design, Technology, Healthcare, Legal, and Marketing</span>
+                  </li>
+                  <li class="project-highlight-item">
+                    <span class="project-highlight-icon">›</span>
+                    <span>Community rating system, popularity ranking algorithms, and creator leaderboard</span>
+                  </li>
+                  <li class="project-highlight-item">
+                    <span class="project-highlight-icon">›</span>
+                    <span>RESTful API architecture with full CRUD workflows backed by MongoDB</span>
+                  </li>
+                </ul>
+
+                <!-- Tech Stack Pills -->
+                <div class="project-tech-list" aria-label="Technologies used">
+                  <span class="project-tech-pill">JavaScript</span>
+                  <span class="project-tech-pill">HTML5</span>
+                  <span class="project-tech-pill">CSS3</span>
+                  <span class="project-tech-pill">Node.js</span>
+                  <span class="project-tech-pill">Express.js</span>
+                  <span class="project-tech-pill">MongoDB</span>
+                  <span class="project-tech-pill">Git</span>
+                  <span class="project-tech-pill">Vercel</span>
+                  <span class="project-tech-pill">Render</span>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="project-actions">
+                <button type="button" class="btn btn-secondary btn-sm js-open-case-study" data-project-id="templatehub" aria-haspopup="dialog">
+                  <span>View Case Study</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </button>
+                <a href="https://the-template-hub-frontend.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" aria-label="View TemplateHub live demo (opens in new tab)">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17l9.2-9.2M17 17V7.8H7.8"/>
+                  </svg>
+                  <span>Live Demo</span>
+                </a>
+                <a href="https://github.com/ArmanSingh9/TemplateSharingPlatform" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" aria-label="View TemplateHub source code on GitHub (opens in new tab)">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Workflow Schematic Visual -->
+            <div class="project-visual-wrapper" aria-hidden="true">
+              <div class="project-visual-header">
+                <div class="project-visual-dots">
+                  <span class="project-visual-dot"></span>
+                  <span class="project-visual-dot"></span>
+                  <span class="project-visual-dot"></span>
+                </div>
+                <span>DATA PIPELINE // DISCOVERY &amp; STORAGE</span>
+              </div>
+              <div class="project-visual-body">
+                <div class="schematic-step">
+                  <div class="schematic-box">
+                    <span class="schematic-label">Client Action</span>
+                    <span class="schematic-value">Upload &amp; Metadata Submission</span>
+                  </div>
+                </div>
+                <div class="schematic-arrow">↓ REST API Validation</div>
+                <div class="schematic-step">
+                  <div class="schematic-box">
+                    <span class="schematic-label">Routing &amp; Service</span>
+                    <span class="schematic-value">Express.js CRUD Controllers</span>
+                  </div>
+                </div>
+                <div class="schematic-arrow">↓ Query &amp; Indexing</div>
+                <div class="schematic-step">
+                  <div class="schematic-box">
+                    <span class="schematic-label">Filtering Engine</span>
+                    <span class="schematic-value">7+ Dynamic Categories &amp; Ratings</span>
+                  </div>
+                </div>
+                <div class="schematic-arrow">↓ Persistence Layer</div>
+                <div class="schematic-step">
+                  <div class="schematic-box">
+                    <span class="schematic-label">Database</span>
+                    <span class="schematic-value">MongoDB Document Collections</span>
+                  </div>
+                </div>
+                <div class="schematic-tags-row">
+                  <span class="schematic-badge">CRUD APIs</span>
+                  <span class="schematic-badge">Leaderboards</span>
+                  <span class="schematic-badge">Multi-Category</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ================================================================
+               PROJECT 03: DSAVERSE (Explicit Team Project Context)
+               ================================================================ -->
+          <article class="project-card projects-reveal" aria-labelledby="proj-03-title">
+            <div class="project-content">
+              <div>
+                <div class="project-meta-header">
+                  <span class="project-num">03</span>
+                  <span class="project-tag">Collaborative Platform • Admin Panel &amp; Security</span>
+                  <span class="project-badge project-badge--team">Team Project (5 Members) — Admin Panel Lead</span>
+                </div>
+                <h3 class="project-title" id="proj-03-title">DSAverse</h3>
+                <p class="project-subtitle">AI-Powered DSA Learning &amp; Visualization Platform</p>
+                <p class="project-desc">
+                  Worked as part of a 5-person team on a 10-module full-stack DSA learning platform, contributing primarily as the architect and builder of the centralized Admin Panel and security layer.
+                </p>
+
+                <!-- Technical Highlights -->
+                <ul class="project-highlights-list" aria-label="Key engineering highlights">
+                  <li class="project-highlight-item">
+                    <span class="project-highlight-icon">›</span>
+                    <span><strong>Team Role:</strong> Built and architected the complete Admin Panel within a 5-member team</span>
+                  </li>
+                  <li class="project-highlight-item">
+                    <span class="project-highlight-icon">›</span>
+                    <span>Centralized management across 22 published DSA topics, algorithms, problems, and quizzes</span>
+                  </li>
+                  <li class="project-highlight-item">
+                    <span class="project-highlight-icon">›</span>
+                    <span>Created dynamic CMS workflows enabling live curriculum updates without code modifications</span>
+                  </li>
+                  <li class="project-highlight-item">
+                    <span class="project-highlight-icon">›</span>
+                    <span>Implemented JWT authentication, Bcrypt hashing, Google OAuth, Helmet, and rate limiting</span>
+                  </li>
+                </ul>
+
+                <!-- Tech Stack Pills -->
+                <div class="project-tech-list" aria-label="Technologies used">
+                  <span class="project-tech-pill">React.js</span>
+                  <span class="project-tech-pill">Vite</span>
+                  <span class="project-tech-pill">Tailwind CSS</span>
+                  <span class="project-tech-pill">Node.js</span>
+                  <span class="project-tech-pill">Express.js</span>
+                  <span class="project-tech-pill">MongoDB Atlas</span>
+                  <span class="project-tech-pill">Mongoose</span>
+                  <span class="project-tech-pill">JWT</span>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="project-actions">
+                <button type="button" class="btn btn-secondary btn-sm js-open-case-study" data-project-id="dsaverse" aria-haspopup="dialog">
+                  <span>View Case Study</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </button>
+                <a href="https://dsa-verse-ten.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" aria-label="View DSAverse live site (opens in new tab)">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17l9.2-9.2M17 17V7.8H7.8"/>
+                  </svg>
+                  <span>Live Site</span>
+                </a>
+                <a href="https://github.com/Saikat-Hossain-4/dsaVerse" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" aria-label="View DSAverse on GitHub (opens in new tab)">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                  </svg>
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Real Project Screenshot Visual: Admin Panel -->
+            <div class="project-visual-wrapper">
+              <div class="project-visual-header">
+                <div class="project-visual-dots">
+                  <span class="project-visual-dot"></span>
+                  <span class="project-visual-dot"></span>
+                  <span class="project-visual-dot"></span>
+                </div>
+                <span>ADMIN PANEL // DYNAMIC CMS WORKFLOW</span>
+              </div>
+              <div class="project-visual-image-frame">
+                <img 
+                  src="assets/projects/dsaverse-admin.png" 
+                  alt="DSAverse Admin Panel engineered by Arman Singh showing centralized content management, dynamic topic publishing, and administrative dashboard controls" 
+                  class="project-real-screenshot" 
+                  loading="lazy"
+                  width="1919"
+                  height="943"
+                />
+              </div>
+              <div class="project-visual-caption">
+                <span class="project-visual-caption-tag">
+                  <span class="project-visual-caption-dot" aria-hidden="true"></span>
+                  <span>Admin Contribution</span>
+                </span>
+                <span>Centralized Curriculum CMS (22 Topics)</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CODING ACTIVITY & GITHUB SECTION
+         ==================================================================== -->
+    <section id="coding-activity" class="section coding-activity-section" aria-label="Coding Activity and GitHub">
+      <div class="container">
+        
+        <!-- Section Header -->
+        <!-- Section Header -->
+        <div class="section-header coding-reveal">
+          <div class="section-kicker">Coding Activity</div>
+          <h2 class="section-title">Practicing DSA. Building on GitHub.</h2>
+          <p class="section-description">
+            Actively solving data structures and algorithms problems across multiple platforms, with live project contributions tracked on GitHub.
+          </p>
+        </div>
+
+        <!-- Two-column grid: GitHub + Platforms -->
+        <div class="coding-activity-grid coding-reveal">
+
+          <!-- GitHub Column -->
+          <div class="github-col">
+            <div class="coding-col-header">
+              <p class="coding-col-title">GitHub Activity</p>
+            </div>
+
+            <div class="coding-card" id="gh-card" data-state="loading">
+              <div class="gh-card-header">
+                <div class="gh-identity">
+                  <div class="gh-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                  </div>
+                  <div>
+                    <span class="gh-username">ArmanSingh9</span>
+                    <span class="gh-username-tag">github.com/ArmanSingh9</span>
+                  </div>
+                </div>
+                <a href="https://github.com/ArmanSingh9" target="_blank" rel="noopener noreferrer" class="gh-profile-link" aria-label="View GitHub profile (opens in new tab)">
+                  <span>View Profile</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
+                </a>
+              </div>
+
+              <div class="gh-stats-row live-data">
+                <div class="gh-stat">
+                  <span class="gh-stat-number skel" data-gh="repos">—</span>
+                  <span class="gh-stat-label">Repositories</span>
+                </div>
+                <div class="gh-stat">
+                  <span class="gh-stat-number skel" data-gh="followers">—</span>
+                  <span class="gh-stat-label">Followers</span>
+                </div>
+                <div class="gh-stat">
+                  <span class="gh-stat-number skel" data-gh="member-since">—</span>
+                  <span class="gh-stat-label">Member Since</span>
+                </div>
+              </div>
+
+              <div class="gh-graph-area">
+                <p class="gh-graph-label">Contribution Activity</p>
+                <img
+                  src="https://ghchart.rshah.org/3B82F6/ArmanSingh9"
+                  alt="Arman Singh GitHub contribution graph"
+                  class="gh-graph-img"
+                  loading="lazy"
+                  width="700"
+                  height="112"
+                />
+              </div>
+
+              <div class="error-fallback">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span>Could not load live data —</span>
+                <a href="https://github.com/ArmanSingh9" target="_blank" rel="noopener noreferrer" style="color:var(--color-accent);font-weight:600;">view profile on GitHub</a>
+              </div>
+
+              <div class="gh-repos-section">
+                <p class="gh-repos-label">Project Repositories</p>
+                <ul class="gh-repo-list" aria-label="GitHub project repositories">
+                  <li class="gh-repo-item">
+                    <span class="gh-repo-name">basic-container-c</span>
+                    <span class="gh-repo-lang">C</span>
+                    <a href="https://github.com/ArmanSingh9/basic-container-c" target="_blank" rel="noopener noreferrer" class="gh-repo-link" aria-label="View Basic Container System on GitHub">
+                      <span>View</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
+                    </a>
+                  </li>
+                  <li class="gh-repo-item">
+                    <span class="gh-repo-name">TemplateSharingPlatform</span>
+                    <span class="gh-repo-lang">JavaScript</span>
+                    <a href="https://github.com/ArmanSingh9/TemplateSharingPlatform" target="_blank" rel="noopener noreferrer" class="gh-repo-link" aria-label="View TemplateHub on GitHub">
+                      <span>View</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
+                    </a>
+                  </li>
+                  <li class="gh-repo-item">
+                    <span class="gh-repo-name">dsaVerse (team repo)</span>
+                    <span class="gh-repo-lang">JavaScript</span>
+                    <a href="https://github.com/Saikat-Hossain-4/dsaVerse" target="_blank" rel="noopener noreferrer" class="gh-repo-link" aria-label="View DSAverse on GitHub">
+                      <span>View</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Platforms Column -->
+          <div class="platforms-col">
+            <div class="coding-col-header">
+              <p class="coding-col-title">Coding Platforms</p>
+            </div>
+
+            <!-- LeetCode Card (live data) -->
+            <div class="coding-card" id="lc-card" data-state="loading" aria-label="LeetCode profile">
+              <div class="platform-card-inner">
+                <div class="platform-header">
+                  <div class="platform-identity">
+                    <div class="platform-logo platform-logo--lc" aria-hidden="true">LC</div>
+                    <div>
+                      <span class="platform-name">LeetCode</span>
+                      <span class="platform-username">ArmanSingh9</span>
+                    </div>
+                  </div>
+                  <a href="https://leetcode.com/u/ArmanSingh9/" target="_blank" rel="noopener noreferrer" class="platform-view-link" aria-label="View LeetCode profile (opens in new tab)">
+                    <span>Profile</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
+                  </a>
+                </div>
+                <div class="platform-stats-grid platform-stats-grid--3 live-data">
+                  <div class="platform-stat">
+                    <span class="platform-stat-num skel" data-lc="solved">—</span>
+                    <span class="platform-stat-label">Solved</span>
+                  </div>
+                  <div class="platform-stat">
+                    <span class="platform-stat-num skel" data-lc="easy">—</span>
+                    <span class="platform-stat-label">Easy</span>
+                  </div>
+                  <div class="platform-stat">
+                    <span class="platform-stat-num skel" data-lc="medium">—</span>
+                    <span class="platform-stat-label">Medium</span>
+                  </div>
+                </div>
+                <div class="platform-recent live-data">
+                  <span class="platform-recent-label">Latest</span>
+                  <div>
+                    <span class="platform-recent-value skel" data-lc="recent-title">Loading...</span><span class="platform-lang-tag" data-lc="recent-lang"></span>
+                  </div>
+                </div>
+                <div class="error-fallback" style="margin-top:0.75rem;">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  <span>Live data unavailable —</span>
+                  <a href="https://leetcode.com/u/ArmanSingh9/" target="_blank" rel="noopener noreferrer" style="color:var(--color-accent);font-weight:600;">view profile</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- CodeChef Card (no public API) -->
+            <div class="coding-card" id="cc-card" data-state="loading" aria-label="CodeChef profile">
+              <div class="platform-card-inner">
+                <div class="platform-header">
+                  <div class="platform-identity">
+                    <div class="platform-logo platform-logo--cc" aria-hidden="true">CC</div>
+                    <div>
+                      <span class="platform-name">CodeChef</span>
+                      <span class="platform-username">arman_singh02</span>
+                    </div>
+                  </div>
+                  <a href="https://www.codechef.com/users/arman_singh02" target="_blank" rel="noopener noreferrer" class="platform-view-link" aria-label="View CodeChef profile (opens in new tab)">
+                    <span>Profile</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
+                  </a>
+                </div>
+                <div class="platform-focus-pill">
+                  <span class="platform-focus-dot" aria-hidden="true"></span>
+                  <span>Data Structures &amp; Algorithms — active</span>
+                </div>
+                <p class="platform-no-api-note">
+                  CodeChef does not offer a public profile API. Visit the profile to view ratings, contest history, and problems solved.
+                </p>
+                <div class="platform-cta-area">
+                  <a href="https://www.codechef.com/users/arman_singh02" target="_blank" rel="noopener noreferrer" class="platform-cta-link" aria-label="View CodeChef profile (opens in new tab)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    <span>View on CodeChef</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <!-- GeeksforGeeks Card (no public API) -->
+            <div class="coding-card" id="gfg-card" data-state="loading" aria-label="GeeksforGeeks profile">
+              <div class="platform-card-inner">
+                <div class="platform-header">
+                  <div class="platform-identity">
+                    <div class="platform-logo platform-logo--gfg" aria-hidden="true">GfG</div>
+                    <div>
+                      <span class="platform-name">GeeksforGeeks</span>
+                      <span class="platform-username">armansingh</span>
+                    </div>
+                  </div>
+                  <a href="https://www.geeksforgeeks.org/profile/armansingh" target="_blank" rel="noopener noreferrer" class="platform-view-link" aria-label="View GeeksforGeeks profile (opens in new tab)">
+                    <span>Profile</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
+                  </a>
+                </div>
+                <div class="platform-focus-pill">
+                  <span class="platform-focus-dot" aria-hidden="true"></span>
+                  <span>Data Structures &amp; Algorithms — active</span>
+                </div>
+                <p class="platform-no-api-note">
+                  GeeksforGeeks does not provide a public profile API. Visit the profile to see problems solved, difficulty breakdown, and streak.
+                </p>
+                <div class="platform-cta-area">
+                  <a href="https://www.geeksforgeeks.org/profile/armansingh" target="_blank" rel="noopener noreferrer" class="platform-cta-link" aria-label="View GeeksforGeeks profile (opens in new tab)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    <span>View on GeeksforGeeks</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- end platforms-col -->
+
+        </div><!-- end coding-activity-grid -->
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         EDUCATION SECTION
+         ==================================================================== -->
+    <section id="education" class="section education-section" aria-label="Education &amp; Academic Background">
+      <div class="container">
+        
+        <!-- Section Header -->
+        <div class="section-header education-reveal">
+          <div class="section-kicker">Education</div>
+          <h2 class="section-title">Academic foundation.</h2>
+          <p class="section-description">
+            Currently pursuing a B.Tech in Computer Science and Engineering, building a strong foundation across software development and core computer science.
+          </p>
+        </div>
+
+        <!-- Editorial Timeline Layout -->
+        <div class="education-timeline">
+          
+          <!-- ================================================================
+               01. CURRENT DEGREE (Primary / Dominant)
+               ================================================================ -->
+          <article class="edu-item edu-item--primary education-reveal" aria-labelledby="edu-01-title">
+            <!-- Left Column: Dates & Status -->
+            <div class="edu-date-col">
+              <span class="edu-year">2024 — PRESENT</span>
+              <span class="edu-duration-detail">August 2024 – Present</span>
+              <span class="edu-status-badge">Currently Pursuing</span>
+            </div>
+
+            <!-- Center Column: Node Spine Track (Desktop) -->
+            <div class="edu-spine-col" aria-hidden="true">
+              <span class="edu-node"></span>
+              <span class="edu-line"></span>
+            </div>
+
+            <!-- Right Column: Degree Card -->
+            <div class="edu-card-col">
+              <div class="edu-header">
+                <div class="edu-title-group">
+                  <h3 class="edu-degree" id="edu-01-title">Bachelor of Technology in Computer Science and Engineering</h3>
+                  <span class="edu-institution">Lovely Professional University</span>
+                  <span class="edu-location">Phagwara, Punjab</span>
+                </div>
+                <!-- Score Pill -->
+                <div class="edu-score-badge" aria-label="Current Cumulative Grade Point Average">
+                  <span class="edu-score-label">CGPA</span>
+                  <span class="edu-score-val">6.80</span>
+                </div>
+              </div>
+
+              <!-- Metadata Details -->
+              <div class="edu-meta-row">
+                <div class="edu-meta-item">
+                  <span class="edu-meta-dot">●</span>
+                  <span>Major: Computer Science and Engineering</span>
+                </div>
+                <div class="edu-meta-item">
+                  <span class="edu-meta-dot">●</span>
+                  <span>Level: Undergraduate</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ================================================================
+               02. SENIOR SECONDARY (Class XII)
+               ================================================================ -->
+          <article class="edu-item education-reveal" aria-labelledby="edu-02-title">
+            <!-- Left Column: Dates -->
+            <div class="edu-date-col">
+              <span class="edu-year">2022 — 2023</span>
+              <span class="edu-duration-detail">April 2022 – May 2023</span>
+            </div>
+
+            <!-- Center Column: Node Spine Track (Desktop) -->
+            <div class="edu-spine-col" aria-hidden="true">
+              <span class="edu-node"></span>
+              <span class="edu-line"></span>
+            </div>
+
+            <!-- Right Column: Qualification Card -->
+            <div class="edu-card-col">
+              <div class="edu-header">
+                <div class="edu-title-group">
+                  <h3 class="edu-degree" id="edu-02-title">Senior Secondary — Class XII</h3>
+                  <span class="edu-institution">Shree Jee International School</span>
+                  <span class="edu-location">Chitrakoot, Uttar Pradesh</span>
+                </div>
+                <!-- Score Pill -->
+                <div class="edu-score-badge" aria-label="Class 12 Percentage">
+                  <span class="edu-score-label">Percentage</span>
+                  <span class="edu-score-val">73.4%</span>
+                </div>
+              </div>
+
+              <!-- Metadata Details -->
+              <div class="edu-meta-row">
+                <div class="edu-meta-item">
+                  <span class="edu-meta-dot">●</span>
+                  <span>Senior Secondary Education</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- ================================================================
+               03. SECONDARY (Class X)
+               ================================================================ -->
+          <article class="edu-item education-reveal" aria-labelledby="edu-03-title">
+            <!-- Left Column: Dates -->
+            <div class="edu-date-col">
+              <span class="edu-year">2020 — 2021</span>
+              <span class="edu-duration-detail">April 2020 – May 2021</span>
+            </div>
+
+            <!-- Center Column: Node Spine Track (Desktop) -->
+            <div class="edu-spine-col" aria-hidden="true">
+              <span class="edu-node"></span>
+              <span class="edu-line"></span>
+            </div>
+
+            <!-- Right Column: Qualification Card -->
+            <div class="edu-card-col">
+              <div class="edu-header">
+                <div class="edu-title-group">
+                  <h3 class="edu-degree" id="edu-03-title">Secondary — Class X</h3>
+                  <span class="edu-institution">Shree Jee International School</span>
+                  <span class="edu-location">Chitrakoot, Uttar Pradesh</span>
+                </div>
+                <!-- Score Pill -->
+                <div class="edu-score-badge" aria-label="Class 10 Percentage">
+                  <span class="edu-score-label">Percentage</span>
+                  <span class="edu-score-val">79%</span>
+                </div>
+              </div>
+
+              <!-- Metadata Details -->
+              <div class="edu-meta-row">
+                <div class="edu-meta-item">
+                  <span class="edu-meta-dot">●</span>
+                  <span>Secondary Education</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         CERTIFICATIONS SECTION
+         ==================================================================== -->
+    <section id="certifications" class="section certifications-section" aria-label="Certifications &amp; Continuous Learning">
+      <div class="container">
+        
+        <!-- Section Header -->
+        <div class="section-header certifications-reveal">
+          <div class="section-kicker">Certifications</div>
+          <h2 class="section-title">Learning beyond the classroom.</h2>
+          <p class="section-description">
+            Certifications that complement my academic foundation and practical development work.
+          </p>
+        </div>
+
+        <!-- 7-Item Refined Editorial Grid -->
+        <div class="cert-grid" role="list" aria-label="Certifications list">
+          
+          <!-- 01. Database Management System Part - 2 (Technical) -->
+          <article class="cert-card cert-card--technical certifications-reveal" role="listitem" data-cert-key="dbms-infosys" tabindex="0" aria-label="View Database Management System Part - 2 Certificate">
+            <div>
+              <div class="cert-card-header">
+                <div class="cert-header-left">
+                  <span class="cert-num">01</span>
+                  <span class="cert-category-badge cert-category-badge--technical">Technical</span>
+                </div>
+                <span class="cert-status-badge">
+                  <span class="cert-status-dot" aria-hidden="true"></span>
+                  Verified Credential
+                </span>
+              </div>
+              <h3 class="cert-title">Database Management System Part - 2</h3>
+              <div class="cert-issuer-line">
+                <span>Infosys Springboard</span>
+                <span class="cert-partner-tag">· Infosys Limited</span>
+              </div>
+            </div>
+            <div class="cert-footer-meta">
+              <span class="cert-date">August 14, 2026</span>
+              <button type="button" class="cert-view-btn js-open-cert" data-cert-key="dbms-infosys" aria-label="View Database Management System certificate preview">
+                <span>View Certificate</span>
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 02. Data Structure and Algorithm (Technical) -->
+          <article class="cert-card cert-card--technical certifications-reveal" role="listitem" data-cert-key="dsa-neocolab" tabindex="0" aria-label="View Data Structure and Algorithm Certificate">
+            <div>
+              <div class="cert-card-header">
+                <div class="cert-header-left">
+                  <span class="cert-num">02</span>
+                  <span class="cert-category-badge cert-category-badge--technical">Technical</span>
+                </div>
+                <span class="cert-status-badge">
+                  <span class="cert-status-dot" aria-hidden="true"></span>
+                  Appreciation Award
+                </span>
+              </div>
+              <h3 class="cert-title">Data Structure and Algorithm</h3>
+              <div class="cert-issuer-line">
+                <span>neo colab</span>
+                <span class="cert-partner-tag">· Lovely Professional University</span>
+              </div>
+              <div class="cert-credential-row">
+                <span class="cert-id-label">ID:</span>
+                <span class="cert-id-value">345P9bQ5dn7bo5dp7Bq1</span>
+                <button type="button" class="cert-copy-id-btn js-copy-id-btn" data-id="345P9bQ5dn7bo5dp7Bq1" title="Copy Credential ID" aria-label="Copy Credential ID 345P9bQ5dn7bo5dp7Bq1">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="cert-footer-meta">
+              <span class="cert-date">January 16, 2026</span>
+              <button type="button" class="cert-view-btn js-open-cert" data-cert-key="dsa-neocolab" aria-label="View Data Structure and Algorithm certificate preview">
+                <span>View Certificate</span>
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 03. GEN AI NASSCOM (Technical) -->
+          <article class="cert-card cert-card--technical certifications-reveal" role="listitem" data-cert-key="genai-nasscom" tabindex="0" aria-label="View GEN AI NASSCOM Certificate">
+            <div>
+              <div class="cert-card-header">
+                <div class="cert-header-left">
+                  <span class="cert-num">03</span>
+                  <span class="cert-category-badge cert-category-badge--technical">Technical</span>
+                </div>
+                <span class="cert-status-badge">
+                  <span class="cert-status-dot" aria-hidden="true"></span>
+                  Skill Development
+                </span>
+              </div>
+              <h3 class="cert-title">GEN AI NASSCOM</h3>
+              <div class="cert-issuer-line">
+                <span>SFJ / NASSCOM</span>
+                <span class="cert-partner-tag">· National Program</span>
+              </div>
+            </div>
+            <div class="cert-footer-meta">
+              <span class="cert-date">February 19, 2026</span>
+              <button type="button" class="cert-view-btn js-open-cert" data-cert-key="genai-nasscom" aria-label="View GEN AI NASSCOM certificate preview">
+                <span>View Certificate</span>
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 04. Computer Programming - Java (Technical) -->
+          <article class="cert-card cert-card--technical certifications-reveal" role="listitem" data-cert-key="programming-iamneo" tabindex="0" aria-label="View Computer Programming Certificate">
+            <div>
+              <div class="cert-card-header">
+                <div class="cert-header-left">
+                  <span class="cert-num">04</span>
+                  <span class="cert-category-badge cert-category-badge--technical">Technical</span>
+                </div>
+                <span class="cert-status-badge">
+                  <span class="cert-status-dot" aria-hidden="true"></span>
+                  72 Hours Track
+                </span>
+              </div>
+              <h3 class="cert-title">Computer Programming on iamneo</h3>
+              <div class="cert-issuer-line">
+                <span>iamneo</span>
+                <span class="cert-partner-tag">· Lovely Professional University</span>
+              </div>
+              <div class="cert-credential-row">
+                <span class="cert-id-label">ID:</span>
+                <span class="cert-id-value">21c66Cj2dK7bL5AM0Bj1</span>
+                <button type="button" class="cert-copy-id-btn js-copy-id-btn" data-id="21c66Cj2dK7bL5AM0Bj1" title="Copy Credential ID" aria-label="Copy Credential ID 21c66Cj2dK7bL5AM0Bj1">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="cert-footer-meta">
+              <span class="cert-date">May 5, 2025</span>
+              <button type="button" class="cert-view-btn js-open-cert" data-cert-key="programming-iamneo" aria-label="View Computer Programming certificate preview">
+                <span>View Certificate</span>
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 05. C Programming with Proctored Exam (Technical) -->
+          <article class="cert-card cert-card--technical certifications-reveal" role="listitem" data-cert-key="c-codingtantra" tabindex="0" aria-label="View C Programming Certificate">
+            <div>
+              <div class="cert-card-header">
+                <div class="cert-header-left">
+                  <span class="cert-num">05</span>
+                  <span class="cert-category-badge cert-category-badge--technical">Technical</span>
+                </div>
+                <span class="cert-status-badge cert-status-badge--proctored">
+                  <span class="cert-status-dot" aria-hidden="true"></span>
+                  Proctored Exam
+                </span>
+              </div>
+              <h3 class="cert-title">C Programming with Proctored Exam</h3>
+              <div class="cert-issuer-line">
+                <span>Coding Tantra</span>
+                <span class="cert-partner-tag">· 15+ Hours MOOC</span>
+              </div>
+              <div class="cert-credential-row">
+                <span class="cert-id-label">ID:</span>
+                <span class="cert-id-value">CT-01/2025-CP-141</span>
+                <button type="button" class="cert-copy-id-btn js-copy-id-btn" data-id="CT-01/2025-CP-141" title="Copy Credential ID" aria-label="Copy Credential ID CT-01/2025-CP-141">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="cert-footer-meta">
+              <span class="cert-date">January 24, 2025</span>
+              <button type="button" class="cert-view-btn js-open-cert" data-cert-key="c-codingtantra" aria-label="View C Programming certificate preview">
+                <span>View Certificate</span>
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- 06. Programming Using C++ (Technical) -->
+          <article class="cert-card cert-card--technical certifications-reveal" role="listitem">
+            <div>
+              <div class="cert-card-header">
+                <div class="cert-header-left">
+                  <span class="cert-num">06</span>
+                  <span class="cert-category-badge cert-category-badge--technical">Technical</span>
+                </div>
+                <span class="cert-status-badge cert-status-badge--course">
+                  <span class="cert-status-dot" aria-hidden="true"></span>
+                  Course Credential
+                </span>
+              </div>
+              <h3 class="cert-title">Programming Using C++</h3>
+              <div class="cert-issuer-line">
+                <span>Infosys</span>
+                <span class="cert-partner-tag">· Core Concepts</span>
+              </div>
+            </div>
+            <div class="cert-footer-meta">
+              <span class="cert-date">August 2025</span>
+            </div>
+          </article>
+
+          <!-- 07. Social Media Marketing (Additional) -->
+          <article class="cert-card cert-card--additional certifications-reveal" role="listitem">
+            <div>
+              <div class="cert-card-header">
+                <div class="cert-header-left">
+                  <span class="cert-num">07</span>
+                  <span class="cert-category-badge cert-category-badge--additional">Additional</span>
+                </div>
+                <span class="cert-status-badge cert-status-badge--course">
+                  <span class="cert-status-dot" aria-hidden="true"></span>
+                  Foundational
+                </span>
+              </div>
+              <h3 class="cert-title">Social Media Marketing</h3>
+              <div class="cert-issuer-line">
+                <span>HP LIFE</span>
+                <span class="cert-partner-tag">· HP Foundation</span>
+              </div>
+            </div>
+            <div class="cert-footer-meta">
+              <span class="cert-date">September 2024</span>
+            </div>
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+
+    <!-- ====================================================================
+         CONTACT SECTION ("GET IN TOUCH")
+         ==================================================================== -->
+    <section id="contact" class="section contact-section" aria-label="Contact and Connect">
+      <div class="container">
+        
+        <div class="contact-grid">
+          
+          <!-- LEFT COLUMN: Headline & Message -->
+          <div class="contact-left contact-reveal">
+            <div class="contact-kicker">Get in Touch</div>
+            <h2 class="contact-heading">Let's build something useful.</h2>
+            <p class="contact-paragraph">
+              Interested in software development, full-stack applications or collaborating on meaningful projects? Feel free to reach out.
+            </p>
+
+            <div class="contact-actions">
+              <!-- Primary CTA: Email Me -->
+              <a href="mailto:arman9ram03@email.com" class="btn btn-primary btn-lg contact-btn-email" aria-label="Email Arman Singh directly at arman9ram03@email.com">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                <span>Email Me</span>
+              </a>
+
+              <!-- Secondary CTA: Download Resume -->
+              <a href="assets/docs/Arman_Singh_Resume.pdf" target="_blank" rel="noopener noreferrer" download="Arman_Singh_Resume.pdf" class="btn btn-outline btn-lg" aria-label="Download Arman Singh's verified resume (PDF)">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download Resume</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: Direct Channels Panel -->
+          <div class="contact-right contact-reveal">
+            <div class="contact-channels-panel">
+              <div class="channels-header">
+                <span class="channels-title">Direct Channels</span>
+                <span class="channels-status">
+                  <span class="channels-status-dot" aria-hidden="true"></span>
+                  <span>Available for Roles</span>
+                </span>
+              </div>
+
+              <div class="channel-list" role="list">
+                
+                <!-- Email Channel -->
+                <a href="mailto:arman9ram03@email.com" class="channel-card" role="listitem" aria-label="Send email to arman9ram03@email.com">
+                  <div class="channel-left">
+                    <div class="channel-icon-wrap" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                      </svg>
+                    </div>
+                    <div class="channel-info">
+                      <span class="channel-label">Email</span>
+                      <span class="channel-value">arman9ram03@email.com</span>
+                    </div>
+                  </div>
+                  <span class="channel-arrow" aria-hidden="true">→</span>
+                </a>
+
+                <!-- Mobile / WhatsApp Channel -->
+                <a href="tel:+917992077735" class="channel-card" role="listitem" aria-label="Call or message Arman Singh at +91 7992077735">
+                  <div class="channel-left">
+                    <div class="channel-icon-wrap" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                      </svg>
+                    </div>
+                    <div class="channel-info">
+                      <span class="channel-label">Mobile / Phone</span>
+                      <span class="channel-value">+91 7992077735</span>
+                    </div>
+                  </div>
+                  <span class="channel-arrow" aria-hidden="true">→</span>
+                </a>
+
+                <!-- GitHub Channel -->
+                <a href="https://github.com/ArmanSingh9" target="_blank" rel="noopener noreferrer" class="channel-card" role="listitem" aria-label="Visit Arman Singh's GitHub profile (opens in new tab)">
+                  <div class="channel-left">
+                    <div class="channel-icon-wrap" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                      </svg>
+                    </div>
+                    <div class="channel-info">
+                      <span class="channel-label">GitHub</span>
+                      <span class="channel-value">github.com/ArmanSingh9</span>
+                    </div>
+                  </div>
+                  <span class="channel-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <!-- LinkedIn Channel -->
+                <a href="https://www.linkedin.com/in/arman-singh9a3/" target="_blank" rel="noopener noreferrer" class="channel-card" role="listitem" aria-label="Visit Arman Singh's LinkedIn profile (opens in new tab)">
+                  <div class="channel-left">
+                    <div class="channel-icon-wrap" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                      </svg>
+                    </div>
+                    <div class="channel-info">
+                      <span class="channel-label">LinkedIn</span>
+                      <span class="channel-value">linkedin.com/in/arman-singh9a3</span>
+                    </div>
+                  </div>
+                  <span class="channel-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <!-- Verified Resume Channel -->
+                <a href="assets/docs/Arman_Singh_Resume.pdf" target="_blank" rel="noopener noreferrer" class="channel-card" role="listitem" aria-label="View Arman Singh's verified resume PDF (opens in new tab)">
+                  <div class="channel-left">
+                    <div class="channel-icon-wrap" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                        <polyline points="14 2 14 8 20 8"></polyline>
+                        <line x1="16" y1="13" x2="8" y2="13"></line>
+                        <line x1="16" y1="17" x2="8" y2="17"></line>
+                        <polyline points="10 9 9 9 8 9"></polyline>
+                      </svg>
+                    </div>
+                    <div class="channel-info">
+                      <span class="channel-label">Curriculum Vitae</span>
+                      <span class="channel-value">Arman_Singh_Resume.pdf</span>
+                    </div>
+                  </div>
+                  <span class="channel-arrow" aria-hidden="true">↗</span>
+                </a>
+
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       GLOBAL FOOTER
+       ====================================================================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      
+      <div class="footer-top-row">
+        <!-- Left: Brand / Title -->
+        <div class="footer-brand">
+          <span class="footer-name">Arman Singh</span>
+          <span class="footer-role">Aspiring Software Developer</span>
+        </div>
+
+        <!-- Center: Compact Section Navigation -->
+        <nav class="footer-nav" aria-label="Footer Navigation">
+          <a href="#home" class="footer-nav-link">Home</a>
+          <a href="#about" class="footer-nav-link">About</a>
+          <a href="#skills" class="footer-nav-link">Skills</a>
+          <a href="#projects" class="footer-nav-link">Projects</a>
+          <a href="#coding-activity" class="footer-nav-link">Coding</a>
+          <a href="#education" class="footer-nav-link">Education</a>
+          <a href="#contact" class="footer-nav-link">Contact</a>
+        </nav>
+
+        <!-- Right: Social & Contact Links -->
+        <div class="footer-socials" aria-label="Social Profiles and Contact">
+          <a href="https://github.com/ArmanSingh9" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="GitHub Profile (opens in new tab)">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/arman-singh9a3/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="LinkedIn Profile (opens in new tab)">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+
+          <a href="mailto:arman9ram03@email.com" class="footer-social-link" aria-label="Send Email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span>Email</span>
+          </a>
+
+          <a href="assets/docs/Arman_Singh_Resume.pdf" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="View verified Resume PDF (opens in new tab)">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span>Resume</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom Row: Dynamic Copyright -->
+      <div class="footer-bottom-row">
+        <p class="footer-copy">
+          &copy; <span id="current-year">2026</span> Arman Singh. All rights reserved.
+        </p>
+        <span class="footer-credit">Software Developer &middot; Full-Stack &middot; Backend</span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       INTERACTIVE PROJECT CASE-STUDY MODAL
+       Accessible dialog providing deep technical breakdown on demand.
+       ====================================================================== -->
+  <div class="project-modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-project-title">
+    <div class="project-modal-dialog">
+      <div class="project-modal-header">
+        <div class="project-modal-title-group">
+          <span class="project-modal-tag js-modal-tag">01 // SYSTEMS PROGRAMMING</span>
+          <h3 class="project-modal-title js-modal-title" id="modal-project-title">Project Title</h3>
+          <span class="project-modal-subtitle js-modal-subtitle">Project Subtitle</span>
+        </div>
+        <button type="button" class="project-modal-close" aria-label="Close case study dialog">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="project-modal-body">
+        <div class="modal-section">
+          <span class="modal-section-title">Problem Statement</span>
+          <p class="modal-section-text js-modal-problem"></p>
+        </div>
+        <div class="modal-section">
+          <span class="modal-section-title">My Contribution</span>
+          <p class="modal-section-text js-modal-contribution"></p>
+        </div>
+        <div class="modal-section">
+          <span class="modal-section-title">Technical Architecture &amp; Decisions</span>
+          <ul class="modal-list js-modal-architecture"></ul>
+        </div>
+        <div class="modal-section">
+          <span class="modal-section-title">Key Capabilities</span>
+          <p class="modal-section-text js-modal-capabilities"></p>
+        </div>
+        <div class="modal-section">
+          <span class="modal-section-title">Technologies</span>
+          <div class="project-tech-list js-modal-tech"></div>
+        </div>
+      </div>
+      <div class="project-modal-footer">
+        <button type="button" class="btn btn-outline btn-sm js-modal-dismiss">Close</button>
+        <a href="https://github.com/ArmanSingh9" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm js-modal-github">
+          <span>View on GitHub</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17l9.2-9.2M17 17V7.8H7.8"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       INTERACTIVE CERTIFICATE VIEWER MODAL
+       High-resolution verified certificate inspection dialog
+       ====================================================================== -->
+  <div class="cert-modal-backdrop" id="cert-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cert-modal-title">
+    <div class="cert-modal-dialog">
+      <div class="cert-modal-header">
+        <div class="cert-modal-title-group">
+          <div class="cert-modal-meta-top">
+            <span class="cert-modal-issuer js-cert-modal-issuer">Infosys Springboard</span>
+            <span class="cert-verified-pill">
+              <span class="cert-verified-dot" aria-hidden="true"></span>
+              Verified Certificate
+            </span>
+          </div>
+          <h3 class="cert-modal-title js-cert-modal-title" id="cert-modal-title">Certificate Title</h3>
+          <div class="cert-modal-meta-row">
+            <span class="cert-modal-date js-cert-modal-date"></span>
+            <span class="cert-modal-id js-cert-modal-id"></span>
+          </div>
+        </div>
+        <button type="button" class="cert-modal-close" aria-label="Close certificate preview">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="cert-modal-body">
+        <div class="cert-modal-img-container">
+          <img src="" alt="" class="cert-modal-img js-cert-modal-img" />
+        </div>
+        <p class="cert-modal-description js-cert-modal-description"></p>
+      </div>
+      <div class="cert-modal-footer">
+        <div class="cert-modal-footer-left js-cert-modal-external"></div>
+        <button type="button" class="btn btn-outline btn-sm js-cert-modal-dismiss">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
