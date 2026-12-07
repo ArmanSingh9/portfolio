@@ -6,7 +6,7 @@
 
 :root {
   /* ------------------------------------------------------------------------
-     1. Core Neo-Brutalist Palette
+     1. Core Neo-Brutalist Palette (Theme 1: Electric Blue Default)
      ------------------------------------------------------------------------ */
   --primary: #3030F5;
   --primary-dark: #1717B8;
@@ -19,12 +19,31 @@
   --ink: #101020;
   --lavender: #C9B8FF;
 
+  /* Dynamic Active Theme Tokens (overridden cleanly by data-theme) */
+  --theme-bg: var(--primary);
+  --theme-secondary: var(--primary-dark);
+  --theme-light: var(--primary-light);
+  --theme-accent: var(--orange);
+  --theme-highlight: var(--yellow);
+  --theme-text: var(--white);
+  --theme-border: var(--ink);
+  --theme-surface: var(--white);
+  --theme-surface-alt: #EFEAFF;
+  --theme-surface-text: var(--ink);
+  --theme-surface-muted: #3B385C;
+  --theme-link-on-surface: var(--primary);
+  --theme-shadow-color: var(--ink);
+
   /* Supporting Accessible Ink Shades */
   --ink-muted: #3B385C;
   --ink-subtle: #524F75;
   --paper-alt: #EFEAFF;
   --on-bg-muted: rgba(248, 246, 255, 0.90);
   --on-bg-line: rgba(248, 246, 255, 0.35);
+
+  /* View Transition Anchor Coordinates */
+  --vt-x: 50vw;
+  --vt-y: 36px;
 
   /* ------------------------------------------------------------------------
      2. Typography System

@@ -45,7 +45,7 @@ function initCustomCursor() {
 
   // Interactive elements that expand the ring
   const linkSelectors = 'a, button, [role="button"], input, textarea, select, label[for]';
-  const cardSelectors = '.project-card, .cert-card, .channel-card, .about-info-card, .skill-category-card';
+  const cardSelectors = '.project-card, .cert-card, .channel-card, .about-info-card, .skill-category-card, .skill-acc-card, .edu-card';
 
   const onMouseMove = (e) => {
     mouseX = e.clientX;

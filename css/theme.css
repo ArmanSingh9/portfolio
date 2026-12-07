@@ -1,113 +1,536 @@
 /* ==========================================================================
-   THEME SYSTEM & 3-VIBE NEO-BRUTALIST PALETTES
+   INTERACTIVE MULTI-THEME SYSTEM (5 ACCESSIBLE NEO-BRUTALIST THEMES)
    Arman Singh — Portfolio
-   Presets:
-     1. electric (Default: Electric Blue #3030F5 -> #1717B8 + Orange/Yellow)
-     2. grape    (Cyber Grape #6A2BE0 -> #2A0E73 + Mint/Pink)
-     3. paper    (Crisp Paper #F8F6FF -> #E8E2FF + Primary Blue/Yellow)
+   Themes:
+     1. electric      — Electric Blue (Default)
+     2. purple-mint   — Purple Mint
+     3. cherry-sunset — Cherry Sunset
+     4. light         — Accessible Light Paper Mode
+     5. dark          — Accessible High-Contrast Dark Mode
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   1. Smooth Global Theme Transitions
+   1. View Transitions API Root Circle Reveal + CSS Fallback Transitions
    -------------------------------------------------------------------------- */
+@supports (view-transition-name: root) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-old(root) {
+    z-index: 1;
+  }
+
+  ::view-transition-new(root) {
+    z-index: 9999;
+    animation: themeRevealCircle 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes themeRevealCircle {
+    from {
+      clip-path: circle(0px at var(--vt-x, 50vw) var(--vt-y, 36px));
+    }
+    to {
+      clip-path: circle(155vmax at var(--vt-x, 50vw) var(--vt-y, 36px));
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
+/* Smooth CSS fallback transitions */
 html,
 body,
 .bg-canvas,
 .site-header,
 .card,
-.btn {
+.btn,
+.skill-category-card,
+.project-card,
+.coding-card,
+.edu-card-col,
+.cert-card,
+.contact-channels-panel,
+.channel-card,
+.about-info-card,
+.site-footer {
   transition:
-    background-color var(--transition-base),
-    border-color var(--transition-base),
-    color var(--transition-base),
-    box-shadow var(--transition-base);
+    background-color 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 /* --------------------------------------------------------------------------
-   2. Cyber Grape Theme ("grape")
+   2. Theme 2: Purple Mint ("purple-mint")
+   Background: #6226D9 | Secondary: #41179F | Accent: #69F5C7 | Highlight: #FF91C8
    -------------------------------------------------------------------------- */
-[data-theme="grape"] {
-  --primary: #6A2BE0;
-  --primary-dark: #2A0E73;
-  --primary-light: #8B54F7;
-  --orange: #69F5C7;      /* Mint becomes primary pop on Grape */
+[data-theme="purple-mint"] {
+  --primary: #6226D9;
+  --primary-dark: #41179F;
+  --primary-light: #7D45EC;
+  --orange: #69F5C7;
+  --yellow: #FF91C8;
   --pink: #FF91C8;
-  --yellow: #FFE45C;
   --mint: #69F5C7;
 
-  --color-bg-primary: var(--primary);
-  --color-bg-deep: var(--primary-dark);
-  --color-bg-highlight: var(--primary-light);
-  --color-accent: #551AC7;
-  --color-accent-hover: #3B1094;
-  --color-footer-bg: var(--primary-dark);
+  --theme-bg: #6226D9;
+  --theme-secondary: #41179F;
+  --theme-light: #7D45EC;
+  --theme-accent: #69F5C7;
+  --theme-highlight: #FF91C8;
+  --theme-text: #FFFFFF;
+
+  --color-bg-primary: #6226D9;
+  --color-bg-deep: #41179F;
+  --color-bg-highlight: #7D45EC;
+  --color-text-on-bg: #FFFFFF;
+  --color-text-on-bg-muted: rgba(255, 255, 255, 0.90);
+  --on-bg-muted: rgba(255, 255, 255, 0.90);
+  --color-accent: #4E1BB8;
+  --color-accent-hover: #38118B;
+  --color-footer-bg: #41179F;
 }
 
-[data-theme="grape"] .bg-canvas {
+[data-theme="purple-mint"] .bg-canvas {
   background:
-    radial-gradient(920px 640px at 82% -8%, rgba(139, 84, 247, 0.52) 0%, rgba(106, 43, 224, 0) 64%),
-    radial-gradient(640px 480px at 10% 88%, rgba(42, 14, 115, 0.78) 0%, rgba(42, 14, 115, 0) 70%),
-    linear-gradient(180deg, #6A2BE0 0%, #6A2BE0 36%, #2A0E73 100%);
+    radial-gradient(920px 640px at 82% -8%, rgba(125, 69, 236, 0.55) 0%, rgba(98, 38, 217, 0) 64%),
+    radial-gradient(640px 480px at 10% 88%, rgba(65, 23, 159, 0.80) 0%, rgba(65, 23, 159, 0) 70%),
+    linear-gradient(180deg, #6226D9 0%, #6226D9 36%, #41179F 100%);
 }
 
 /* --------------------------------------------------------------------------
-   3. Crisp Paper Light Theme ("paper")
+   3. Theme 3: Cherry Sunset ("cherry-sunset")
+   Background: #C72749 | Secondary: #941933 | Accent: #FFE45C | Highlight: #FFB7D9
    -------------------------------------------------------------------------- */
-[data-theme="paper"] {
+[data-theme="cherry-sunset"] {
+  --primary: #C72749;
+  --primary-dark: #941933;
+  --primary-light: #E23D60;
+  --orange: #FFE45C;
+  --yellow: #FFB7D9;
+  --pink: #FFB7D9;
+  --mint: #69F5C7;
+
+  --theme-bg: #C72749;
+  --theme-secondary: #941933;
+  --theme-light: #E23D60;
+  --theme-accent: #FFE45C;
+  --theme-highlight: #FFB7D9;
+  --theme-text: #FFFFFF;
+
+  --color-bg-primary: #C72749;
+  --color-bg-deep: #941933;
+  --color-bg-highlight: #E23D60;
+  --color-text-on-bg: #FFFFFF;
+  --color-text-on-bg-muted: rgba(255, 255, 255, 0.92);
+  --on-bg-muted: rgba(255, 255, 255, 0.92);
+  --color-accent: #A31937;
+  --color-accent-hover: #7D1028;
+  --color-footer-bg: #941933;
+}
+
+[data-theme="cherry-sunset"] .bg-canvas {
+  background:
+    radial-gradient(920px 640px at 82% -8%, rgba(226, 61, 96, 0.50) 0%, rgba(199, 39, 73, 0) 64%),
+    radial-gradient(640px 480px at 10% 88%, rgba(148, 25, 51, 0.80) 0%, rgba(148, 25, 51, 0) 70%),
+    linear-gradient(180deg, #C72749 0%, #C72749 36%, #941933 100%);
+}
+
+[data-theme="purple-mint"] .edu-duration-detail,
+[data-theme="purple-mint"] .hero-description strong,
+[data-theme="purple-mint"] .about-text strong {
+  color: #69F5C7;
+}
+
+[data-theme="cherry-sunset"] .edu-duration-detail,
+[data-theme="cherry-sunset"] .hero-description strong,
+[data-theme="cherry-sunset"] .about-text strong {
+  color: #FFFFFF;
+  text-decoration: underline;
+  text-decoration-color: #FFE45C;
+  text-underline-offset: 3px;
+}
+
+/* Ensure high-contrast primary link color on white paper in Cherry Sunset */
+[data-theme="cherry-sunset"] .about-info-label,
+[data-theme="cherry-sunset"] .about-resume-link,
+[data-theme="cherry-sunset"] .project-subtitle,
+[data-theme="cherry-sunset"] .project-highlight-icon,
+[data-theme="cherry-sunset"] .schematic-label,
+[data-theme="cherry-sunset"] .modal-section-title,
+[data-theme="cherry-sunset"] .gh-repo-link,
+[data-theme="cherry-sunset"] .platform-recent-label,
+[data-theme="cherry-sunset"] .platform-cta-link,
+[data-theme="cherry-sunset"] .edu-institution,
+[data-theme="cherry-sunset"] .cert-issuer-line,
+[data-theme="cherry-sunset"] .cert-modal-issuer,
+[data-theme="cherry-sunset"] .channel-label {
+  color: #941933 !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. Accessible Light Mode ("light")
+   Crisp #F8F6FF paper canvas with #101020 ink & Electric Blue / Yellow pops
+   -------------------------------------------------------------------------- */
+[data-theme="light"] {
   color-scheme: light;
 
-  --color-bg-primary: var(--white);
-  --color-bg-deep: #E8E2FF;
-  --color-bg-highlight: var(--lavender);
+  --theme-bg: #F8F6FF;
+  --theme-secondary: #E8E2FF;
+  --theme-light: #FFFFFF;
+  --theme-accent: #FF652F;
+  --theme-highlight: #FFE45C;
+  --theme-text: #101020;
 
-  --color-text-on-bg: var(--ink);
-  --color-text-on-bg-muted: var(--ink-muted);
+  --color-bg-primary: #F8F6FF;
+  --color-bg-deep: #E8E2FF;
+  --color-bg-highlight: #C9B8FF;
+
+  --color-text-on-bg: #101020;
+  --color-text-on-bg-muted: #3B385C;
+  --on-bg-muted: #3B385C;
   --on-bg-line: rgba(16, 16, 32, 0.22);
 
-  --color-footer-bg: var(--lavender);
-  --color-footer-border: var(--ink);
-  --color-focus-ring: var(--primary);
+  --color-footer-bg: #C9B8FF;
+  --color-footer-border: #101020;
+  --color-focus-ring: #3030F5;
 }
 
-[data-theme="paper"] ::-webkit-scrollbar-track {
-  background: var(--paper-alt);
+[data-theme="light"] .bg-canvas {
+  background:
+    radial-gradient(900px 620px at 85% -8%, rgba(201, 184, 255, 0.55) 0%, rgba(248, 246, 255, 0) 65%),
+    radial-gradient(620px 460px at 8% 85%, rgba(255, 228, 92, 0.28) 0%, rgba(248, 246, 255, 0) 70%),
+    linear-gradient(180deg, #F8F6FF 0%, #F1EDFF 55%, #E8E2FF 100%);
 }
 
-[data-theme="paper"] .hero-headline,
-[data-theme="paper"] .section-title,
-[data-theme="paper"] .about-headline,
-[data-theme="paper"] .contact-heading {
+[data-theme="light"] ::-webkit-scrollbar-track {
+  background: #EFEAFF;
+}
+
+[data-theme="light"] .hero-name,
+[data-theme="light"] .section-title,
+[data-theme="light"] .about-headline,
+[data-theme="light"] .contact-heading {
   color: var(--ink);
   text-shadow: 4px 4px 0 var(--lavender);
 }
 
-[data-theme="paper"] .section-description,
-[data-theme="paper"] .hero-description,
-[data-theme="paper"] .contact-paragraph {
-  color: var(--ink-muted);
+[data-theme="light"] .hero-role,
+[data-theme="light"] .hero-role-prefix {
+  color: var(--ink);
+  text-shadow: none;
 }
 
-[data-theme="paper"] .hero-description strong {
+[data-theme="light"] .hero-description,
+[data-theme="light"] .section-description,
+[data-theme="light"] .about-text p,
+[data-theme="light"] .contact-paragraph,
+[data-theme="light"] .hero-scroll-hint {
+  color: #3B385C;
+}
+
+[data-theme="light"] .hero-description strong,
+[data-theme="light"] .about-text strong,
+[data-theme="light"] .about-text em,
+[data-theme="light"] .hero-annotation {
   color: var(--primary-dark);
+  text-shadow: none;
 }
 
-[data-theme="paper"] .section-kicker,
-[data-theme="paper"] .contact-kicker {
-  background-color: var(--yellow);
-  color: var(--ink);
-  border-color: var(--ink);
+[data-theme="light"] .hero-annotation-arrow {
+  filter: none;
 }
 
-[data-theme="paper"] .site-footer,
-[data-theme="paper"] .footer-name,
-[data-theme="paper"] .footer-role,
-[data-theme="paper"] .footer-nav-link,
-[data-theme="paper"] .footer-copy,
-[data-theme="paper"] .footer-credit {
+[data-theme="light"] .hero-scroll-line {
+  background-color: var(--primary);
+}
+
+[data-theme="light"] .site-footer,
+[data-theme="light"] .footer-name,
+[data-theme="light"] .footer-role,
+[data-theme="light"] .footer-nav-link,
+[data-theme="light"] .footer-copy,
+[data-theme="light"] .footer-credit,
+[data-theme="light"] .edu-year,
+[data-theme="light"] .edu-duration-detail {
   color: var(--ink);
 }
 
-[data-theme="paper"] .edu-year,
-[data-theme="paper"] .edu-duration-detail {
-  color: var(--ink);
+/* --------------------------------------------------------------------------
+   5. Accessible High-Contrast Dark Mode ("dark")
+   Deep midnight canvas (#0E1022 -> #070812), charcoal surfaces (#191C36),
+   crisp #F8F6FF text, and bright #69F5C7 / #FFE45C Neo-Brutalist contrast
+   -------------------------------------------------------------------------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --orange: #FF652F;
+  --yellow: #FFE45C;
+  --pink: #FF91C8;
+  --mint: #69F5C7;
+
+  --theme-bg: #11142B;
+  --theme-secondary: #070812;
+  --theme-light: #1D2246;
+  --theme-accent: #69F5C7;
+  --theme-highlight: #FFE45C;
+  --theme-text: #F8F6FF;
+
+  --color-bg-primary: #11142B;
+  --color-bg-deep: #070812;
+  --color-bg-highlight: #1D2246;
+  --color-text-on-bg: #F8F6FF;
+  --color-text-on-bg-muted: rgba(248, 246, 255, 0.88);
+  --on-bg-muted: rgba(248, 246, 255, 0.88);
+  --on-bg-line: rgba(201, 184, 255, 0.28);
+  --color-footer-bg: #070812;
+  --color-footer-border: #69F5C7;
+  --color-focus-ring: #FFE45C;
+}
+
+[data-theme="dark"] .bg-canvas {
+  background:
+    radial-gradient(920px 640px at 82% -8%, rgba(48, 48, 245, 0.34) 0%, rgba(17, 20, 43, 0) 64%),
+    radial-gradient(640px 480px at 10% 88%, rgba(105, 245, 199, 0.12) 0%, rgba(7, 8, 18, 0) 70%),
+    linear-gradient(180deg, #11142B 0%, #0D0F22 45%, #070812 100%);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: #070812;
+}
+
+/* Dark-mode Neo-Brutalist Surfaces (preserve WCAG AAA contrast & bright accent borders) */
+[data-theme="dark"] .site-header,
+[data-theme="dark"] .mobile-drawer,
+[data-theme="dark"] .card,
+[data-theme="dark"] .nb-paper,
+[data-theme="dark"] .about-info-card,
+[data-theme="dark"] .about-exploring-card,
+[data-theme="dark"] .skill-category-card,
+[data-theme="dark"] .skill-acc-card,
+[data-theme="dark"] .project-card,
+[data-theme="dark"] .coding-card,
+[data-theme="dark"] .edu-card-col,
+[data-theme="dark"] .edu-card,
+[data-theme="dark"] .cert-card,
+[data-theme="dark"] .contact-channels-panel,
+[data-theme="dark"] .project-modal-dialog,
+[data-theme="dark"] .cert-modal-dialog,
+[data-theme="dark"] .theme-mode-menu {
+  background-color: #181B34;
+  color: #F8F6FF;
+  border-color: #69F5C7;
+  box-shadow: 6px 6px 0 #04050B;
+}
+
+[data-theme="dark"] .site-header {
+  box-shadow: 5px 5px 0 #04050B;
+}
+
+[data-theme="dark"] .nav-brand-mark,
+[data-theme="dark"] .nav-link,
+[data-theme="dark"] .mobile-nav-link,
+[data-theme="dark"] .mobile-nav-arrow,
+[data-theme="dark"] .skill-category-title,
+[data-theme="dark"] .skill-count-pill,
+[data-theme="dark"] .skill-acc-chevron,
+[data-theme="dark"] .project-title,
+[data-theme="dark"] .gh-username,
+[data-theme="dark"] .gh-stat-number,
+[data-theme="dark"] .gh-repo-name,
+[data-theme="dark"] .platform-name,
+[data-theme="dark"] .platform-stat-num,
+[data-theme="dark"] .platform-recent-value,
+[data-theme="dark"] .edu-degree,
+[data-theme="dark"] .edu-score-val,
+[data-theme="dark"] .cert-title,
+[data-theme="dark"] .channel-value,
+[data-theme="dark"] .about-info-value,
+[data-theme="dark"] .about-exploring-note,
+[data-theme="dark"] .theme-mode-option,
+[data-theme="dark"] .theme-mode-label {
+  color: #F8F6FF;
+}
+
+[data-theme="dark"] .skill-category-desc,
+[data-theme="dark"] .about-exploring-desc,
+[data-theme="dark"] .project-tag,
+[data-theme="dark"] .project-desc,
+[data-theme="dark"] .project-highlight-item,
+[data-theme="dark"] .gh-username-tag,
+[data-theme="dark"] .gh-stat-label,
+[data-theme="dark"] .gh-repos-label,
+[data-theme="dark"] .platform-username,
+[data-theme="dark"] .platform-stat-label,
+[data-theme="dark"] .platform-no-api-note,
+[data-theme="dark"] .edu-location,
+[data-theme="dark"] .edu-score-label,
+[data-theme="dark"] .edu-meta-row,
+[data-theme="dark"] .cert-partner-tag,
+[data-theme="dark"] .cert-date,
+[data-theme="dark"] .cert-id-label,
+[data-theme="dark"] .modal-section-text,
+[data-theme="dark"] .modal-list-item,
+[data-theme="dark"] .project-modal-subtitle,
+[data-theme="dark"] .cert-modal-meta-row,
+[data-theme="dark"] .cert-modal-description {
+  color: #D2CEF2;
+}
+
+[data-theme="dark"] .about-info-label,
+[data-theme="dark"] .about-resume-link,
+[data-theme="dark"] .project-subtitle,
+[data-theme="dark"] .project-highlight-icon,
+[data-theme="dark"] .gh-repo-link,
+[data-theme="dark"] .platform-recent-label,
+[data-theme="dark"] .platform-cta-link,
+[data-theme="dark"] .edu-institution,
+[data-theme="dark"] .cert-issuer-line,
+[data-theme="dark"] .cert-id-value,
+[data-theme="dark"] .cert-modal-issuer,
+[data-theme="dark"] .cert-modal-id,
+[data-theme="dark"] .modal-section-title,
+[data-theme="dark"] .channel-label {
+  color: #69F5C7 !important;
+}
+
+[data-theme="dark"] .skill-tag,
+[data-theme="dark"] .skill-count-pill,
+[data-theme="dark"] .skill-acc-chevron,
+[data-theme="dark"] .skills-selected-readout,
+[data-theme="dark"] .globe-tag,
+[data-theme="dark"] .skill-fallback-pill,
+[data-theme="dark"] .project-tech-pill,
+[data-theme="dark"] .gh-stat,
+[data-theme="dark"] .gh-graph-area,
+[data-theme="dark"] .gh-repo-item,
+[data-theme="dark"] .platform-stat,
+[data-theme="dark"] .edu-score-badge,
+[data-theme="dark"] .edu-meta-chip,
+[data-theme="dark"] .cert-credential-row,
+[data-theme="dark"] .channel-card,
+[data-theme="dark"] .project-modal-footer,
+[data-theme="dark"] .cert-modal-footer,
+[data-theme="dark"] .cert-modal-description,
+[data-theme="dark"] .cert-modal-img-container {
+  background-color: #23274A;
+  color: #F8F6FF;
+  border-color: #C9B8FF;
+}
+
+[data-theme="dark"] .skill-acc-card.is-open .skill-acc-chevron {
+  background-color: #FF652F;
+  color: #101020;
+}
+
+[data-theme="dark"] .globe-tag.is-hot {
+  background-color: #2A2E5C;
+  border-color: #FFE45C;
+}
+
+[data-theme="dark"] .globe-tag.is-selected,
+[data-theme="dark"] .skill-tag.is-selected,
+[data-theme="dark"] .skills-selected-readout.is-active {
+  background-color: #FFE45C;
+  color: #101020;
+  border-color: #101020;
+}
+
+[data-theme="dark"] .skill-acc-panel {
+  border-top-color: rgba(201, 184, 255, 0.25);
+}
+
+[data-theme="dark"] .edu-card-footer {
+  border-top-color: rgba(201, 184, 255, 0.25);
+}
+
+[data-theme="dark"] .education-timeline::before {
+  background-color: #C9B8FF;
+}
+
+[data-theme="dark"] .edu-connector {
+  border-top-color: #C9B8FF;
+}
+
+[data-theme="dark"] .edu-score-label,
+[data-theme="dark"] .edu-score-val,
+[data-theme="dark"] .edu-year-pill,
+[data-theme="dark"] .edu-current-badge {
+  color: #101020;
+}
+
+[data-theme="dark"] .skill-tag:hover,
+[data-theme="dark"] .channel-card:hover {
+  background-color: #FFE45C;
+  color: #101020;
+}
+
+[data-theme="dark"] .channel-card:hover .channel-label,
+[data-theme="dark"] .channel-card:hover .channel-value,
+[data-theme="dark"] .channel-card:hover .channel-arrow {
+  color: #101020 !important;
+}
+
+[data-theme="dark"] .nav-link:hover,
+[data-theme="dark"] .mobile-nav-link:hover,
+[data-theme="dark"] .theme-mode-option:hover {
+  background-color: #262A52;
+  color: #FFE45C;
+}
+
+[data-theme="dark"] .nav-link.is-active,
+[data-theme="dark"] .mobile-nav-link.is-active,
+[data-theme="dark"] .theme-mode-option.is-active {
+  background-color: #FFE45C;
+  color: #101020;
+  border-color: #101020;
+}
+
+[data-theme="dark"] .nav-theme-group {
+  border-left-color: rgba(201, 184, 255, 0.35);
+}
+
+[data-theme="dark"] .nav-theme-dot.is-active {
+  box-shadow: 0 0 0 2px #181B34, 0 0 0 4.5px #69F5C7;
+}
+
+[data-theme="dark"] .nav-cta-btn {
+  background-color: #FFE45C;
+  color: #101020;
+  border-color: #101020;
+  box-shadow: 3px 3px 0 #FF652F;
+}
+
+[data-theme="dark"] .nav-cta-btn:hover {
+  background-color: #69F5C7;
+}
+
+[data-theme="dark"] .nav-resume-btn,
+[data-theme="dark"] .nav-mode-btn,
+[data-theme="dark"] .mobile-close-btn {
+  background-color: #23274A;
+  color: #F8F6FF;
+  border-color: #69F5C7;
+}
+
+[data-theme="dark"] .nav-resume-btn:hover,
+[data-theme="dark"] .nav-mode-btn:hover {
+  background-color: #69F5C7;
+  color: #101020;
+}
+
+[data-theme="dark"] .project-modal-title,
+[data-theme="dark"] .cert-modal-title,
+[data-theme="dark"] .project-modal-subtitle,
+[data-theme="dark"] .cert-modal-meta-row,
+[data-theme="dark"] .cert-modal-header .cert-modal-issuer,
+[data-theme="dark"] .project-modal-header .project-modal-tag {
+  color: #101020 !important;
 }

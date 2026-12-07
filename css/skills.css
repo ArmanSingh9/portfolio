@@ -1,10 +1,10 @@
 /* ==========================================================================
-   SKILLS SECTION STYLES — GLOBAL NEO-BRUTALIST ALIGNMENT
+   SKILLS SECTION STYLES — INTERACTIVE 3D GLOBE & EXPANDABLE CARDS
    Arman Singh — Portfolio
    ========================================================================== */
 
 /* ------------------------------------------------------------------------
-   1. Skills Section Layout & Rhythm
+   1. Section Layout & Split Grid
    ------------------------------------------------------------------------ */
 .skills-section {
   position: relative;
@@ -12,56 +12,267 @@
   background-color: transparent;
 }
 
-.skills-grid {
+.skills-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-6);
-  width: 100%;
+  gap: var(--space-10);
+  align-items: start;
 }
 
-@media (min-width: 680px) {
-  .skills-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .skills-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-6);
+@media (min-width: 960px) {
+  .skills-layout {
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: clamp(2.5rem, 5vw, 4.5rem);
   }
 }
 
 /* ------------------------------------------------------------------------
-   2. Skill Category Card Component
+   2. Left Column: Interactive 3D Fibonacci Globe & Handwritten Hint
    ------------------------------------------------------------------------ */
-.skill-category-card {
+.skills-globe-col {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.skills-globe-stage {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Handwritten "Grab & spin!" Annotation + Arrow */
+.skills-hand-hint {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 6px;
+  align-self: flex-start;
+  margin-left: clamp(0.25rem, 2vw, 1.5rem);
+  margin-bottom: -6px;
+  color: var(--yellow);
+  transform: rotate(-4deg);
+  pointer-events: none;
+  z-index: 4;
+}
+
+[data-theme="light"] .skills-hand-hint {
+  color: var(--primary-dark);
+}
+
+.skills-hand-text {
+  font-family: var(--font-hand);
+  font-size: clamp(1.55rem, 2.2vw, 1.95rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+[data-theme="light"] .skills-hand-text {
+  text-shadow: none;
+}
+
+.skills-hand-arrow {
+  width: 48px;
+  height: 34px;
+  filter: drop-shadow(2px 2px 0 var(--ink));
+}
+
+[data-theme="light"] .skills-hand-arrow {
+  filter: none;
+}
+
+/* 3D Sphere Container */
+.skills-sphere {
+  position: relative;
+  width: min(460px, 100%);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+  touch-action: pan-y; /* preserves normal vertical page scrolling on touch */
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+
+.skills-sphere.is-grabbing {
+  cursor: grabbing;
+}
+
+.skills-sphere::before {
+  content: "";
+  position: absolute;
+  inset: 7%;
+  border-radius: var(--radius-full);
+  border: 2.5px dashed var(--on-bg-line);
+  pointer-events: none;
+}
+
+.skills-sphere.is-fallback-only {
+  display: none;
+}
+
+/* Globe Skill Pills */
+.globe-tag {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.34rem 0.85rem;
+  border-radius: var(--radius-full);
+  background-color: var(--white);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+  cursor: pointer;
+  will-change: transform, opacity;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.globe-tag.is-hot {
+  background-color: var(--lavender);
+}
+
+.globe-tag:hover {
+  background-color: var(--yellow);
+}
+
+.globe-tag.is-selected {
+  background-color: var(--orange);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+/* Static Fallback List (visible only if sphere JS fails or no-js) */
+.skills-sphere-fallback {
+  display: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.skills-sphere:not(.is-ready) + .skills-sphere-fallback,
+.skills-sphere.is-fallback-only + .skills-sphere-fallback {
+  display: flex;
+}
+
+.skill-fallback-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.38rem 0.85rem;
+  border-radius: var(--radius-full);
+  background-color: var(--white);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Selected Skill Readout Bar */
+.skills-selected-readout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-full);
+  background-color: var(--white);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  text-align: center;
+}
+
+.skills-selected-readout.is-active {
+  background-color: var(--yellow);
+}
+
+.skills-clear-btn {
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-full);
+  background-color: var(--ink);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: var(--font-weight-bold);
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------------------
+   3. Right Column: Colourful Expandable Skill Category Cards (01 - 07)
+   ------------------------------------------------------------------------ */
+.skills-cards-col {
+  min-width: 0;
+}
+
+.skills-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.skill-acc-card {
   background-color: var(--white);
   color: var(--ink);
   border: var(--border-ink);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
-  padding: var(--space-6);
-  position: relative;
-  transition:
-    background-color var(--transition-base),
-    transform var(--transition-base),
-    box-shadow var(--transition-base);
+  overflow: hidden;
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
 }
 
-.skill-category-card:hover {
-  transform: translate(-3px, -3px);
+.skill-acc-card:hover {
+  transform: translate(-2px, -2px);
   box-shadow: var(--shadow-card-hover);
 }
 
-.skill-category-header {
+/* Colourful Top Strip Accents */
+.skill-acc-card--orange { border-top: 8px solid var(--orange); }
+.skill-acc-card--yellow { border-top: 8px solid var(--yellow); }
+.skill-acc-card--mint { border-top: 8px solid var(--mint); }
+.skill-acc-card--pink { border-top: 8px solid var(--pink); }
+.skill-acc-card--lavender { border-top: 8px solid var(--lavender); }
+
+.skill-acc-trigger {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  text-align: left;
+  cursor: pointer;
+  background-color: transparent;
+}
+
+.skill-acc-head-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.skill-acc-head-right {
+  display: flex;
+  align-items: center;
   gap: var(--space-2);
-  margin-bottom: var(--space-3);
+  flex-shrink: 0;
 }
 
 .skill-category-num {
@@ -72,16 +283,56 @@
   background-color: var(--yellow);
   border: 2px solid var(--ink);
   border-radius: var(--radius-full);
-  padding: 0.15rem 0.6rem;
+  padding: 0.16rem 0.6rem;
   letter-spacing: var(--letter-spacing-mono);
+  flex-shrink: 0;
 }
 
 .skill-category-title {
   font-family: var(--font-display);
-  font-size: var(--font-size-md);
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
   font-weight: var(--font-weight-regular);
   color: var(--ink);
-  letter-spacing: -0.01em;
+  letter-spacing: -0.015em;
+}
+
+.skill-count-pill {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--ink);
+  background-color: var(--paper-alt);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-full);
+  padding: 0.12rem 0.5rem;
+}
+
+.skill-acc-chevron {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background-color: var(--paper-alt);
+  border: 2px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--ink);
+  line-height: 1;
+}
+
+.skill-acc-card.is-open .skill-acc-chevron {
+  background-color: var(--orange);
+}
+
+.skill-acc-panel {
+  padding: 0 var(--space-5) var(--space-5);
+  border-top: 2px solid rgba(16, 16, 32, 0.12);
+}
+
+.skill-acc-panel[hidden] {
+  display: none;
 }
 
 .skill-category-desc {
@@ -89,23 +340,21 @@
   font-weight: var(--font-weight-medium);
   color: var(--ink-muted);
   line-height: var(--line-height-snug);
-  margin-bottom: var(--space-5);
-  min-height: 2.2em;
+  margin-top: var(--space-3);
+  margin-bottom: var(--space-4);
 }
 
-/* ------------------------------------------------------------------------
-   3. Skill Tags List & Tag Item
-   ------------------------------------------------------------------------ */
+/* Skill Pills with Official Vector Icons */
 .skill-tags-list {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
-  margin-top: auto;
 }
 
 .skill-tag {
   display: inline-flex;
   align-items: center;
+  gap: 7px;
   font-family: var(--font-sans);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-bold);
@@ -114,9 +363,9 @@
   border: 2px solid var(--ink);
   border-radius: var(--radius-full);
   box-shadow: 2px 2px 0 var(--ink);
-  padding: 0.35rem 0.75rem;
+  padding: 0.36rem 0.85rem;
   line-height: 1.2;
-  letter-spacing: 0.01em;
+  cursor: pointer;
   user-select: none;
   transition:
     color var(--transition-fast),
@@ -126,14 +375,34 @@
 }
 
 .skill-tag:hover {
-  color: var(--ink);
   background-color: var(--mint);
   transform: translate(-2px, -2px);
   box-shadow: 4px 4px 0 var(--ink);
 }
 
+.skill-tag.is-selected,
+.skill-fallback-pill.is-selected {
+  background-color: var(--orange);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.skill-tag-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.skill-tag-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
 /* ------------------------------------------------------------------------
-   4. Staggered Scroll-Reveal Animations
+   4. Scroll Reveal & Reduced Motion
    ------------------------------------------------------------------------ */
 .skills-reveal {
   opacity: 0;
@@ -155,7 +424,7 @@
     transition: none !important;
   }
 
-  .skill-category-card:hover,
+  .skill-acc-card:hover,
   .skill-tag:hover {
     transform: none !important;
   }
@@ -165,12 +434,21 @@
    5. Mobile Refinements
    ------------------------------------------------------------------------ */
 @media (max-width: 640px) {
-  .skill-category-card {
-    padding: var(--space-5);
+  .skills-sphere {
+    width: min(320px, 100%);
   }
 
-  .skill-category-desc {
-    min-height: auto;
-    margin-bottom: var(--space-4);
+  .globe-tag {
+    padding: 0.28rem 0.65rem;
+    font-size: 0.74rem;
+    gap: 4px;
+  }
+
+  .skill-acc-trigger {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .skill-acc-panel {
+    padding: 0 var(--space-4) var(--space-4);
   }
 }

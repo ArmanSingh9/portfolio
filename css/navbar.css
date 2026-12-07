@@ -320,7 +320,206 @@
 }
 
 .nav-theme-dot.is-active {
-  box-shadow: 0 0 0 2px var(--white), 0 0 0 4px var(--ink);
+  box-shadow: 0 0 0 2px var(--white), 0 0 0 4.5px var(--ink);
+}
+
+/* Compact Theme Mode Menu Button & Dropdown (Light / Dark + Vibes) */
+.nav-mode-wrap {
+  position: relative;
+  display: none;
+}
+
+@media (min-width: 480px) {
+  .nav-mode-wrap {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+.nav-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-full);
+  background-color: var(--white);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+  flex-shrink: 0;
+  transform: translate3d(var(--mag-x, 0px), var(--mag-y, 0px), 0);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.nav-mode-btn:hover,
+.nav-mode-btn[aria-expanded="true"] {
+  background-color: var(--yellow);
+  color: var(--ink);
+  transform: translate3d(calc(var(--mag-x, 0px) - 2px), calc(var(--mag-y, 0px) - 2px), 0);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.theme-mode-menu {
+  position: absolute;
+  top: calc(100% + 14px);
+  right: 0;
+  width: 215px;
+  padding: 8px;
+  background-color: var(--white);
+  color: var(--ink);
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
+  box-shadow: 6px 6px 0 var(--ink);
+  z-index: calc(var(--z-header) + 10);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.theme-mode-menu[hidden] {
+  display: none;
+}
+
+.theme-mode-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  padding: 4px 8px 2px;
+}
+
+.theme-mode-divider {
+  height: 2px;
+  background-color: rgba(16, 16, 32, 0.16);
+  margin: 4px 4px;
+}
+
+.theme-mode-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: var(--radius-full);
+  border: 2px solid transparent;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.theme-mode-option:hover {
+  background-color: var(--paper-alt);
+  border-color: var(--ink);
+}
+
+.theme-mode-option.is-active {
+  background-color: var(--yellow);
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.theme-mode-swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--ink);
+  background: linear-gradient(135deg, var(--swatch-a) 50%, var(--swatch-b) 50%);
+  flex-shrink: 0;
+}
+
+/* Handwritten "Pick your vibe!" Annotation Near Theme Controls */
+.nav-vibe-hint {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .nav-vibe-hint {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 92px;
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 5px;
+    color: var(--yellow);
+    pointer-events: none;
+    transform: rotate(3deg);
+    transition: opacity 220ms ease, transform 220ms ease;
+  }
+
+  .site-header--scrolled .nav-vibe-hint {
+    opacity: 0;
+    transform: translateY(-6px) rotate(3deg);
+  }
+
+  [data-theme="light"] .nav-vibe-hint {
+    color: var(--primary-dark);
+  }
+
+  .nav-vibe-arrow {
+    width: 38px;
+    height: 30px;
+    filter: drop-shadow(2px 2px 0 var(--ink));
+  }
+
+  [data-theme="light"] .nav-vibe-arrow {
+    filter: none;
+  }
+
+  .nav-vibe-text {
+    font-family: var(--font-hand);
+    font-size: 1.45rem;
+    font-weight: var(--font-weight-bold);
+    line-height: 1;
+    white-space: nowrap;
+    text-shadow: 2px 2px 0 var(--ink);
+  }
+
+  [data-theme="light"] .nav-vibe-text {
+    text-shadow: none;
+  }
+}
+
+/* Mobile Drawer Light / Dark Quick Bar */
+.mobile-mode-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: var(--space-4);
+}
+
+.mobile-mode-pill {
+  padding: 0.45rem 0.75rem;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--ink);
+  background-color: var(--paper-alt);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: var(--font-weight-bold);
+  box-shadow: 2px 2px 0 var(--ink);
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.mobile-mode-pill.is-active {
+  background-color: var(--yellow);
+  color: var(--ink);
 }
 
 /* Black Pill CTA ("Say Hi") — Desktop */

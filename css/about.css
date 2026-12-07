@@ -1,10 +1,10 @@
 /* ==========================================================================
-   ABOUT SECTION STYLES — GLOBAL NEO-BRUTALIST ALIGNMENT
+   ABOUT SECTION STYLES — NEO-BRUTALIST POLAROID & PERSONALITY
    Arman Singh — Portfolio
    ========================================================================== */
 
 /* ------------------------------------------------------------------------
-   1. About Section Layout & Separation
+   1. Section Layout & Header
    ------------------------------------------------------------------------ */
 .about-section {
   position: relative;
@@ -12,143 +12,273 @@
   background-color: transparent;
 }
 
+.about-header {
+  position: relative;
+  margin-bottom: var(--space-10);
+}
+
+.about-hand-caption {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: var(--space-4);
+  color: var(--yellow);
+  transform: rotate(-3deg);
+}
+
+[data-theme="light"] .about-hand-caption {
+  color: var(--primary-dark);
+}
+
+.about-hand-text {
+  font-family: var(--font-hand);
+  font-size: clamp(1.7rem, 2.5vw, 2.2rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+  text-shadow: 2px 2px 0 var(--ink);
+}
+
+[data-theme="light"] .about-hand-text {
+  text-shadow: none;
+}
+
+.about-hand-arrow {
+  width: 50px;
+  height: 36px;
+  filter: drop-shadow(2px 2px 0 var(--ink));
+}
+
+[data-theme="light"] .about-hand-arrow {
+  filter: none;
+}
+
+/* Two-Column Desktop Grid */
 .about-container {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-8);
-  align-items: start;
+  gap: var(--space-12);
+  align-items: center;
 }
 
 @media (min-width: 900px) {
   .about-container {
-    grid-template-columns: 0.95fr 1.05fr;
-    gap: clamp(3rem, 6vw, 5rem);
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: clamp(3rem, 6vw, 5.5rem);
   }
 }
 
 /* ------------------------------------------------------------------------
-   2. Left Column: Headings & Positioning
+   2. Left Column: Polaroid Frame + Decorative Tape + Floating Stickers
    ------------------------------------------------------------------------ */
 .about-col-left {
   display: flex;
-  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
 }
 
-.about-headline {
-  font-family: var(--font-display);
-  font-size: var(--font-size-section);
-  font-weight: var(--font-weight-regular);
-  line-height: 1.02;
-  letter-spacing: var(--letter-spacing-display);
-  color: var(--white);
-  text-shadow: 4px 4px 0 var(--ink);
-  margin-bottom: var(--space-6);
-}
-
-.about-meta-note {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-family: var(--font-mono);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-bold);
-  color: var(--ink);
-  letter-spacing: var(--letter-spacing-mono);
-  padding: 0.4rem 0.9rem;
-  background-color: var(--lavender);
-  border: var(--border-ink);
-  border-radius: var(--radius-full);
-  box-shadow: 3px 3px 0 var(--ink);
-  width: fit-content;
-}
-
-.about-meta-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: var(--radius-full);
-  background-color: var(--orange);
-  border: 1.5px solid var(--ink);
-}
-
-/* Portrait Container & Image */
-.about-portrait-wrap {
-  margin: var(--space-5) 0 var(--space-5);
+.about-polaroid-stage {
   position: relative;
   width: 100%;
-  max-width: 320px;
+  max-width: 390px;
+  padding: 26px 22px 24px;
+  perspective: 950px;
 }
 
-.about-portrait-frame {
+/* Polaroid Frame */
+.about-polaroid {
   position: relative;
-  border-radius: var(--radius-md);
-  overflow: hidden;
+  background-color: var(--white);
+  color: var(--ink);
+  padding: 16px 16px 64px;
   border: var(--border-ink-thick);
-  background: var(--white);
-  box-shadow: var(--shadow-card);
+  border-radius: 18px;
+  box-shadow: 8px 8px 0 var(--ink);
+  transform: rotate(-4deg);
+  transition:
+    transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: transform;
+}
+
+.about-polaroid:hover {
+  transform: rotate(-1.5deg) translate(-3px, -4px);
+  box-shadow: 12px 12px 0 var(--ink);
+}
+
+/* Yellow Decorative Tape at Top */
+.about-tape {
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  width: 126px;
+  height: 34px;
+  background-color: rgba(255, 228, 92, 0.95);
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: translateX(-50%) rotate(3deg);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Sharp Square Photo Container Preserving Original 1:1 Aspect Ratio */
+.about-photo-box {
+  position: relative;
+  width: 100%;
   aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: var(--border-ink);
+  border-radius: 10px;
+  background-color: var(--lavender);
 }
 
 .about-portrait-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 15%;
+  object-position: center top;
   display: block;
-  transition: transform var(--transition-base);
 }
 
-.about-portrait-frame:hover .about-portrait-img {
-  transform: scale(1.03);
-}
-
-.about-portrait-badge {
+.about-polaroid-caption {
   position: absolute;
-  bottom: var(--space-3);
-  left: var(--space-3);
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  left: 0;
+  right: 0;
+  bottom: 15px;
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: 1.85rem;
   font-weight: var(--font-weight-bold);
   color: var(--ink);
-  background-color: var(--yellow);
-  padding: 0.3rem 0.75rem;
-  border-radius: var(--radius-full);
-  border: 2px solid var(--ink);
-  box-shadow: 2px 2px 0 var(--ink);
+  line-height: 1;
 }
 
-.about-portrait-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
+/* Hand-Drawn Stars & Arrow Doodles */
+.about-doodle {
+  position: absolute;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.about-doodle--star-tl {
+  top: 8px;
+  left: 4px;
+  width: 36px;
+  height: 36px;
+  transform: rotate(-10deg);
+}
+
+.about-doodle--star-br {
+  bottom: 8px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  transform: rotate(12deg);
+}
+
+.about-doodle--arrow-tr {
+  top: -6px;
+  right: 8px;
+  width: 54px;
+  height: 40px;
+  color: var(--yellow);
+  filter: drop-shadow(2px 2px 0 var(--ink));
+}
+
+[data-theme="light"] .about-doodle--arrow-tr {
+  color: var(--primary-dark);
+  filter: none;
+}
+
+/* Floating Skill & Identity Stickers */
+.about-sticker {
+  position: absolute;
+  z-index: 5;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--ink);
+  padding: 0.34rem 0.85rem;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-full);
+  box-shadow: 3px 3px 0 var(--ink);
+  user-select: none;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.about-sticker:hover {
+  transform: scale(1.08) rotate(0deg) !important;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+.about-sticker--cpp {
+  top: 46px;
+  left: -6px;
+  background-color: var(--orange);
+  transform: rotate(-10deg);
+}
+
+.about-sticker--js {
+  top: 72px;
+  right: -8px;
+  background-color: var(--yellow);
+  transform: rotate(8deg);
+}
+
+.about-sticker--dsa {
+  bottom: 108px;
+  left: -10px;
   background-color: var(--mint);
-  border: 1.5px solid var(--ink);
+  transform: rotate(-7deg);
+}
+
+.about-sticker--backend {
+  bottom: 72px;
+  right: -12px;
+  background-color: var(--pink);
+  transform: rotate(6deg);
+}
+
+.about-sticker--lpu {
+  bottom: 8px;
+  left: 24px;
+  background-color: var(--lavender);
+  transform: rotate(-4deg);
 }
 
 /* ------------------------------------------------------------------------
-   3. Right Column: Narrative & Typography
+   3. Right Column: Narrative, Exploring Panel, Stats & Resume CTA
    ------------------------------------------------------------------------ */
 .about-col-right {
   display: flex;
   flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
 }
 
 .about-text {
-  margin-bottom: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.about-lead {
+  font-family: var(--font-sans);
+  font-size: clamp(1.18rem, 1.8vw, 1.42rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.4;
+  color: var(--white);
+  margin-bottom: 0;
+}
+
+[data-theme="light"] .about-lead {
+  color: var(--ink);
 }
 
 .about-text p {
   font-size: clamp(1rem, 1.15vw, 1.0625rem);
   line-height: var(--line-height-relaxed);
   color: var(--on-bg-muted);
-  margin-bottom: var(--space-4);
   max-width: 62ch;
-}
-
-.about-text p:last-child {
   margin-bottom: 0;
 }
 
@@ -166,89 +296,160 @@
   text-underline-offset: 3px;
 }
 
-[data-theme="paper"] .about-text p {
+[data-theme="light"] .about-text p {
   color: var(--ink-muted);
 }
 
-[data-theme="paper"] .about-text strong,
-[data-theme="paper"] .about-text em {
+[data-theme="light"] .about-text strong,
+[data-theme="light"] .about-text em {
   color: var(--primary-dark);
 }
 
-/* ------------------------------------------------------------------------
-   4. Compact Information Cards Grid
-   ------------------------------------------------------------------------ */
-.about-info-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-4);
-  width: 100%;
+/* Highlighted "Currently Exploring" Panel */
+.about-exploring-card {
+  position: relative;
+  background-color: var(--white);
+  color: var(--ink);
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-5) var(--space-6);
+  border-left: 8px solid var(--ink);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
 }
 
-.about-info-card {
+.about-exploring-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.about-exploring-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.about-exploring-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background-color: var(--yellow);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-full);
+  padding: 0.25rem 0.8rem;
+}
+
+.about-exploring-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--orange);
+  border: 1.5px solid var(--ink);
+}
+
+.about-exploring-note {
+  font-family: var(--font-hand);
+  font-size: 1.45rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--ink);
+  transform: rotate(3deg);
+}
+
+.about-exploring-desc {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--ink-muted);
+  line-height: var(--line-height-base);
+  margin-bottom: var(--space-4);
+}
+
+.about-exploring-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.about-mini-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-full);
+  box-shadow: 2px 2px 0 var(--ink);
+  padding: 0.22rem 0.7rem;
+}
+
+.about-mini-tag--mint { background-color: var(--mint); }
+.about-mini-tag--pink { background-color: var(--pink); }
+.about-mini-tag--lavender { background-color: var(--lavender); }
+.about-mini-tag--yellow { background-color: var(--yellow); }
+
+/* Animated Verified Statistic Cards */
+.about-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-4);
+}
+
+.about-stat-card {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  padding: var(--space-4) var(--space-5);
+  justify-content: center;
+  gap: 4px;
+  padding: var(--space-4) var(--space-4);
   background-color: var(--white);
   color: var(--ink);
   border: var(--border-ink);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-card);
-  transition:
-    background-color var(--transition-base),
-    transform var(--transition-base),
-    box-shadow var(--transition-base);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
 }
 
-.about-info-card:hover {
-  background-color: var(--paper-alt);
-  transform: translate(-2px, -2px);
+.about-stat-card:hover {
+  transform: translate(-3px, -3px);
   box-shadow: var(--shadow-card-hover);
 }
 
-.about-info-label {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-bold);
-  color: var(--primary);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.about-stat-card--yellow { background-color: var(--yellow); }
+.about-stat-card--mint { background-color: var(--mint); }
+.about-stat-card--lavender { background-color: var(--lavender); }
+
+.about-stat-num {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3vw, 2.4rem);
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
-.about-info-value {
-  font-family: var(--font-sans);
-  font-size: var(--font-size-sm);
+.about-stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   font-weight: var(--font-weight-bold);
   color: var(--ink);
-  letter-spacing: -0.01em;
-  line-height: var(--line-height-snug);
+  line-height: 1.3;
 }
 
-.about-resume-link {
-  display: inline-flex;
+/* Prominent Download Resume CTA Row */
+.about-cta-row {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  color: var(--primary) !important;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  transition: color var(--transition-fast);
-}
-
-.about-resume-link:hover {
-  color: var(--primary-dark) !important;
-}
-
-.about-resume-link svg {
-  transition: transform var(--transition-fast);
-}
-
-.about-resume-link:hover svg {
-  transform: translate(2px, -2px);
+  gap: var(--space-4);
+  margin-top: var(--space-1);
 }
 
 /* ------------------------------------------------------------------------
-   5. Accessible Viewport Entrance Transitions
+   4. Accessible Viewport Entrance Transitions
    ------------------------------------------------------------------------ */
 .about-reveal {
   opacity: 0;
@@ -270,13 +471,16 @@
     transition: none !important;
   }
 
-  .about-info-card:hover {
+  .about-polaroid:hover,
+  .about-exploring-card:hover,
+  .about-stat-card:hover,
+  .about-sticker:hover {
     transform: none !important;
   }
 }
 
 /* ------------------------------------------------------------------------
-   6. Responsiveness
+   5. Responsive Refinements
    ------------------------------------------------------------------------ */
 @media (max-width: 640px) {
   .about-section {
@@ -284,11 +488,54 @@
     padding-bottom: var(--space-12);
   }
 
-  .about-headline {
-    margin-bottom: var(--space-4);
+  .about-polaroid-stage {
+    max-width: 310px;
+    padding: 22px 12px 24px;
   }
 
-  .about-info-card {
-    padding: var(--space-4);
+  .about-polaroid {
+    padding: 12px 12px 54px;
+  }
+
+  .about-polaroid-caption {
+    font-size: 1.55rem;
+    bottom: 12px;
+  }
+
+  .about-sticker {
+    font-size: 0.7rem;
+    padding: 0.26rem 0.65rem;
+  }
+
+  .about-sticker--cpp { left: -2px; top: 38px; }
+  .about-sticker--js { right: -2px; top: 56px; }
+  .about-sticker--dsa { left: -2px; bottom: 86px; }
+  .about-sticker--backend { right: -2px; bottom: 56px; }
+  .about-sticker--lpu { left: 16px; bottom: 4px; }
+
+  .about-doodle--arrow-tr {
+    display: none;
+  }
+
+  .about-stats-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .about-stat-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .about-cta-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .about-cta-row .btn {
+    width: 100%;
+    justify-content: center;
   }
 }

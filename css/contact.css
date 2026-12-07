@@ -79,7 +79,7 @@
   margin-bottom: var(--space-5);
 }
 
-[data-theme="paper"] .contact-heading {
+[data-theme="light"] .contact-heading {
   color: var(--ink);
   text-shadow: 4px 4px 0 var(--lavender);
 }
@@ -94,7 +94,7 @@
   margin-bottom: var(--space-8);
 }
 
-[data-theme="paper"] .contact-paragraph {
+[data-theme="light"] .contact-paragraph {
   color: var(--ink-muted);
 }
 
