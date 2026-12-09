@@ -299,6 +299,7 @@ function renderCertGallery(gridEl) {
                 alt="${escapeHtml(cert.title)} certificate awarded to Arman Singh by ${escapeHtml(cert.issuer)}"
                 class="cert-back-img"
                 loading="lazy"
+                decoding="async"
               />
             </div>
             <div class="cert-back-footer">

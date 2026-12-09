@@ -47,6 +47,7 @@ function renderPreviewArea(project) {
             alt="${escapeHtml(screenshot.alt)}"
             class="project-real-screenshot"
             loading="lazy"
+            decoding="async"
             width="${Number(screenshot.width) || 1280}"
             height="${Number(screenshot.height) || 800}"
           />
@@ -127,6 +128,7 @@ function renderPreviewArea(project) {
           alt="${escapeHtml(screenshot.alt)}"
           class="project-real-screenshot"
           loading="lazy"
+          decoding="async"
           width="${Number(screenshot.width) || 1919}"
           height="${Number(screenshot.height) || 943}"
         />
