@@ -730,342 +730,37 @@
          ==================================================================== -->
     <section id="projects" class="section projects-section" aria-label="Featured Projects">
       <div class="container">
-        
+
         <!-- Section Header -->
         <div class="section-header projects-reveal">
           <div class="section-kicker">Featured Projects</div>
-          <h2 class="section-title">Engineering Systems &amp; Working Products.</h2>
+          <h2 class="section-title">Things I've built.</h2>
           <p class="section-description">
-            A selection of technical projects exploring process isolation, full-stack persistence, and collaborative platform architecture.
+            From low-level systems to full-stack web applications.
           </p>
         </div>
 
-        <!-- Editorial Projects Showcase -->
-        <div class="projects-list">
-
-          <!-- ================================================================
-               PROJECT 01: BASIC CONTAINER SYSTEM (Highest Priority)
-               ================================================================ -->
-          <article class="project-card project-card--featured projects-reveal" aria-labelledby="proj-01-title">
-            <div class="project-content">
-              <div>
-                <div class="project-meta-header">
-                  <span class="project-num">01</span>
-                  <span class="project-tag">Systems Programming • Linux Internals</span>
-                  <span class="project-badge">Featured System</span>
-                </div>
-                <h3 class="project-title" id="proj-01-title">Basic Container System</h3>
-                <p class="project-subtitle">Lightweight Docker-like Container Runtime</p>
-                <p class="project-desc">
-                  Designed a lightweight Docker-like container runtime from scratch in C using Linux system calls, creating an isolated execution environment without relying on an existing container framework.
-                </p>
-
-                <!-- Technical Highlights -->
-                <ul class="project-highlights-list" aria-label="Key engineering highlights">
-                  <li class="project-highlight-item">
-                    <span class="project-highlight-icon">›</span>
-                    <span>Process, hostname, and filesystem isolation using Linux namespaces</span>
-                  </li>
-                  <li class="project-highlight-item">
-                    <span class="project-highlight-icon">›</span>
-                    <span>Direct syscall integration: <code>clone()</code>, PID namespace, UTS namespace, <code>chroot()</code>, <code>execve()</code></span>
-                  </li>
-                  <li class="project-highlight-item">
-                    <span class="project-highlight-icon">›</span>
-                    <span>Node.js &amp; Express web dashboard streaming live container command execution to browser</span>
-                  </li>
-                  <li class="project-highlight-item">
-                    <span class="project-highlight-icon">›</span>
-                    <span>40+ Linux commands verified in sandboxed runtime</span>
-                  </li>
-                </ul>
-
-                <!-- Tech Stack Pills -->
-                <div class="project-tech-list" aria-label="Technologies used">
-                  <span class="project-tech-pill">C</span>
-                  <span class="project-tech-pill">Linux</span>
-                  <span class="project-tech-pill">System Calls</span>
-                  <span class="project-tech-pill">Process Management</span>
-                  <span class="project-tech-pill">Namespaces</span>
-                  <span class="project-tech-pill">Node.js</span>
-                  <span class="project-tech-pill">Express.js</span>
-                </div>
-              </div>
-
-              <!-- Action Buttons -->
-              <div class="project-actions">
-                <button type="button" class="btn btn-primary btn-sm js-open-case-study" data-project-id="basic-container-system" aria-haspopup="dialog">
-                  <span>View Case Study</span>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </button>
-                <a href="https://github.com/ArmanSingh9/basic-container-c" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" aria-label="View Basic Container System source code on GitHub (opens in new tab)">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                  </svg>
-                  <span>GitHub Repository</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- Real Project Screenshot Visual -->
-            <div class="project-visual-wrapper">
-              <div class="project-visual-header">
-                <div class="project-visual-dots">
-                  <span class="project-visual-dot"></span>
-                  <span class="project-visual-dot"></span>
-                  <span class="project-visual-dot"></span>
-                </div>
-                <span>RUNTIME DASHBOARD // NODE.JS &amp; C RUNTIME</span>
-              </div>
-              <div class="project-visual-image-frame">
-                <img 
-                  src="assets/projects/basic-container-dashboard.png" 
-                  alt="BasicContainer web dashboard running isolated Linux terminal commands inside custom C container runtime with PID and UTS namespaces" 
-                  class="project-real-screenshot" 
-                  loading="lazy"
-                  width="1280"
-                  height="800"
-                />
-              </div>
-              <div class="project-visual-caption">
-                <span class="project-visual-caption-tag">
-                  <span class="project-visual-caption-dot" aria-hidden="true"></span>
-                  <span>Live Web Interface</span>
-                </span>
-                <span>Node.js / Express ➔ C Syscalls</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- ================================================================
-               PROJECT 02: TEMPLATEHUB
-               ================================================================ -->
-          <article class="project-card projects-reveal" aria-labelledby="proj-02-title">
-            <div class="project-content">
-              <div>
-                <div class="project-meta-header">
-                  <span class="project-num">02</span>
-                  <span class="project-tag">Full-Stack Web Development • REST API</span>
-                  <span class="project-badge">Full-Stack Platform</span>
-                </div>
-                <h3 class="project-title" id="proj-02-title">TemplateHub</h3>
-                <p class="project-subtitle">Full-Stack Template Sharing Platform</p>
-                <p class="project-desc">
-                  Developed a full-stack platform for uploading, discovering, rating and downloading reusable templates across multiple categories with complete persistence.
-                </p>
-
-                <!-- Technical Highlights -->
-                <ul class="project-highlights-list" aria-label="Key engineering highlights">
-                  <li class="project-highlight-item">
-                    <span class="project-highlight-icon">›</span>
-                    <span>End-to-end template lifecycle: upload, download, ratings, and discovery</span>
-                  </li>
-                  <li class="project-highlight-item">
-                    <span class="project-highlight-icon">›</span>
-                    <span>Dynamic category filtering across Education, Business, Design, Technology, Healthcare, Legal, and Marketing</span>
-                  </li>
-                  <li class="project-highlight-item">
-                    <span class="project-highlight-icon">›</span>
-                    <span>Community rating system, popularity ranking algorithms, and creator leaderboard</span>
-                  </li>
-                  <li class="project-highlight-item">
-                    <span class="project-highlight-icon">›</span>
-                    <span>RESTful API architecture with full CRUD workflows backed by MongoDB</span>
-                  </li>
-                </ul>
-
-                <!-- Tech Stack Pills -->
-                <div class="project-tech-list" aria-label="Technologies used">
-                  <span class="project-tech-pill">JavaScript</span>
-                  <span class="project-tech-pill">HTML5</span>
-                  <span class="project-tech-pill">CSS3</span>
-                  <span class="project-tech-pill">Node.js</span>
-                  <span class="project-tech-pill">Express.js</span>
-                  <span class="project-tech-pill">MongoDB</span>
-                  <span class="project-tech-pill">Git</span>
-                  <span class="project-tech-pill">Vercel</span>
-                  <span class="project-tech-pill">Render</span>
-                </div>
-              </div>
-
-              <!-- Action Buttons -->
-              <div class="project-actions">
-                <button type="button" class="btn btn-secondary btn-sm js-open-case-study" data-project-id="templatehub" aria-haspopup="dialog">
-                  <span>View Case Study</span>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </button>
-                <a href="https://the-template-hub-frontend.onrender.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" aria-label="View TemplateHub live demo (opens in new tab)">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M7 17l9.2-9.2M17 17V7.8H7.8"/>
-                  </svg>
-                  <span>Live Demo</span>
-                </a>
-                <a href="https://github.com/ArmanSingh9/TemplateSharingPlatform" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" aria-label="View TemplateHub source code on GitHub (opens in new tab)">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                  </svg>
-                  <span>GitHub</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- Workflow Schematic Visual -->
-            <div class="project-visual-wrapper" aria-hidden="true">
-              <div class="project-visual-header">
-                <div class="project-visual-dots">
-                  <span class="project-visual-dot"></span>
-                  <span class="project-visual-dot"></span>
-                  <span class="project-visual-dot"></span>
-                </div>
-                <span>DATA PIPELINE // DISCOVERY &amp; STORAGE</span>
-              </div>
-              <div class="project-visual-body">
-                <div class="schematic-step">
-                  <div class="schematic-box">
-                    <span class="schematic-label">Client Action</span>
-                    <span class="schematic-value">Upload &amp; Metadata Submission</span>
-                  </div>
-                </div>
-                <div class="schematic-arrow">↓ REST API Validation</div>
-                <div class="schematic-step">
-                  <div class="schematic-box">
-                    <span class="schematic-label">Routing &amp; Service</span>
-                    <span class="schematic-value">Express.js CRUD Controllers</span>
-                  </div>
-                </div>
-                <div class="schematic-arrow">↓ Query &amp; Indexing</div>
-                <div class="schematic-step">
-                  <div class="schematic-box">
-                    <span class="schematic-label">Filtering Engine</span>
-                    <span class="schematic-value">7+ Dynamic Categories &amp; Ratings</span>
-                  </div>
-                </div>
-                <div class="schematic-arrow">↓ Persistence Layer</div>
-                <div class="schematic-step">
-                  <div class="schematic-box">
-                    <span class="schematic-label">Database</span>
-                    <span class="schematic-value">MongoDB Document Collections</span>
-                  </div>
-                </div>
-                <div class="schematic-tags-row">
-                  <span class="schematic-badge">CRUD APIs</span>
-                  <span class="schematic-badge">Leaderboards</span>
-                  <span class="schematic-badge">Multi-Category</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- ================================================================
-               PROJECT 03: DSAVERSE (Explicit Team Project Context)
-               ================================================================ -->
-          <article class="project-card projects-reveal" aria-labelledby="proj-03-title">
-            <div class="project-content">
-              <div>
-                <div class="project-meta-header">
-                  <span class="project-num">03</span>
-                  <span class="project-tag">Collaborative Platform • Admin Panel &amp; Security</span>
-                  <span class="project-badge project-badge--team">Team Project (5 Members) — Admin Panel Lead</span>
-                </div>
-                <h3 class="project-title" id="proj-03-title">DSAverse</h3>
-                <p class="project-subtitle">AI-Powered DSA Learning &amp; Visualization Platform</p>
-                <p class="project-desc">
-                  Worked as part of a 5-person team on a 10-module full-stack DSA learning platform, contributing primarily as the architect and builder of the centralized Admin Panel and security layer.
-                </p>
-
-                <!-- Technical Highlights -->
-                <ul class="project-highlights-list" aria-label="Key engineering highlights">
-                  <li class="project-highlight-item">
-                    <span class="project-highlight-icon">›</span>
-                    <span><strong>Team Role:</strong> Built and architected the complete Admin Panel within a 5-member team</span>
-                  </li>
-                  <li class="project-highlight-item">
-                    <span class="project-highlight-icon">›</span>
-                    <span>Centralized management across 22 published DSA topics, algorithms, problems, and quizzes</span>
-                  </li>
-                  <li class="project-highlight-item">
-                    <span class="project-highlight-icon">›</span>
-                    <span>Created dynamic CMS workflows enabling live curriculum updates without code modifications</span>
-                  </li>
-                  <li class="project-highlight-item">
-                    <span class="project-highlight-icon">›</span>
-                    <span>Implemented JWT authentication, Bcrypt hashing, Google OAuth, Helmet, and rate limiting</span>
-                  </li>
-                </ul>
-
-                <!-- Tech Stack Pills -->
-                <div class="project-tech-list" aria-label="Technologies used">
-                  <span class="project-tech-pill">React.js</span>
-                  <span class="project-tech-pill">Vite</span>
-                  <span class="project-tech-pill">Tailwind CSS</span>
-                  <span class="project-tech-pill">Node.js</span>
-                  <span class="project-tech-pill">Express.js</span>
-                  <span class="project-tech-pill">MongoDB Atlas</span>
-                  <span class="project-tech-pill">Mongoose</span>
-                  <span class="project-tech-pill">JWT</span>
-                </div>
-              </div>
-
-              <!-- Action Buttons -->
-              <div class="project-actions">
-                <button type="button" class="btn btn-secondary btn-sm js-open-case-study" data-project-id="dsaverse" aria-haspopup="dialog">
-                  <span>View Case Study</span>
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <line x1="5" y1="12" x2="19" y2="12"></line>
-                    <polyline points="12 5 19 12 12 19"></polyline>
-                  </svg>
-                </button>
-                <a href="https://dsa-verse-ten.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" aria-label="View DSAverse live site (opens in new tab)">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M7 17l9.2-9.2M17 17V7.8H7.8"/>
-                  </svg>
-                  <span>Live Site</span>
-                </a>
-                <a href="https://github.com/Saikat-Hossain-4/dsaVerse" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" aria-label="View DSAverse on GitHub (opens in new tab)">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
-                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                  </svg>
-                  <span>GitHub</span>
-                </a>
-              </div>
-            </div>
-
-            <!-- Real Project Screenshot Visual: Admin Panel -->
-            <div class="project-visual-wrapper">
-              <div class="project-visual-header">
-                <div class="project-visual-dots">
-                  <span class="project-visual-dot"></span>
-                  <span class="project-visual-dot"></span>
-                  <span class="project-visual-dot"></span>
-                </div>
-                <span>ADMIN PANEL // DYNAMIC CMS WORKFLOW</span>
-              </div>
-              <div class="project-visual-image-frame">
-                <img 
-                  src="assets/projects/dsaverse-admin.png" 
-                  alt="DSAverse Admin Panel engineered by Arman Singh showing centralized content management, dynamic topic publishing, and administrative dashboard controls" 
-                  class="project-real-screenshot" 
-                  loading="lazy"
-                  width="1919"
-                  height="943"
-                />
-              </div>
-              <div class="project-visual-caption">
-                <span class="project-visual-caption-tag">
-                  <span class="project-visual-caption-dot" aria-hidden="true"></span>
-                  <span>Admin Contribution</span>
-                </span>
-                <span>Centralized Curriculum CMS (22 Topics)</span>
-              </div>
-            </div>
-          </article>
-
+        <!-- Interactive Projects Showcase (Populated from js/projects-data.js) -->
+        <div class="projects-list" id="projects-list">
+          <noscript>
+            <article class="project-card">
+              <h3>01. Basic Container System</h3>
+              <p>Lightweight Docker-like container runtime written from scratch in C with Linux syscalls and a Node.js dashboard.</p>
+              <a href="https://github.com/ArmanSingh9/basic-container-c" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+            </article>
+            <article class="project-card">
+              <h3>02. TemplateHub</h3>
+              <p>Full-stack template sharing platform built with Node.js, Express, and MongoDB.</p>
+              <a href="https://the-template-hub-frontend.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+              <a href="https://github.com/ArmanSingh9/TemplateSharingPlatform" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </article>
+            <article class="project-card">
+              <h3>03. DSAverse</h3>
+              <p>Collaborative 5-member DSA learning platform where I architected the Admin Panel CMS and API security layer.</p>
+              <a href="https://dsa-verse-ten.vercel.app/" target="_blank" rel="noopener noreferrer">Live Site</a>
+              <a href="https://github.com/Saikat-Hossain-4/dsaVerse" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </article>
+          </noscript>
         </div>
 
       </div>
@@ -1937,16 +1632,19 @@
        INTERACTIVE PROJECT CASE-STUDY MODAL
        Accessible dialog providing deep technical breakdown on demand.
        ====================================================================== -->
-  <div class="project-modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-project-title">
-    <div class="project-modal-dialog">
-      <div class="project-modal-header">
+  <div class="project-modal-backdrop" id="project-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modal-project-title" aria-describedby="modal-project-subtitle">
+    <div class="project-modal-dialog" tabindex="-1">
+      <div class="project-modal-header js-modal-header">
         <div class="project-modal-title-group">
-          <span class="project-modal-tag js-modal-tag">01 // SYSTEMS PROGRAMMING</span>
+          <div class="project-modal-meta-top">
+            <span class="project-modal-tag js-modal-tag">01 // SYSTEMS PROGRAMMING</span>
+            <span class="project-modal-role-badge js-modal-badge">Solo Build</span>
+          </div>
           <h3 class="project-modal-title js-modal-title" id="modal-project-title">Project Title</h3>
-          <span class="project-modal-subtitle js-modal-subtitle">Project Subtitle</span>
+          <span class="project-modal-subtitle js-modal-subtitle" id="modal-project-subtitle">Project Subtitle</span>
         </div>
         <button type="button" class="project-modal-close" aria-label="Close case study dialog">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
@@ -1957,12 +1655,12 @@
           <span class="modal-section-title">Problem Statement</span>
           <p class="modal-section-text js-modal-problem"></p>
         </div>
-        <div class="modal-section">
+        <div class="modal-section modal-section--contribution">
           <span class="modal-section-title">My Contribution</span>
           <p class="modal-section-text js-modal-contribution"></p>
         </div>
         <div class="modal-section">
-          <span class="modal-section-title">Technical Architecture &amp; Decisions</span>
+          <span class="modal-section-title">Architecture &amp; Engineering Decisions</span>
           <ul class="modal-list js-modal-architecture"></ul>
         </div>
         <div class="modal-section">
@@ -1976,12 +1674,20 @@
       </div>
       <div class="project-modal-footer">
         <button type="button" class="btn btn-outline btn-sm js-modal-dismiss">Close</button>
-        <a href="https://github.com/ArmanSingh9" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm js-modal-github">
-          <span>View on GitHub</span>
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 17l9.2-9.2M17 17V7.8H7.8"/>
-          </svg>
-        </a>
+        <div class="project-modal-footer-links">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm js-modal-live" hidden>
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17l9.2-9.2M17 17V7.8H7.8"/>
+            </svg>
+            <span class="js-modal-live-label">Live Demo</span>
+          </a>
+          <a href="https://github.com/ArmanSingh9" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm js-modal-github">
+            <span>View on GitHub</span>
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17l9.2-9.2M17 17V7.8H7.8"/>
+            </svg>
+          </a>
+        </div>
       </div>
     </div>
   </div>

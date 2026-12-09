@@ -531,6 +531,38 @@ body,
 [data-theme="dark"] .project-modal-subtitle,
 [data-theme="dark"] .cert-modal-meta-row,
 [data-theme="dark"] .cert-modal-header .cert-modal-issuer,
-[data-theme="dark"] .project-modal-header .project-modal-tag {
+[data-theme="dark"] .project-modal-header .project-modal-tag,
+[data-theme="dark"] .project-modal-role-badge,
+[data-theme="dark"] .project-num-display,
+[data-theme="dark"] .project-category-badge,
+[data-theme="dark"] .project-role-badge,
+[data-theme="dark"] .project-visual-header,
+[data-theme="dark"] .project-visual-header-title,
+[data-theme="dark"] .project-contribution-label,
+[data-theme="dark"] .project-illustrative-tag {
   color: #101020 !important;
+}
+
+[data-theme="dark"] .project-contribution-box,
+[data-theme="dark"] .modal-section--contribution,
+[data-theme="dark"] .project-visual-caption {
+  background-color: #23274A;
+  color: #F8F6FF;
+  border-color: #C9B8FF;
+}
+
+[data-theme="dark"] .project-contribution-text,
+[data-theme="dark"] .modal-section--contribution .modal-section-text,
+[data-theme="dark"] .project-visual-caption-tag {
+  color: #F8F6FF;
+}
+
+[data-theme="dark"] .project-tech-pill:hover {
+  background-color: #FFE45C;
+  color: #101020;
+}
+
+[data-theme="dark"] .project-visual-wrapper {
+  border-color: #69F5C7;
+  box-shadow: 5px 5px 0 #04050B;
 }
