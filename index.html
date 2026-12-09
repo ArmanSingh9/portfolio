@@ -48,6 +48,7 @@
   <link rel="stylesheet" href="css/education.css">
   <link rel="stylesheet" href="css/certifications.css">
   <link rel="stylesheet" href="css/coding-activity.css">
+  <link rel="stylesheet" href="css/armanbot.css">
   <link rel="stylesheet" href="css/contact.css">
   <!-- Premium Motion & Atmosphere System -->
   <link rel="stylesheet" href="css/motion.css">
@@ -71,6 +72,11 @@
   <!-- Custom Cursor (Desktop only — hidden on touch devices via CSS) -->
   <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Top Scroll Progress Indicator -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scroll-progress-bar"></div>
+  </div>
 
   <!-- ======================================================================
        GLOBAL FLOATING CAPSULE NAVBAR
@@ -102,6 +108,9 @@
           </li>
           <li class="nav-item" role="none">
             <a href="#certifications" class="nav-link" role="menuitem">Certs</a>
+          </li>
+          <li class="nav-item" role="none">
+            <a href="#ask" class="nav-link" role="menuitem">Ask Me</a>
           </li>
           <li class="nav-item" role="none">
             <a href="#contact" class="nav-link" role="menuitem">Contact</a>
@@ -303,6 +312,12 @@
         </a>
       </li>
       <li role="none">
+        <a href="#ask" class="mobile-nav-link" role="menuitem">
+          <span>Ask Me</span>
+          <span class="mobile-nav-arrow" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li role="none">
         <a href="#contact" class="mobile-nav-link" role="menuitem">
           <span>Contact</span>
           <span class="mobile-nav-arrow" aria-hidden="true">→</span>
@@ -361,7 +376,7 @@
             I'm a B.Tech Computer Science student at <strong>Lovely Professional University</strong>, building full-stack applications, exploring backend systems and solving problems with code.
           </p>
 
-          <!-- Primary CTA Buttons (Ask My Portfolio will be added in Orange once #ask section is live) -->
+          <!-- Primary CTA Buttons -->
           <div class="hero-actions-row hero-animate-5">
             <a href="#projects" class="btn btn-lg hero-btn hero-btn-work" aria-label="Explore My Work">
               <span>Explore My Work</span>
@@ -378,6 +393,17 @@
                 <line x1="12" y1="15" x2="12" y2="3"></line>
               </svg>
               <span>Download Resume</span>
+            </a>
+
+            <a href="#ask" class="btn btn-lg hero-btn hero-btn-ask" aria-label="Ask My Portfolio using ArmanBot">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="6" width="16" height="12" rx="3"></rect>
+                <path d="M12 2v4"></path>
+                <circle cx="9.5" cy="11.5" r="1"></circle>
+                <circle cx="14.5" cy="11.5" r="1"></circle>
+                <path d="M9.5 14.5h5"></path>
+              </svg>
+              <span>Ask My Portfolio</span>
             </a>
           </div>
 
@@ -769,227 +795,293 @@
     <!-- ====================================================================
          CODING ACTIVITY & GITHUB SECTION
          ==================================================================== -->
-    <section id="coding-activity" class="section coding-activity-section" aria-label="Coding Activity and GitHub">
+    <section id="coding-activity" class="section coding-activity-section" aria-label="Developer Coding Activity Dashboard">
       <div class="container">
-        
-        <!-- Section Header -->
+
         <!-- Section Header -->
         <div class="section-header coding-reveal">
-          <div class="section-kicker">Coding Activity</div>
-          <h2 class="section-title">Practicing DSA. Building on GitHub.</h2>
+          <div class="section-kicker">Developer Dashboard</div>
+          <h2 class="section-title">Code. Practice. Repeat.</h2>
           <p class="section-description">
-            Actively solving data structures and algorithms problems across multiple platforms, with live project contributions tracked on GitHub.
+            A little better, one problem and one commit at a time.
           </p>
         </div>
 
-        <!-- Two-column grid: GitHub + Platforms -->
-        <div class="coding-activity-grid coding-reveal">
+        <!-- Bento Dashboard Grid -->
+        <div class="coding-dashboard-grid coding-reveal">
 
-          <!-- GitHub Column -->
-          <div class="github-col">
-            <div class="coding-col-header">
-              <p class="coding-col-title">GitHub Activity</p>
+          <!-- ============================================================
+               GITHUB CARD (Off-white & Ink-black identity)
+               ============================================================ -->
+          <article class="coding-card coding-card--github" id="gh-card" data-state="loading" aria-label="GitHub profile and activity for ArmanSingh9">
+            <div class="coding-card-bar coding-card-bar--github">
+              <span class="coding-card-tag">OPEN SOURCE &amp; REPOSITORIES</span>
+              <span class="coding-live-pill" data-status-pill="gh">SYNCING LIVE DATA</span>
             </div>
 
-            <div class="coding-card" id="gh-card" data-state="loading">
-              <div class="gh-card-header">
-                <div class="gh-identity">
-                  <div class="gh-icon" aria-hidden="true">
+            <div class="gh-card-header">
+              <div class="gh-identity">
+                <div class="gh-avatar-frame" aria-hidden="true">
+                  <img src="" alt="" class="gh-avatar-img js-gh-avatar" hidden width="48" height="48" />
+                  <span class="gh-icon js-gh-fallback-icon">
                     <svg viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                  </div>
-                  <div>
-                    <span class="gh-username">ArmanSingh9</span>
-                    <span class="gh-username-tag">github.com/ArmanSingh9</span>
-                  </div>
+                  </span>
                 </div>
-                <a href="https://github.com/ArmanSingh9" target="_blank" rel="noopener noreferrer" class="gh-profile-link" aria-label="View GitHub profile (opens in new tab)">
-                  <span>View Profile</span>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
-                </a>
-              </div>
-
-              <div class="gh-stats-row live-data">
-                <div class="gh-stat">
-                  <span class="gh-stat-number skel" data-gh="repos">—</span>
-                  <span class="gh-stat-label">Repositories</span>
-                </div>
-                <div class="gh-stat">
-                  <span class="gh-stat-number skel" data-gh="followers">—</span>
-                  <span class="gh-stat-label">Followers</span>
-                </div>
-                <div class="gh-stat">
-                  <span class="gh-stat-number skel" data-gh="member-since">—</span>
-                  <span class="gh-stat-label">Member Since</span>
+                <div class="gh-identity-text">
+                  <span class="gh-username js-gh-name">ArmanSingh9</span>
+                  <span class="gh-username-tag">github.com/ArmanSingh9</span>
+                  <p class="gh-bio js-gh-bio" hidden></p>
                 </div>
               </div>
+              <a href="https://github.com/ArmanSingh9" target="_blank" rel="noopener noreferrer" class="btn btn-sm gh-profile-btn" aria-label="View GitHub profile (opens in new tab)">
+                <span>View Profile</span>
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
+              </a>
+            </div>
 
-              <div class="gh-graph-area">
-                <p class="gh-graph-label">Contribution Activity</p>
+            <!-- Live GitHub Stats (with skeleton loading state) -->
+            <div class="gh-stats-row live-data">
+              <div class="gh-stat">
+                <span class="gh-stat-number skel" data-gh="repos">—</span>
+                <span class="gh-stat-label">Public Repos</span>
+              </div>
+              <div class="gh-stat">
+                <span class="gh-stat-number skel" data-gh="followers">—</span>
+                <span class="gh-stat-label">Followers</span>
+              </div>
+              <div class="gh-stat">
+                <span class="gh-stat-number skel" data-gh="member-since">—</span>
+                <span class="gh-stat-label">Member Since</span>
+              </div>
+            </div>
+
+            <div class="error-fallback" role="status">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              <span>Live GitHub stats unavailable —</span>
+              <a href="https://github.com/ArmanSingh9" target="_blank" rel="noopener noreferrer">View GitHub profile</a>
+            </div>
+
+            <!-- Contribution Heatmap -->
+            <div class="gh-graph-area">
+              <div class="gh-graph-head">
+                <p class="gh-graph-label">Contribution Heatmap</p>
+                <span class="gh-graph-handle">@ArmanSingh9</span>
+              </div>
+              <div class="gh-graph-scroll">
                 <img
-                  src="https://ghchart.rshah.org/3B82F6/ArmanSingh9"
-                  alt="Arman Singh GitHub contribution graph"
-                  class="gh-graph-img"
+                  src="https://ghchart.rshah.org/101020/ArmanSingh9"
+                  alt="GitHub contribution heatmap for ArmanSingh9"
+                  class="gh-graph-img js-gh-chart"
                   loading="lazy"
                   width="700"
                   height="112"
                 />
               </div>
+              <p class="gh-chart-fallback js-gh-chart-fallback" hidden>
+                Contribution chart could not be loaded right now —
+                <a href="https://github.com/ArmanSingh9" target="_blank" rel="noopener noreferrer">open contribution graph on GitHub</a>.
+              </p>
+            </div>
 
-              <div class="error-fallback">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                <span>Could not load live data —</span>
-                <a href="https://github.com/ArmanSingh9" target="_blank" rel="noopener noreferrer" style="color:var(--color-accent);font-weight:600;">view profile on GitHub</a>
-              </div>
-
-              <div class="gh-repos-section">
-                <p class="gh-repos-label">Project Repositories</p>
-                <ul class="gh-repo-list" aria-label="GitHub project repositories">
-                  <li class="gh-repo-item">
+            <!-- Featured Repositories -->
+            <div class="gh-repos-section">
+              <p class="gh-repos-label">Featured Repositories</p>
+              <ul class="gh-repo-list" aria-label="Featured GitHub project repositories">
+                <li class="gh-repo-item" data-repo-name="basic-container-c">
+                  <div class="gh-repo-main">
                     <span class="gh-repo-name">basic-container-c</span>
+                    <span class="gh-repo-sub">Custom Linux container runtime in C + Node.js UI</span>
+                  </div>
+                  <div class="gh-repo-meta">
                     <span class="gh-repo-lang">C</span>
-                    <a href="https://github.com/ArmanSingh9/basic-container-c" target="_blank" rel="noopener noreferrer" class="gh-repo-link" aria-label="View Basic Container System on GitHub">
-                      <span>View</span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
+                    <a href="https://github.com/ArmanSingh9/basic-container-c" target="_blank" rel="noopener noreferrer" class="gh-repo-link" aria-label="View Basic Container System repository on GitHub (opens in new tab)">
+                      <span>Repo</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
                     </a>
-                  </li>
-                  <li class="gh-repo-item">
+                  </div>
+                </li>
+                <li class="gh-repo-item" data-repo-name="TemplateSharingPlatform">
+                  <div class="gh-repo-main">
                     <span class="gh-repo-name">TemplateSharingPlatform</span>
+                    <span class="gh-repo-sub">Full-stack template hub with Express &amp; MongoDB</span>
+                  </div>
+                  <div class="gh-repo-meta">
                     <span class="gh-repo-lang">JavaScript</span>
-                    <a href="https://github.com/ArmanSingh9/TemplateSharingPlatform" target="_blank" rel="noopener noreferrer" class="gh-repo-link" aria-label="View TemplateHub on GitHub">
-                      <span>View</span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
+                    <a href="https://github.com/ArmanSingh9/TemplateSharingPlatform" target="_blank" rel="noopener noreferrer" class="gh-repo-link" aria-label="View TemplateHub repository on GitHub (opens in new tab)">
+                      <span>Repo</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
                     </a>
-                  </li>
-                  <li class="gh-repo-item">
+                  </div>
+                </li>
+                <li class="gh-repo-item" data-repo-name="dsaVerse">
+                  <div class="gh-repo-main">
                     <span class="gh-repo-name">dsaVerse (team repo)</span>
+                    <span class="gh-repo-sub">Admin Panel architecture &amp; security (5-member team)</span>
+                  </div>
+                  <div class="gh-repo-meta">
                     <span class="gh-repo-lang">JavaScript</span>
-                    <a href="https://github.com/Saikat-Hossain-4/dsaVerse" target="_blank" rel="noopener noreferrer" class="gh-repo-link" aria-label="View DSAverse on GitHub">
-                      <span>View</span>
-                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
+                    <a href="https://github.com/Saikat-Hossain-4/dsaVerse" target="_blank" rel="noopener noreferrer" class="gh-repo-link" aria-label="View DSAverse repository on GitHub (opens in new tab)">
+                      <span>Repo</span>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
                     </a>
-                  </li>
-                </ul>
-              </div>
+                  </div>
+                </li>
+              </ul>
             </div>
-          </div>
+          </article>
 
-          <!-- Platforms Column -->
+          <!-- ============================================================
+               PLATFORMS COLUMN (LeetCode Orange/Yellow + CodeChef + GFG)
+               ============================================================ -->
           <div class="platforms-col">
-            <div class="coding-col-header">
-              <p class="coding-col-title">Coding Platforms</p>
-            </div>
 
-            <!-- LeetCode Card (live data) -->
-            <div class="coding-card" id="lc-card" data-state="loading" aria-label="LeetCode profile">
-              <div class="platform-card-inner">
-                <div class="platform-header">
-                  <div class="platform-identity">
-                    <div class="platform-logo platform-logo--lc" aria-hidden="true">LC</div>
-                    <div>
-                      <span class="platform-name">LeetCode</span>
-                      <span class="platform-username">ArmanSingh9</span>
-                    </div>
+            <!-- LeetCode Card (Orange & Yellow identity + Genuine Donut Ring) -->
+            <article class="coding-card coding-card--leetcode" id="lc-card" data-state="loading" aria-label="LeetCode activity for ArmanSingh9">
+              <div class="coding-card-bar coding-card-bar--leetcode">
+                <span class="coding-card-tag">PROBLEM SOLVING &amp; DSA</span>
+                <span class="coding-live-pill" data-status-pill="lc">SYNCING LIVE DATA</span>
+              </div>
+
+              <div class="platform-header">
+                <div class="platform-identity">
+                  <div class="platform-logo platform-logo--lc" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M13.5 3.5L6 11l7.5 7.5"/>
+                      <path d="M10.5 14.5H19"/>
+                      <path d="M15.5 7.5l2.5 2.5"/>
+                    </svg>
                   </div>
-                  <a href="https://leetcode.com/u/ArmanSingh9/" target="_blank" rel="noopener noreferrer" class="platform-view-link" aria-label="View LeetCode profile (opens in new tab)">
-                    <span>Profile</span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
-                  </a>
+                  <div>
+                    <span class="platform-name">LeetCode</span>
+                    <span class="platform-username">@ArmanSingh9</span>
+                  </div>
                 </div>
-                <div class="platform-stats-grid platform-stats-grid--3 live-data">
-                  <div class="platform-stat">
-                    <span class="platform-stat-num skel" data-lc="solved">—</span>
-                    <span class="platform-stat-label">Solved</span>
+                <a href="https://leetcode.com/u/ArmanSingh9/" target="_blank" rel="noopener noreferrer" class="btn btn-sm platform-view-link" aria-label="View LeetCode profile (opens in new tab)">
+                  <span>View Profile</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
+                </a>
+              </div>
+
+              <!-- Ring + Difficulty Breakdown -->
+              <div class="lc-overview live-data">
+                <div class="lc-ring-wrap">
+                  <svg class="lc-ring-svg skel-ring" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="LeetCode solved problems breakdown ring">
+                    <circle class="lc-ring-track" cx="60" cy="60" r="46" />
+                    <circle class="lc-ring-seg lc-ring-seg--easy js-lc-arc-easy" cx="60" cy="60" r="46" />
+                    <circle class="lc-ring-seg lc-ring-seg--medium js-lc-arc-medium" cx="60" cy="60" r="46" />
+                    <circle class="lc-ring-seg lc-ring-seg--hard js-lc-arc-hard" cx="60" cy="60" r="46" />
+                  </svg>
+                  <div class="lc-ring-center">
+                    <span class="lc-ring-total skel" data-lc="solved">—</span>
+                    <span class="lc-ring-label">Solved</span>
                   </div>
-                  <div class="platform-stat">
+                </div>
+
+                <div class="lc-breakdown-grid">
+                  <div class="platform-stat platform-stat--easy">
                     <span class="platform-stat-num skel" data-lc="easy">—</span>
                     <span class="platform-stat-label">Easy</span>
                   </div>
-                  <div class="platform-stat">
+                  <div class="platform-stat platform-stat--medium">
                     <span class="platform-stat-num skel" data-lc="medium">—</span>
                     <span class="platform-stat-label">Medium</span>
                   </div>
-                </div>
-                <div class="platform-recent live-data">
-                  <span class="platform-recent-label">Latest</span>
-                  <div>
-                    <span class="platform-recent-value skel" data-lc="recent-title">Loading...</span><span class="platform-lang-tag" data-lc="recent-lang"></span>
+                  <div class="platform-stat platform-stat--hard">
+                    <span class="platform-stat-num skel" data-lc="hard">—</span>
+                    <span class="platform-stat-label">Hard</span>
+                  </div>
+                  <div class="platform-stat platform-stat--rank">
+                    <span class="platform-stat-num platform-stat-num--sm skel" data-lc="ranking">—</span>
+                    <span class="platform-stat-label">Global Rank</span>
                   </div>
                 </div>
-                <div class="error-fallback" style="margin-top:0.75rem;">
-                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                  <span>Live data unavailable —</span>
-                  <a href="https://leetcode.com/u/ArmanSingh9/" target="_blank" rel="noopener noreferrer" style="color:var(--color-accent);font-weight:600;">view profile</a>
+              </div>
+
+              <div class="platform-recent live-data">
+                <span class="platform-recent-label">Latest</span>
+                <div class="platform-recent-main">
+                  <span class="platform-recent-value skel" data-lc="recent-title">Checking submissions...</span>
+                  <span class="platform-lang-tag" data-lc="recent-lang" hidden></span>
                 </div>
               </div>
-            </div>
 
-            <!-- CodeChef Card (no public API) -->
-            <div class="coding-card" id="cc-card" data-state="loading" aria-label="CodeChef profile">
-              <div class="platform-card-inner">
-                <div class="platform-header">
+              <div class="error-fallback" role="status">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                <span>Live LeetCode stats temporarily unavailable —</span>
+                <a href="https://leetcode.com/u/ArmanSingh9/" target="_blank" rel="noopener noreferrer">View LeetCode profile</a>
+              </div>
+            </article>
+
+            <!-- Compact Competitive Platforms Row: CodeChef (Lavender) + GeeksforGeeks (Mint) -->
+            <div class="compact-platforms-row">
+
+              <!-- CodeChef Card (Lavender Identity) -->
+              <article class="coding-card coding-card--codechef" id="cc-card" data-state="loaded" aria-label="CodeChef profile for arman_singh02">
+                <div class="platform-header platform-header--compact">
                   <div class="platform-identity">
-                    <div class="platform-logo platform-logo--cc" aria-hidden="true">CC</div>
+                    <div class="platform-logo platform-logo--cc" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 12a4 4 0 0 1 1.5-7.7A4.5 4.5 0 0 1 16.5 4.3A4 4 0 0 1 18 12v4H6v-4z"/>
+                        <line x1="6" y1="19" x2="18" y2="19"/>
+                      </svg>
+                    </div>
                     <div>
                       <span class="platform-name">CodeChef</span>
-                      <span class="platform-username">arman_singh02</span>
+                      <span class="platform-username">@arman_singh02</span>
                     </div>
                   </div>
-                  <a href="https://www.codechef.com/users/arman_singh02" target="_blank" rel="noopener noreferrer" class="platform-view-link" aria-label="View CodeChef profile (opens in new tab)">
-                    <span>Profile</span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
-                  </a>
+                  <span class="platform-badge-tag">Contests</span>
                 </div>
-                <div class="platform-focus-pill">
-                  <span class="platform-focus-dot" aria-hidden="true"></span>
-                  <span>Data Structures &amp; Algorithms — active</span>
-                </div>
-                <p class="platform-no-api-note">
-                  CodeChef does not offer a public profile API. Visit the profile to view ratings, contest history, and problems solved.
-                </p>
-                <div class="platform-cta-area">
-                  <a href="https://www.codechef.com/users/arman_singh02" target="_blank" rel="noopener noreferrer" class="platform-cta-link" aria-label="View CodeChef profile (opens in new tab)">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                    <span>View on CodeChef</span>
-                  </a>
-                </div>
-              </div>
-            </div>
 
-            <!-- GeeksforGeeks Card (no public API) -->
-            <div class="coding-card" id="gfg-card" data-state="loading" aria-label="GeeksforGeeks profile">
-              <div class="platform-card-inner">
-                <div class="platform-header">
+                <p class="platform-no-api-note">
+                  Competitive programming &amp; rated contest practice. No reliable unauthenticated API is exposed for static pages, so live ratings are linked directly on CodeChef.
+                </p>
+
+                <div class="platform-cta-area">
+                  <a href="https://www.codechef.com/users/arman_singh02" target="_blank" rel="noopener noreferrer" class="btn btn-sm platform-view-link" aria-label="View CodeChef profile (opens in new tab)">
+                    <span>View Profile</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
+                  </a>
+                </div>
+              </article>
+
+              <!-- GeeksforGeeks Card (Mint Green Identity) -->
+              <article class="coding-card coding-card--gfg" id="gfg-card" data-state="loaded" aria-label="GeeksforGeeks profile for armansingh">
+                <div class="platform-header platform-header--compact">
                   <div class="platform-identity">
-                    <div class="platform-logo platform-logo--gfg" aria-hidden="true">GfG</div>
+                    <div class="platform-logo platform-logo--gfg" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="8.5" cy="12" r="4"/>
+                        <path d="M12.5 12H9"/>
+                        <circle cx="15.5" cy="12" r="4"/>
+                        <path d="M19.5 12H16"/>
+                      </svg>
+                    </div>
                     <div>
                       <span class="platform-name">GeeksforGeeks</span>
-                      <span class="platform-username">armansingh</span>
+                      <span class="platform-username">@armansingh</span>
                     </div>
                   </div>
-                  <a href="https://www.geeksforgeeks.org/profile/armansingh" target="_blank" rel="noopener noreferrer" class="platform-view-link" aria-label="View GeeksforGeeks profile (opens in new tab)">
-                    <span>Profile</span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
-                  </a>
+                  <span class="platform-badge-tag">DSA Practice</span>
                 </div>
-                <div class="platform-focus-pill">
-                  <span class="platform-focus-dot" aria-hidden="true"></span>
-                  <span>Data Structures &amp; Algorithms — active</span>
-                </div>
+
                 <p class="platform-no-api-note">
-                  GeeksforGeeks does not provide a public profile API. Visit the profile to see problems solved, difficulty breakdown, and streak.
+                  Topic-wise DSA and CS core practice. GeeksforGeeks does not provide a public CORS API, so verified stats are available directly on the profile.
                 </p>
+
                 <div class="platform-cta-area">
-                  <a href="https://www.geeksforgeeks.org/profile/armansingh" target="_blank" rel="noopener noreferrer" class="platform-cta-link" aria-label="View GeeksforGeeks profile (opens in new tab)">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-                    <span>View on GeeksforGeeks</span>
+                  <a href="https://www.geeksforgeeks.org/profile/armansingh" target="_blank" rel="noopener noreferrer" class="btn btn-sm platform-view-link" aria-label="View GeeksforGeeks profile (opens in new tab)">
+                    <span>View Profile</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17l9.2-9.2M17 17V7.8H7.8"/></svg>
                   </a>
                 </div>
-              </div>
-            </div>
+              </article>
+
+            </div><!-- end compact-platforms-row -->
 
           </div><!-- end platforms-col -->
 
-        </div><!-- end coding-activity-grid -->
+        </div><!-- end coding-dashboard-grid -->
 
       </div>
     </section>
@@ -1157,288 +1249,190 @@
          ==================================================================== -->
     <section id="certifications" class="section certifications-section" aria-label="Certifications &amp; Continuous Learning">
       <div class="container">
-        
+
         <!-- Section Header -->
         <div class="section-header certifications-reveal">
           <div class="section-kicker">Certifications</div>
           <h2 class="section-title">Learning beyond the classroom.</h2>
           <p class="section-description">
-            Certifications that complement my academic foundation and practical development work.
+            Small milestones in a continuous learning journey.
           </p>
         </div>
 
-        <!-- 7-Item Refined Editorial Grid -->
-        <div class="cert-grid" role="list" aria-label="Certifications list">
-          
-          <!-- 01. Database Management System Part - 2 (Technical) -->
-          <article class="cert-card cert-card--technical certifications-reveal" role="listitem" data-cert-key="dbms-infosys" tabindex="0" aria-label="View Database Management System Part - 2 Certificate">
-            <div>
-              <div class="cert-card-header">
-                <div class="cert-header-left">
-                  <span class="cert-num">01</span>
-                  <span class="cert-category-badge cert-category-badge--technical">Technical</span>
-                </div>
-                <span class="cert-status-badge">
-                  <span class="cert-status-dot" aria-hidden="true"></span>
-                  Verified Credential
-                </span>
-              </div>
-              <h3 class="cert-title">Database Management System Part - 2</h3>
-              <div class="cert-issuer-line">
-                <span>Infosys Springboard</span>
-                <span class="cert-partner-tag">· Infosys Limited</span>
-              </div>
-            </div>
-            <div class="cert-footer-meta">
-              <span class="cert-date">August 14, 2026</span>
-              <button type="button" class="cert-view-btn js-open-cert" data-cert-key="dbms-infosys" aria-label="View Database Management System certificate preview">
-                <span>View Certificate</span>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                  <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-              </button>
-            </div>
-          </article>
-
-          <!-- 02. Data Structure and Algorithm (Technical) -->
-          <article class="cert-card cert-card--technical certifications-reveal" role="listitem" data-cert-key="dsa-neocolab" tabindex="0" aria-label="View Data Structure and Algorithm Certificate">
-            <div>
-              <div class="cert-card-header">
-                <div class="cert-header-left">
-                  <span class="cert-num">02</span>
-                  <span class="cert-category-badge cert-category-badge--technical">Technical</span>
-                </div>
-                <span class="cert-status-badge">
-                  <span class="cert-status-dot" aria-hidden="true"></span>
-                  Appreciation Award
-                </span>
-              </div>
-              <h3 class="cert-title">Data Structure and Algorithm</h3>
-              <div class="cert-issuer-line">
-                <span>neo colab</span>
-                <span class="cert-partner-tag">· Lovely Professional University</span>
-              </div>
-              <div class="cert-credential-row">
-                <span class="cert-id-label">ID:</span>
-                <span class="cert-id-value">345P9bQ5dn7bo5dp7Bq1</span>
-                <button type="button" class="cert-copy-id-btn js-copy-id-btn" data-id="345P9bQ5dn7bo5dp7Bq1" title="Copy Credential ID" aria-label="Copy Credential ID 345P9bQ5dn7bo5dp7Bq1">
-                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <div class="cert-footer-meta">
-              <span class="cert-date">January 16, 2026</span>
-              <button type="button" class="cert-view-btn js-open-cert" data-cert-key="dsa-neocolab" aria-label="View Data Structure and Algorithm certificate preview">
-                <span>View Certificate</span>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                  <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-              </button>
-            </div>
-          </article>
-
-          <!-- 03. GEN AI NASSCOM (Technical) -->
-          <article class="cert-card cert-card--technical certifications-reveal" role="listitem" data-cert-key="genai-nasscom" tabindex="0" aria-label="View GEN AI NASSCOM Certificate">
-            <div>
-              <div class="cert-card-header">
-                <div class="cert-header-left">
-                  <span class="cert-num">03</span>
-                  <span class="cert-category-badge cert-category-badge--technical">Technical</span>
-                </div>
-                <span class="cert-status-badge">
-                  <span class="cert-status-dot" aria-hidden="true"></span>
-                  Skill Development
-                </span>
-              </div>
-              <h3 class="cert-title">GEN AI NASSCOM</h3>
-              <div class="cert-issuer-line">
-                <span>SFJ / NASSCOM</span>
-                <span class="cert-partner-tag">· National Program</span>
-              </div>
-            </div>
-            <div class="cert-footer-meta">
-              <span class="cert-date">February 19, 2026</span>
-              <button type="button" class="cert-view-btn js-open-cert" data-cert-key="genai-nasscom" aria-label="View GEN AI NASSCOM certificate preview">
-                <span>View Certificate</span>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                  <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-              </button>
-            </div>
-          </article>
-
-          <!-- 04. Computer Programming - Java (Technical) -->
-          <article class="cert-card cert-card--technical certifications-reveal" role="listitem" data-cert-key="programming-iamneo" tabindex="0" aria-label="View Computer Programming Certificate">
-            <div>
-              <div class="cert-card-header">
-                <div class="cert-header-left">
-                  <span class="cert-num">04</span>
-                  <span class="cert-category-badge cert-category-badge--technical">Technical</span>
-                </div>
-                <span class="cert-status-badge">
-                  <span class="cert-status-dot" aria-hidden="true"></span>
-                  72 Hours Track
-                </span>
-              </div>
-              <h3 class="cert-title">Computer Programming on iamneo</h3>
-              <div class="cert-issuer-line">
-                <span>iamneo</span>
-                <span class="cert-partner-tag">· Lovely Professional University</span>
-              </div>
-              <div class="cert-credential-row">
-                <span class="cert-id-label">ID:</span>
-                <span class="cert-id-value">21c66Cj2dK7bL5AM0Bj1</span>
-                <button type="button" class="cert-copy-id-btn js-copy-id-btn" data-id="21c66Cj2dK7bL5AM0Bj1" title="Copy Credential ID" aria-label="Copy Credential ID 21c66Cj2dK7bL5AM0Bj1">
-                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <div class="cert-footer-meta">
-              <span class="cert-date">May 5, 2025</span>
-              <button type="button" class="cert-view-btn js-open-cert" data-cert-key="programming-iamneo" aria-label="View Computer Programming certificate preview">
-                <span>View Certificate</span>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                  <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-              </button>
-            </div>
-          </article>
-
-          <!-- 05. C Programming with Proctored Exam (Technical) -->
-          <article class="cert-card cert-card--technical certifications-reveal" role="listitem" data-cert-key="c-codingtantra" tabindex="0" aria-label="View C Programming Certificate">
-            <div>
-              <div class="cert-card-header">
-                <div class="cert-header-left">
-                  <span class="cert-num">05</span>
-                  <span class="cert-category-badge cert-category-badge--technical">Technical</span>
-                </div>
-                <span class="cert-status-badge cert-status-badge--proctored">
-                  <span class="cert-status-dot" aria-hidden="true"></span>
-                  Proctored Exam
-                </span>
-              </div>
-              <h3 class="cert-title">C Programming with Proctored Exam</h3>
-              <div class="cert-issuer-line">
-                <span>Coding Tantra</span>
-                <span class="cert-partner-tag">· 15+ Hours MOOC</span>
-              </div>
-              <div class="cert-credential-row">
-                <span class="cert-id-label">ID:</span>
-                <span class="cert-id-value">CT-01/2025-CP-141</span>
-                <button type="button" class="cert-copy-id-btn js-copy-id-btn" data-id="CT-01/2025-CP-141" title="Copy Credential ID" aria-label="Copy Credential ID CT-01/2025-CP-141">
-                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                  </svg>
-                </button>
-              </div>
-            </div>
-            <div class="cert-footer-meta">
-              <span class="cert-date">January 24, 2025</span>
-              <button type="button" class="cert-view-btn js-open-cert" data-cert-key="c-codingtantra" aria-label="View C Programming certificate preview">
-                <span>View Certificate</span>
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                  <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-              </button>
-            </div>
-          </article>
-
-          <!-- 06. Programming Using C++ (Technical) -->
-          <article class="cert-card cert-card--technical certifications-reveal" role="listitem">
-            <div>
-              <div class="cert-card-header">
-                <div class="cert-header-left">
-                  <span class="cert-num">06</span>
-                  <span class="cert-category-badge cert-category-badge--technical">Technical</span>
-                </div>
-                <span class="cert-status-badge cert-status-badge--course">
-                  <span class="cert-status-dot" aria-hidden="true"></span>
-                  Course Credential
-                </span>
-              </div>
-              <h3 class="cert-title">Programming Using C++</h3>
-              <div class="cert-issuer-line">
-                <span>Infosys</span>
-                <span class="cert-partner-tag">· Core Concepts</span>
-              </div>
-            </div>
-            <div class="cert-footer-meta">
-              <span class="cert-date">August 2025</span>
-            </div>
-          </article>
-
-          <!-- 07. Social Media Marketing (Additional) -->
-          <article class="cert-card cert-card--additional certifications-reveal" role="listitem">
-            <div>
-              <div class="cert-card-header">
-                <div class="cert-header-left">
-                  <span class="cert-num">07</span>
-                  <span class="cert-category-badge cert-category-badge--additional">Additional</span>
-                </div>
-                <span class="cert-status-badge cert-status-badge--course">
-                  <span class="cert-status-dot" aria-hidden="true"></span>
-                  Foundational
-                </span>
-              </div>
-              <h3 class="cert-title">Social Media Marketing</h3>
-              <div class="cert-issuer-line">
-                <span>HP LIFE</span>
-                <span class="cert-partner-tag">· HP Foundation</span>
-              </div>
-            </div>
-            <div class="cert-footer-meta">
-              <span class="cert-date">September 2024</span>
-            </div>
-          </article>
-
+        <!-- Interactive 7-Item Neo-Brutalist Certification Gallery (Rendered from js/certifications.js) -->
+        <div class="cert-grid" id="cert-grid" role="list" aria-label="Certifications list">
+          <noscript>
+            <article class="cert-card">01. Database Management System Part - 2 — Infosys Springboard (August 14, 2026)</article>
+            <article class="cert-card">02. Data Structure and Algorithm — neo colab · LPU (January 16, 2026)</article>
+            <article class="cert-card">03. GEN AI NASSCOM — SFJ / NASSCOM (February 19, 2026)</article>
+            <article class="cert-card">04. Computer Programming on iamneo — iamneo · LPU (May 5, 2025)</article>
+            <article class="cert-card">05. C Programming with Proctored Exam — Coding Tantra (January 24, 2025)</article>
+            <article class="cert-card">06. Programming Using C++ — Infosys (August 2025)</article>
+            <article class="cert-card">07. Social Media Marketing — HP LIFE (September 2024)</article>
+          </noscript>
         </div>
 
       </div>
     </section>
 
+    <!-- ====================================================================
+         ASK MY PORTFOLIO SECTION (ARMANBOT + 3D KNOWLEDGE GRAPH)
+         ==================================================================== -->
+    <section id="ask" class="section ask-section" aria-label="Ask ArmanBot Portfolio Assistant">
+      <div class="container">
 
+        <div class="section-header ask-reveal">
+          <div class="section-kicker">Interactive Assistant</div>
+          <h2 class="section-title">Ask my portfolio.</h2>
+          <p class="section-description">
+            Curious about my work? Ask ArmanBot.
+          </p>
+        </div>
+
+        <div class="ask-layout ask-reveal">
+
+          <!-- LEFT: Interactive 3D Knowledge Graph & 3-Step Pipeline -->
+          <div class="kb-panel">
+            <div class="kb-panel-header">
+              <span class="kb-panel-title">Knowledge Graph · 8 Connected Topics</span>
+              <span class="kb-panel-hint">Spin or tap a node!</span>
+            </div>
+
+            <div class="kb-stage" id="kb-stage" aria-label="Interactive 3D portfolio knowledge graph">
+              <svg class="kb-lines-svg" id="kb-lines-svg" aria-hidden="true"></svg>
+              <div class="kb-nodes-layer" id="kb-nodes-layer"></div>
+            </div>
+
+            <!-- 3 Processing Stage Indicators -->
+            <div class="kb-pipeline" aria-label="Local retrieval stages">
+              <div class="kb-step" data-step="understand">
+                <span class="kb-step-num">01</span>
+                <span>Understand</span>
+              </div>
+              <div class="kb-step" data-step="retrieve">
+                <span class="kb-step-num">02</span>
+                <span>Retrieve</span>
+              </div>
+              <div class="kb-step" data-step="answer">
+                <span class="kb-step-num">03</span>
+                <span>Answer</span>
+              </div>
+            </div>
+
+            <div class="kb-pipeline-footer">
+              <p class="kb-pipeline-note" id="kb-pipeline-note">Drag the 3D nodes or ask any question.</p>
+              <p class="kb-local-disclaimer">
+                Local retrieval-based portfolio assistant using browser-side normalization, Hinglish/English synonyms, TF-IDF weighting, and cosine similarity over verified portfolio records.
+              </p>
+            </div>
+          </div>
+
+          <!-- RIGHT: Neo-Brutalist ArmanBot Chat Interface -->
+          <div class="armanbot-window" role="region" aria-label="ArmanBot chat window">
+            <div class="armanbot-header">
+              <div class="armanbot-identity">
+                <div class="armanbot-avatar" aria-hidden="true">
+                  <!-- Original Friendly Robot SVG Mascot -->
+                  <svg viewBox="0 0 36 36" width="28" height="28" fill="none">
+                    <line x1="18" y1="3" x2="18" y2="8" stroke="#101020" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="18" cy="3" r="2.2" fill="#FF652F" stroke="#101020" stroke-width="1.8"/>
+                    <rect x="6" y="8" width="24" height="20" rx="6" fill="#69F5C7" stroke="#101020" stroke-width="2.5"/>
+                    <rect x="10" y="13" width="16" height="7" rx="3" fill="#101020"/>
+                    <circle cx="14.2" cy="16.5" r="1.8" fill="#FFE45C"/>
+                    <circle cx="21.8" cy="16.5" r="1.8" fill="#FFE45C"/>
+                    <path d="M14 23.2c1.2 1.1 2.6 1.5 4 1.5s2.8-.4 4-1.5" stroke="#101020" stroke-width="2.2" stroke-linecap="round"/>
+                    <rect x="3" y="15" width="3" height="6" rx="1.5" fill="#FF652F" stroke="#101020" stroke-width="2"/>
+                    <rect x="30" y="15" width="3" height="6" rx="1.5" fill="#FF652F" stroke="#101020" stroke-width="2"/>
+                  </svg>
+                </div>
+                <div class="armanbot-title-wrap">
+                  <h3 class="armanbot-title">ArmanBot</h3>
+                  <span class="armanbot-subtitle">Local Portfolio Retrieval · Offline Ready</span>
+                </div>
+              </div>
+              <button type="button" class="armanbot-clear-btn" id="armanbot-clear" aria-label="Clear conversation">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="3 6 5 6 21 6"></polyline>
+                  <path d="M19 6l-1 14H6L5 6"></path>
+                  <path d="M10 11v6M14 11v6"></path>
+                </svg>
+                <span>Clear</span>
+              </button>
+            </div>
+
+            <div class="armanbot-messages" id="armanbot-messages" role="log" aria-live="polite" aria-label="Conversation history"></div>
+
+            <div class="armanbot-suggestions-wrap">
+              <span class="armanbot-suggestions-label">Suggested questions</span>
+              <div class="armanbot-suggestions" id="armanbot-suggestions"></div>
+            </div>
+
+            <form class="armanbot-form" id="armanbot-form">
+              <label for="armanbot-input" class="sr-only">Ask ArmanBot a question about Arman Singh</label>
+              <input
+                type="text"
+                id="armanbot-input"
+                class="armanbot-input"
+                placeholder="Ask about projects, skills, LPU, Hinglish too..."
+                autocomplete="off"
+                maxlength="180"
+              />
+              <button type="submit" class="btn btn-primary btn-sm armanbot-send-btn" aria-label="Send message to ArmanBot">
+                <span>Send</span>
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
 
     <!-- ====================================================================
-         CONTACT SECTION ("GET IN TOUCH")
+         CONTACT SECTION (CLOSING EXPERIENCE)
          ==================================================================== -->
     <section id="contact" class="section contact-section" aria-label="Contact and Connect">
+      <!-- Subtle decorative background stickers & stars -->
+      <span class="contact-geo contact-geo--star" aria-hidden="true">✦</span>
+      <span class="contact-geo contact-geo--diamond" aria-hidden="true">◆</span>
+
       <div class="container">
-        
         <div class="contact-grid">
-          
-          <!-- LEFT COLUMN: Headline & Message -->
+
+          <!-- LEFT COLUMN: Headline, Supporting Copy & Paper Airplane SVG -->
           <div class="contact-left contact-reveal">
             <div class="contact-kicker">Get in Touch</div>
-            <h2 class="contact-heading">Let's build something useful.</h2>
+
+            <h2 class="contact-heading">
+              Let's build something<br>
+              <span class="contact-highlight-awesome">
+                awesome
+                <svg class="contact-awesome-underline" viewBox="0 0 240 20" fill="none" aria-hidden="true">
+                  <path d="M4 13 C 52 5, 118 4, 178 10 C 202 12, 222 8, 236 11" stroke="#FFE45C" stroke-width="5.5" stroke-linecap="round"/>
+                  <path d="M18 17 C 74 11, 142 12, 220 15" stroke="#FF652F" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </span> together.
+            </h2>
+
             <p class="contact-paragraph">
-              Interested in software development, full-stack applications or collaborating on meaningful projects? Feel free to reach out.
+              I'm always interested in learning, collaborating and building useful software.
             </p>
 
+            <!-- Primary CTA Buttons -->
             <div class="contact-actions">
-              <!-- Primary CTA: Email Me -->
               <a href="mailto:arman9ram03@email.com" class="btn btn-primary btn-lg contact-btn-email" aria-label="Email Arman Singh directly at arman9ram03@email.com">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect width="20" height="16" x="2" y="4" rx="2"></rect>
                   <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
                 </svg>
-                <span>Email Me</span>
+                <span>Email Contact</span>
               </a>
 
-              <!-- Secondary CTA: Download Resume -->
-              <a href="assets/docs/Arman_Singh_Resume.pdf" target="_blank" rel="noopener noreferrer" download="Arman_Singh_Resume.pdf" class="btn btn-outline btn-lg" aria-label="Download Arman Singh's verified resume (PDF)">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <a href="assets/docs/Arman_Singh_Resume.pdf" target="_blank" rel="noopener noreferrer" download="Arman_Singh_Resume.pdf" class="btn btn-outline btn-lg contact-btn-resume" aria-label="Download Arman Singh's verified resume (PDF)">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                   <polyline points="7 10 12 15 17 10"></polyline>
                   <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -1446,112 +1440,130 @@
                 <span>Download Resume</span>
               </a>
             </div>
+
+            <!-- Original Colourful Paper Airplane & Dotted Path SVG Illustration -->
+            <div class="contact-illustration-wrap" aria-hidden="true">
+              <svg class="contact-plane-svg" viewBox="0 0 380 125" fill="none">
+                <!-- Hand-drawn dashed flight trail -->
+                <path
+                  class="contact-plane-trail"
+                  d="M14 96 C 68 112, 102 42, 154 62 C 188 74, 174 102, 152 90 C 132 78, 156 38, 224 44 C 258 47, 282 36, 302 27"
+                  stroke="#FFE45C"
+                  stroke-width="3.5"
+                  stroke-linecap="round"
+                  stroke-dasharray="7 8"
+                />
+                <!-- Floating stars & sparkles -->
+                <path d="M56 36 L60 44 L68 48 L60 52 L56 60 L52 52 L44 48 L52 44 Z" fill="#69F5C7" stroke="#101020" stroke-width="2"/>
+                <circle cx="116" cy="24" r="6" fill="#FF91C8" stroke="#101020" stroke-width="2"/>
+                <rect x="234" y="84" width="14" height="14" rx="3" transform="rotate(18 241 91)" fill="#C9B8FF" stroke="#101020" stroke-width="2"/>
+                <!-- Colourful Neo-Brutalist Paper Airplane -->
+                <g class="contact-plane-craft" transform="translate(296, 6)">
+                  <polygon points="8,36 72,8 50,54 32,42" fill="#FFE45C" stroke="#101020" stroke-width="3" stroke-linejoin="round"/>
+                  <polygon points="8,36 72,8 28,44" fill="#FF652F" stroke="#101020" stroke-width="3" stroke-linejoin="round"/>
+                  <polygon points="28,44 32,57 42,48" fill="#69F5C7" stroke="#101020" stroke-width="2.5" stroke-linejoin="round"/>
+                </g>
+              </svg>
+              <span class="contact-hand-sticker">Say hello!</span>
+            </div>
           </div>
 
-          <!-- RIGHT COLUMN: Direct Channels Panel -->
+          <!-- RIGHT COLUMN: Prominent Off-White & Yellow Contact Card -->
           <div class="contact-right contact-reveal">
-            <div class="contact-channels-panel">
-              <div class="channels-header">
-                <span class="channels-title">Direct Channels</span>
-                <span class="channels-status">
-                  <span class="channels-status-dot" aria-hidden="true"></span>
-                  <span>Available for Roles</span>
-                </span>
+            <div class="contact-card">
+              <div class="contact-card-banner">
+                <div class="channels-header">
+                  <span class="channels-title">Direct Contact</span>
+                  <span class="channels-status">
+                    <span class="channels-status-dot" aria-hidden="true"></span>
+                    <span>Open to Internships</span>
+                  </span>
+                </div>
+
+                <!-- Large Clickable Email + Copy Confirmation Button -->
+                <div class="contact-email-box">
+                  <span class="contact-email-kicker">Drop an email anytime</span>
+                  <a href="mailto:arman9ram03@email.com" class="contact-big-email" aria-label="Send email to arman9ram03@email.com">
+                    arman9ram03@email.com
+                  </a>
+                  <div class="contact-email-controls">
+                    <button
+                      type="button"
+                      class="btn btn-sm contact-copy-btn js-copy-email-btn"
+                      data-email="arman9ram03@email.com"
+                      aria-label="Copy email address arman9ram03@email.com"
+                    >
+                      <svg class="copy-icon-default" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                      </svg>
+                      <svg class="copy-icon-done" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                      <span class="js-copy-email-label">Copy Email</span>
+                    </button>
+                    <span class="contact-copy-status js-copy-email-status" role="status" aria-live="polite"></span>
+                  </div>
+                </div>
               </div>
 
-              <div class="channel-list" role="list">
-                
-                <!-- Email Channel -->
-                <a href="mailto:arman9ram03@email.com" class="channel-card" role="listitem" aria-label="Send email to arman9ram03@email.com">
-                  <div class="channel-left">
-                    <div class="channel-icon-wrap" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect width="20" height="16" x="2" y="4" rx="2"></rect>
-                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
-                      </svg>
-                    </div>
-                    <div class="channel-info">
-                      <span class="channel-label">Email</span>
-                      <span class="channel-value">arman9ram03@email.com</span>
-                    </div>
-                  </div>
-                  <span class="channel-arrow" aria-hidden="true">→</span>
-                </a>
+              <!-- Social, GitHub, LinkedIn, Phone & Resume Action Buttons -->
+              <div class="contact-card-body">
+                <div class="contact-social-actions">
+                  <a href="https://github.com/ArmanSingh9" target="_blank" rel="noopener noreferrer" class="btn btn-sm contact-social-btn contact-social-btn--github" aria-label="Visit Arman Singh on GitHub (opens in new tab)">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                    </svg>
+                    <span>GitHub</span>
+                  </a>
 
-                <!-- Mobile / WhatsApp Channel -->
-                <a href="tel:+917992077735" class="channel-card" role="listitem" aria-label="Call or message Arman Singh at +91 7992077735">
-                  <div class="channel-left">
-                    <div class="channel-icon-wrap" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                      </svg>
-                    </div>
-                    <div class="channel-info">
-                      <span class="channel-label">Mobile / Phone</span>
-                      <span class="channel-value">+91 7992077735</span>
-                    </div>
-                  </div>
-                  <span class="channel-arrow" aria-hidden="true">→</span>
-                </a>
+                  <a href="https://www.linkedin.com/in/arman-singh9a3/" target="_blank" rel="noopener noreferrer" class="btn btn-sm contact-social-btn contact-social-btn--linkedin" aria-label="Visit Arman Singh on LinkedIn (opens in new tab)">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+                      <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                    </svg>
+                    <span>LinkedIn</span>
+                  </a>
+                </div>
 
-                <!-- GitHub Channel -->
-                <a href="https://github.com/ArmanSingh9" target="_blank" rel="noopener noreferrer" class="channel-card" role="listitem" aria-label="Visit Arman Singh's GitHub profile (opens in new tab)">
-                  <div class="channel-left">
-                    <div class="channel-icon-wrap" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-                      </svg>
+                <div class="channel-list" role="list">
+                  <a href="tel:+917992077735" class="channel-card" role="listitem" aria-label="Call or message Arman Singh at +91 7992077735">
+                    <div class="channel-left">
+                      <div class="channel-icon-wrap" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                        </svg>
+                      </div>
+                      <div class="channel-info">
+                        <span class="channel-label">Phone</span>
+                        <span class="channel-value">+91 7992077735</span>
+                      </div>
                     </div>
-                    <div class="channel-info">
-                      <span class="channel-label">GitHub</span>
-                      <span class="channel-value">github.com/ArmanSingh9</span>
-                    </div>
-                  </div>
-                  <span class="channel-arrow" aria-hidden="true">↗</span>
-                </a>
+                    <span class="channel-arrow" aria-hidden="true">→</span>
+                  </a>
 
-                <!-- LinkedIn Channel -->
-                <a href="https://www.linkedin.com/in/arman-singh9a3/" target="_blank" rel="noopener noreferrer" class="channel-card" role="listitem" aria-label="Visit Arman Singh's LinkedIn profile (opens in new tab)">
-                  <div class="channel-left">
-                    <div class="channel-icon-wrap" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
-                        <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                      </svg>
+                  <a href="assets/docs/Arman_Singh_Resume.pdf" target="_blank" rel="noopener noreferrer" download="Arman_Singh_Resume.pdf" class="channel-card" role="listitem" aria-label="Download Arman Singh's verified resume PDF">
+                    <div class="channel-left">
+                      <div class="channel-icon-wrap" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                          <polyline points="14 2 14 8 20 8"></polyline>
+                          <line x1="16" y1="13" x2="8" y2="13"></line>
+                          <line x1="16" y1="17" x2="8" y2="17"></line>
+                        </svg>
+                      </div>
+                      <div class="channel-info">
+                        <span class="channel-label">Resume PDF</span>
+                        <span class="channel-value">Arman_Singh_Resume.pdf</span>
+                      </div>
                     </div>
-                    <div class="channel-info">
-                      <span class="channel-label">LinkedIn</span>
-                      <span class="channel-value">linkedin.com/in/arman-singh9a3</span>
-                    </div>
-                  </div>
-                  <span class="channel-arrow" aria-hidden="true">↗</span>
-                </a>
-
-                <!-- Verified Resume Channel -->
-                <a href="assets/docs/Arman_Singh_Resume.pdf" target="_blank" rel="noopener noreferrer" class="channel-card" role="listitem" aria-label="View Arman Singh's verified resume PDF (opens in new tab)">
-                  <div class="channel-left">
-                    <div class="channel-icon-wrap" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                        <polyline points="14 2 14 8 20 8"></polyline>
-                        <line x1="16" y1="13" x2="8" y2="13"></line>
-                        <line x1="16" y1="17" x2="8" y2="17"></line>
-                        <polyline points="10 9 9 9 8 9"></polyline>
-                      </svg>
-                    </div>
-                    <div class="channel-info">
-                      <span class="channel-label">Curriculum Vitae</span>
-                      <span class="channel-value">Arman_Singh_Resume.pdf</span>
-                    </div>
-                  </div>
-                  <span class="channel-arrow" aria-hidden="true">↗</span>
-                </a>
-
+                    <span class="channel-arrow" aria-hidden="true">↓</span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
 
         </div>
-
       </div>
     </section>
   </main>
@@ -1561,26 +1573,47 @@
        ====================================================================== -->
   <footer class="site-footer" role="contentinfo">
     <div class="container">
-      
+
       <div class="footer-top-row">
-        <!-- Left: Brand / Title -->
-        <div class="footer-brand">
-          <span class="footer-name">Arman Singh</span>
-          <span class="footer-role">Aspiring Software Developer</span>
+        <!-- Left: Original as. Logo & Handwritten Thanks -->
+        <div class="footer-brand-block">
+          <a href="#home" class="footer-logo" aria-label="Arman Singh — Back to top">
+            <span class="footer-logo-mark">as<span class="footer-logo-dot" aria-hidden="true">.</span></span>
+          </a>
+          <div class="footer-brand-copy">
+            <span class="footer-name">Arman Singh</span>
+            <span class="footer-thanks">Thanks for scrolling! ✦</span>
+          </div>
         </div>
 
         <!-- Center: Compact Section Navigation -->
         <nav class="footer-nav" aria-label="Footer Navigation">
-          <a href="#home" class="footer-nav-link">Home</a>
           <a href="#about" class="footer-nav-link">About</a>
-          <a href="#skills" class="footer-nav-link">Skills</a>
-          <a href="#projects" class="footer-nav-link">Projects</a>
+          <a href="#skills" class="footer-nav-link">Stack</a>
+          <a href="#projects" class="footer-nav-link">Work</a>
           <a href="#coding-activity" class="footer-nav-link">Coding</a>
-          <a href="#education" class="footer-nav-link">Education</a>
+          <a href="#education" class="footer-nav-link">Journey</a>
+          <a href="#certifications" class="footer-nav-link">Certs</a>
+          <a href="#ask" class="footer-nav-link">Ask Me</a>
           <a href="#contact" class="footer-nav-link">Contact</a>
         </nav>
 
-        <!-- Right: Social & Contact Links -->
+        <!-- Right: Back to Top Button -->
+        <button type="button" class="btn btn-sm footer-back-top js-back-to-top" aria-label="Scroll back to top of page">
+          <span>Back to Top</span>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Bottom Row: Dynamic Copyright & Verified Links -->
+      <div class="footer-bottom-row">
+        <p class="footer-copy">
+          &copy; <span id="current-year">2026</span> Arman Singh. Built with HTML, CSS &amp; Vanilla JS.
+        </p>
+
         <div class="footer-socials" aria-label="Social Profiles and Contact">
           <a href="https://github.com/ArmanSingh9" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="GitHub Profile (opens in new tab)">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1603,26 +1636,7 @@
             </svg>
             <span>Email</span>
           </a>
-
-          <a href="assets/docs/Arman_Singh_Resume.pdf" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="View verified Resume PDF (opens in new tab)">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-              <line x1="16" y1="13" x2="8" y2="13"></line>
-              <line x1="16" y1="17" x2="8" y2="17"></line>
-              <polyline points="10 9 9 9 8 9"></polyline>
-            </svg>
-            <span>Resume</span>
-          </a>
         </div>
-      </div>
-
-      <!-- Bottom Row: Dynamic Copyright -->
-      <div class="footer-bottom-row">
-        <p class="footer-copy">
-          &copy; <span id="current-year">2026</span> Arman Singh. All rights reserved.
-        </p>
-        <span class="footer-credit">Software Developer &middot; Full-Stack &middot; Backend</span>
       </div>
 
     </div>
@@ -1697,7 +1711,7 @@
        High-resolution verified certificate inspection dialog
        ====================================================================== -->
   <div class="cert-modal-backdrop" id="cert-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="cert-modal-title">
-    <div class="cert-modal-dialog">
+    <div class="cert-modal-dialog" tabindex="-1">
       <div class="cert-modal-header">
         <div class="cert-modal-title-group">
           <div class="cert-modal-meta-top">
@@ -1713,15 +1727,36 @@
             <span class="cert-modal-id js-cert-modal-id"></span>
           </div>
         </div>
-        <button type="button" class="cert-modal-close" aria-label="Close certificate preview">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="18" y1="6" x2="6" y2="18"></line>
-            <line x1="6" y1="6" x2="18" y2="18"></line>
-          </svg>
-        </button>
+        <div class="cert-modal-header-actions">
+          <button type="button" class="cert-modal-fullscreen-btn js-cert-fullscreen" aria-pressed="false" aria-label="Toggle fullscreen certificate view" title="Toggle Fullscreen">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <polyline points="9 21 3 21 3 15"></polyline>
+              <line x1="21" y1="3" x2="14" y2="10"></line>
+              <line x1="3" y1="21" x2="10" y2="14"></line>
+            </svg>
+          </button>
+          <button type="button" class="cert-modal-close" aria-label="Close certificate preview">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
       </div>
+
+      <!-- Zoom & Inspection Controls Toolbar -->
+      <div class="cert-zoom-toolbar" role="toolbar" aria-label="Certificate image zoom controls">
+        <span class="cert-zoom-hint">Inspect Certificate Image</span>
+        <div class="cert-zoom-controls">
+          <button type="button" class="cert-zoom-btn js-cert-zoom-out" aria-label="Zoom out certificate image">−</button>
+          <button type="button" class="cert-zoom-readout js-cert-zoom-reset" aria-label="Reset zoom to 100%" title="Reset zoom">100%</button>
+          <button type="button" class="cert-zoom-btn js-cert-zoom-in" aria-label="Zoom in certificate image">+</button>
+        </div>
+      </div>
+
       <div class="cert-modal-body">
-        <div class="cert-modal-img-container">
+        <div class="cert-modal-img-container js-cert-img-stage">
           <img src="" alt="" class="cert-modal-img js-cert-modal-img" />
         </div>
         <p class="cert-modal-description js-cert-modal-description"></p>

@@ -318,7 +318,7 @@ export function initSkills() {
     if (prefersReducedMotion) return;
 
     function loop(now) {
-      if (!isVisible) {
+      if (!isVisible || document.hidden) {
         rafId = null;
         return;
       }
@@ -343,11 +343,20 @@ export function initSkills() {
     }
 
     const startLoop = () => {
-      if (!rafId && isVisible) {
+      if (!rafId && isVisible && !document.hidden) {
         lastTime = performance.now();
         rafId = window.requestAnimationFrame(loop);
       }
     };
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      } else if (!document.hidden && isVisible) {
+        startLoop();
+      }
+    });
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver((entries) => {

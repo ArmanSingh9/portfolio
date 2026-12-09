@@ -307,7 +307,8 @@ function initWorkspace() {
   });
 
   const initial = getSize();
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const maxDpr = window.innerWidth < 640 ? 1.5 : 2;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
   renderer.setSize(initial.w, initial.h, false);
   renderer.setClearColor(0x000000, 0);
 
@@ -597,16 +598,14 @@ function initWorkspace() {
   }
 
   let isVisible = true;
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver((entries) => {
-      isVisible = entries[0].isIntersecting;
-    }).observe(stage);
-  }
+  let rafId = 0;
 
   const start = performance.now();
   function animate(now) {
-    window.requestAnimationFrame(animate);
-    if (!isVisible) return;
+    if (!isVisible || document.hidden) {
+      rafId = 0;
+      return;
+    }
 
     const t = (now - start) * 0.001;
     curX += (targetX - curX) * 0.06;
@@ -624,9 +623,27 @@ function initWorkspace() {
     }
 
     renderer.render(scene, camera);
+    rafId = window.requestAnimationFrame(animate);
   }
 
-  window.requestAnimationFrame(animate);
+  const syncHeroLoop = () => {
+    if (isVisible && !document.hidden) {
+      if (!rafId) rafId = window.requestAnimationFrame(animate);
+    } else if (rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  };
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((entries) => {
+      isVisible = entries[0].isIntersecting;
+      syncHeroLoop();
+    }).observe(stage);
+  }
+
+  document.addEventListener('visibilitychange', syncHeroLoop);
+  syncHeroLoop();
 }
 
 /* --------------------------------------------------------------------------

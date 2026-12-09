@@ -200,6 +200,16 @@
   color: var(--ink);
 }
 
+.hero-btn-ask {
+  background-color: var(--orange);
+  color: var(--ink);
+}
+
+.hero-btn-ask:hover {
+  background-color: var(--mint);
+  color: var(--ink);
+}
+
 .hero-btn svg {
   flex-shrink: 0;
   transition: transform var(--transition-fast);

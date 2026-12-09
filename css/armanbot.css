@@ -1,0 +1,572 @@
+/* ==========================================================================
+   ASK ARMAN PORTFOLIO ASSISTANT (ARMANBOT) & 3D KNOWLEDGE GRAPH
+   Arman Singh — Portfolio
+   ========================================================================== */
+
+.ask-section {
+  position: relative;
+  border-top: 2px solid var(--on-bg-line);
+  background-color: transparent;
+}
+
+.ask-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.75rem, 4vw, 2.75rem);
+  align-items: stretch;
+}
+
+@media (min-width: 960px) {
+  .ask-layout {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(2rem, 3.6vw, 3rem);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   1. Left Column: Interactive 3D Knowledge Visualization & Pipeline
+   -------------------------------------------------------------------------- */
+.kb-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  background-color: #161935;
+  color: #F8F6FF;
+  border: var(--border-ink-thick);
+  border-radius: var(--radius-md);
+  box-shadow: 8px 8px 0 var(--ink);
+  padding: clamp(1rem, 2.6vw, 1.5rem);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.kb-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.kb-panel-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #FFE45C;
+}
+
+.kb-panel-hint {
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #69F5C7;
+}
+
+.kb-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(270px, 34vw, 355px);
+  border-radius: var(--radius-sm);
+  border: 2px solid rgba(248, 246, 255, 0.24);
+  background:
+    radial-gradient(circle at 50% 48%, rgba(81, 81, 255, 0.24) 0%, rgba(16, 16, 32, 0.65) 72%),
+    linear-gradient(rgba(248, 246, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(248, 246, 255, 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 26px 26px, 26px 26px;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+  overflow: hidden;
+}
+
+.kb-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.kb-lines-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.kb-edge {
+  stroke: rgba(248, 246, 255, 0.24);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 3;
+  transition: stroke 220ms ease, stroke-width 220ms ease, opacity 220ms ease;
+}
+
+.kb-edge.is-partial {
+  stroke: rgba(255, 228, 92, 0.65);
+  stroke-width: 2;
+}
+
+.kb-edge.is-active {
+  stroke: #FF652F;
+  stroke-width: 2.8;
+  stroke-dasharray: none;
+}
+
+.kb-nodes-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.kb-node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-full);
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 0.36rem 0.74rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: box-shadow 180ms ease, border-color 180ms ease, filter 180ms ease;
+}
+
+.kb-node--yellow   { background-color: var(--yellow); }
+.kb-node--pink     { background-color: var(--pink); }
+.kb-node--mint     { background-color: var(--mint); }
+.kb-node--orange   { background-color: var(--orange); }
+.kb-node--lavender { background-color: var(--lavender); }
+
+.kb-node-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-full);
+  background-color: var(--ink);
+  flex-shrink: 0;
+}
+
+.kb-node:hover {
+  box-shadow: 4px 4px 0 #FFE45C;
+  filter: brightness(1.04);
+}
+
+.kb-node.is-highlighted {
+  box-shadow: 0 0 0 3px #F8F6FF, 4px 4px 0 #FF652F;
+}
+
+.kb-node:focus-visible {
+  outline: 3px solid #FFFFFF;
+  outline-offset: 2px;
+}
+
+/* 3 Processing Indicators: Understand -> Retrieve -> Answer */
+.kb-pipeline {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.kb-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  padding: 0.5rem 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 2px solid rgba(248, 246, 255, 0.25);
+  background-color: rgba(248, 246, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: var(--font-weight-bold);
+  color: #D2CEF2;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.kb-step-num {
+  font-size: 0.64rem;
+  opacity: 0.85;
+}
+
+.kb-step.is-active {
+  background-color: var(--yellow);
+  color: var(--ink);
+  border-color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.kb-step.is-done {
+  background-color: var(--mint);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.kb-pipeline-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.kb-pipeline-note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #FFE45C;
+  font-weight: var(--font-weight-semibold);
+}
+
+.kb-local-disclaimer {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #D2CEF2;
+}
+
+/* --------------------------------------------------------------------------
+   2. Right Column: Neo-Brutalist ArmanBot Chat Window
+   -------------------------------------------------------------------------- */
+.armanbot-window {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--white);
+  color: var(--ink);
+  border: var(--border-ink-thick);
+  border-radius: var(--radius-md);
+  box-shadow: 8px 8px 0 var(--ink);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.armanbot-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0.85rem 1.15rem;
+  background-color: var(--yellow);
+  border-bottom: var(--border-ink);
+}
+
+.armanbot-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.armanbot-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  border: 2.5px solid var(--ink);
+  background-color: var(--white);
+  box-shadow: 3px 3px 0 var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.armanbot-title-wrap {
+  min-width: 0;
+}
+
+.armanbot-title {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  line-height: 1.1;
+  color: var(--ink);
+  margin: 0;
+}
+
+.armanbot-subtitle {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--ink);
+  opacity: 0.85;
+}
+
+.armanbot-clear-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--ink);
+  background-color: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-full);
+  box-shadow: 2px 2px 0 var(--ink);
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.armanbot-clear-btn:hover {
+  background-color: var(--pink);
+  transform: translate(-1px, -1px);
+}
+
+/* Scrollable Conversation Area */
+.armanbot-messages {
+  flex: 1 1 auto;
+  min-height: 270px;
+  max-height: 350px;
+  overflow-y: auto;
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  background-color: var(--white);
+}
+
+.chat-msg {
+  display: flex;
+  flex-direction: column;
+  max-width: 88%;
+}
+
+.chat-msg--bot {
+  align-self: flex-start;
+}
+
+.chat-msg--user {
+  align-self: flex-end;
+}
+
+.chat-bubble {
+  padding: 0.78rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.chat-msg--bot .chat-bubble {
+  background-color: var(--paper-alt);
+  border-bottom-left-radius: 4px;
+}
+
+.chat-msg--user .chat-bubble {
+  background-color: var(--orange);
+  color: var(--ink);
+  border-bottom-right-radius: 4px;
+  font-weight: var(--font-weight-semibold);
+}
+
+.chat-bubble-text {
+  margin: 0;
+}
+
+.chat-source-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.65rem;
+}
+
+.chat-source-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--ink);
+  background-color: var(--mint);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-full);
+  box-shadow: 2px 2px 0 var(--ink);
+  padding: 0.2rem 0.65rem;
+  text-decoration: none;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+
+.chat-source-pill:hover {
+  background-color: var(--yellow);
+  transform: translate(-1px, -1px);
+}
+
+.chat-msg-meta {
+  display: block;
+  margin-top: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  color: var(--ink-muted);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* Typing Indicator */
+.chat-bubble--typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0.65rem 0.95rem;
+}
+
+.typing-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--ink);
+  animation: botTypingDot 900ms infinite ease-in-out;
+}
+
+.typing-dot:nth-child(2) { animation-delay: 140ms; }
+.typing-dot:nth-child(3) { animation-delay: 280ms; }
+
+@keyframes botTypingDot {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+  40%           { transform: translateY(-4px); opacity: 1; }
+}
+
+/* Suggested Questions */
+.armanbot-suggestions-wrap {
+  border-top: 2px solid var(--ink);
+  background-color: var(--paper-alt);
+  padding: 0.7rem 1rem;
+}
+
+.armanbot-suggestions-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 0.45rem;
+}
+
+.armanbot-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.armanbot-chip {
+  font-family: var(--font-sans);
+  font-size: 0.73rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--ink);
+  background-color: var(--white);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-full);
+  box-shadow: 2px 2px 0 var(--ink);
+  padding: 0.28rem 0.68rem;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.armanbot-chip:hover {
+  background-color: var(--yellow);
+  transform: translate(-1px, -1px);
+}
+
+/* Input Bar */
+.armanbot-form {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.8rem 1rem;
+  background-color: var(--white);
+  border-top: var(--border-ink);
+}
+
+.armanbot-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: var(--font-weight-medium);
+  color: var(--ink);
+  background-color: var(--paper-alt);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-full);
+  padding: 0.6rem 1rem;
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.armanbot-input::placeholder {
+  color: var(--ink-subtle);
+}
+
+.armanbot-input:focus {
+  outline: none;
+  background-color: var(--white);
+  box-shadow: 3px 3px 0 var(--primary);
+}
+
+.armanbot-send-btn {
+  padding: 0.65rem 1.15rem;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. Reveal, Accessibility & Mobile Responsiveness
+   -------------------------------------------------------------------------- */
+.ask-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ask-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .typing-dot {
+    animation: none !important;
+    opacity: 0.8;
+  }
+}
+
+@media (max-width: 540px) {
+  .kb-stage {
+    height: 250px;
+  }
+
+  .kb-node {
+    font-size: 0.66rem;
+    padding: 0.3rem 0.58rem;
+  }
+
+  .armanbot-messages {
+    min-height: 240px;
+    max-height: 310px;
+    padding: 0.85rem;
+  }
+
+  .chat-msg {
+    max-width: 94%;
+  }
+
+  .armanbot-form {
+    padding: 0.7rem;
+  }
+
+  .armanbot-send-btn {
+    padding: 0.6rem 0.9rem;
+  }
+}

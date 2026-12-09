@@ -13,7 +13,7 @@ export function initNavigation() {
   const mobileCloseBtn = document.querySelector('.mobile-close-btn');
   const desktopLinks = document.querySelectorAll('.nav-link');
   const mobileLinks = document.querySelectorAll('.mobile-nav-link');
-  const anchorLinks = document.querySelectorAll('.nav-brand, .nav-link, .nav-cta-btn, .mobile-nav-link, .mobile-sayhi-btn');
+  const anchorLinks = document.querySelectorAll('.nav-brand, .nav-link, .nav-cta-btn, .mobile-nav-link, .mobile-sayhi-btn, .hero-btn-work, .hero-btn-ask, .footer-logo, .footer-nav-link');
 
   let lastFocusedElement = null;
 

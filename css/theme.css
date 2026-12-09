@@ -56,6 +56,7 @@ body,
 .coding-card,
 .edu-card-col,
 .cert-card,
+.contact-card,
 .contact-channels-panel,
 .channel-card,
 .about-info-card,
@@ -143,6 +144,14 @@ body,
     linear-gradient(180deg, #C72749 0%, #C72749 36%, #941933 100%);
 }
 
+[data-theme="cherry-sunset"] .contact-section {
+  background: linear-gradient(155deg, #941933 0%, #580D1D 100%);
+}
+
+[data-theme="purple-mint"] .contact-section {
+  background: linear-gradient(155deg, #41179F 0%, #240A5E 100%);
+}
+
 [data-theme="purple-mint"] .edu-duration-detail,
 [data-theme="purple-mint"] .hero-description strong,
 [data-theme="purple-mint"] .about-text strong {
@@ -216,10 +225,14 @@ body,
 
 [data-theme="light"] .hero-name,
 [data-theme="light"] .section-title,
-[data-theme="light"] .about-headline,
-[data-theme="light"] .contact-heading {
+[data-theme="light"] .about-headline {
   color: var(--ink);
   text-shadow: 4px 4px 0 var(--lavender);
+}
+
+[data-theme="light"] .contact-heading {
+  color: #FFFFFF;
+  text-shadow: 4px 4px 0 var(--ink);
 }
 
 [data-theme="light"] .hero-role,
@@ -231,9 +244,12 @@ body,
 [data-theme="light"] .hero-description,
 [data-theme="light"] .section-description,
 [data-theme="light"] .about-text p,
-[data-theme="light"] .contact-paragraph,
 [data-theme="light"] .hero-scroll-hint {
   color: #3B385C;
+}
+
+[data-theme="light"] .contact-paragraph {
+  color: rgba(248, 246, 255, 0.92);
 }
 
 [data-theme="light"] .hero-description strong,
@@ -261,6 +277,15 @@ body,
 [data-theme="light"] .edu-year,
 [data-theme="light"] .edu-duration-detail {
   color: var(--ink);
+}
+
+[data-theme="light"] .footer-thanks {
+  color: #1717B8;
+}
+
+[data-theme="light"] .footer-nav-link:hover {
+  color: #1717B8;
+  border-bottom-color: #1717B8;
 }
 
 /* --------------------------------------------------------------------------
@@ -320,6 +345,8 @@ body,
 [data-theme="dark"] .edu-card-col,
 [data-theme="dark"] .edu-card,
 [data-theme="dark"] .cert-card,
+[data-theme="dark"] .armanbot-window,
+[data-theme="dark"] .contact-card,
 [data-theme="dark"] .contact-channels-panel,
 [data-theme="dark"] .project-modal-dialog,
 [data-theme="dark"] .cert-modal-dialog,
@@ -345,8 +372,10 @@ body,
 [data-theme="dark"] .gh-username,
 [data-theme="dark"] .gh-stat-number,
 [data-theme="dark"] .gh-repo-name,
+[data-theme="dark"] .gh-graph-label,
 [data-theme="dark"] .platform-name,
 [data-theme="dark"] .platform-stat-num,
+[data-theme="dark"] .lc-ring-total,
 [data-theme="dark"] .platform-recent-value,
 [data-theme="dark"] .edu-degree,
 [data-theme="dark"] .edu-score-val,
@@ -365,10 +394,15 @@ body,
 [data-theme="dark"] .project-desc,
 [data-theme="dark"] .project-highlight-item,
 [data-theme="dark"] .gh-username-tag,
+[data-theme="dark"] .gh-bio,
 [data-theme="dark"] .gh-stat-label,
+[data-theme="dark"] .gh-graph-handle,
 [data-theme="dark"] .gh-repos-label,
+[data-theme="dark"] .gh-repo-sub,
+[data-theme="dark"] .gh-chart-fallback,
 [data-theme="dark"] .platform-username,
 [data-theme="dark"] .platform-stat-label,
+[data-theme="dark"] .lc-ring-label,
 [data-theme="dark"] .platform-no-api-note,
 [data-theme="dark"] .edu-location,
 [data-theme="dark"] .edu-score-label,
@@ -389,7 +423,6 @@ body,
 [data-theme="dark"] .project-subtitle,
 [data-theme="dark"] .project-highlight-icon,
 [data-theme="dark"] .gh-repo-link,
-[data-theme="dark"] .platform-recent-label,
 [data-theme="dark"] .platform-cta-link,
 [data-theme="dark"] .edu-institution,
 [data-theme="dark"] .cert-issuer-line,
@@ -412,6 +445,8 @@ body,
 [data-theme="dark"] .gh-graph-area,
 [data-theme="dark"] .gh-repo-item,
 [data-theme="dark"] .platform-stat,
+[data-theme="dark"] .lc-ring-wrap,
+[data-theme="dark"] .error-fallback,
 [data-theme="dark"] .edu-score-badge,
 [data-theme="dark"] .edu-meta-chip,
 [data-theme="dark"] .cert-credential-row,
@@ -565,4 +600,178 @@ body,
 [data-theme="dark"] .project-visual-wrapper {
   border-color: #69F5C7;
   box-shadow: 5px 5px 0 #04050B;
+}
+
+[data-theme="dark"] .coding-card-bar--leetcode,
+[data-theme="dark"] .coding-card-bar--leetcode .coding-live-pill,
+[data-theme="dark"] .coding-live-pill,
+[data-theme="dark"] .platform-badge-tag,
+[data-theme="dark"] .platform-lang-tag,
+[data-theme="dark"] .platform-recent-label,
+[data-theme="dark"] .platform-stat--rank .platform-stat-num,
+[data-theme="dark"] .platform-stat--rank .platform-stat-label,
+[data-theme="dark"] .platform-view-link,
+[data-theme="dark"] .gh-repo-lang {
+  color: #101020 !important;
+}
+
+[data-theme="dark"] .platform-stat--rank {
+  background-color: #FFE45C;
+}
+
+[data-theme="dark"] .gh-graph-scroll {
+  background-color: #F8F6FF;
+  border: 2px solid #C9B8FF;
+  padding: 0.4rem;
+}
+
+[data-theme="dark"] .coding-card--codechef {
+  border-color: #C9B8FF;
+  box-shadow: inset 0 6px 0 #C9B8FF, 6px 6px 0 #04050B;
+}
+
+[data-theme="dark"] .coding-card--gfg {
+  border-color: #69F5C7;
+  box-shadow: inset 0 6px 0 #69F5C7, 6px 6px 0 #04050B;
+}
+
+[data-theme="dark"] .gh-repo-item:hover {
+  background-color: #FFE45C;
+}
+
+[data-theme="dark"] .gh-repo-item:hover .gh-repo-name,
+[data-theme="dark"] .gh-repo-item:hover .gh-repo-sub,
+[data-theme="dark"] .gh-repo-item:hover .gh-repo-link {
+  color: #101020 !important;
+}
+
+[data-theme="dark"] .coding-card-bar--github {
+  border-bottom-color: #69F5C7;
+}
+
+[data-theme="dark"] .gh-profile-btn {
+  background-color: #69F5C7;
+  color: #101020;
+  border-color: #101020;
+  box-shadow: 3px 3px 0 #04050B;
+}
+
+[data-theme="dark"] .gh-profile-btn:hover {
+  background-color: #FFE45C;
+  color: #101020;
+}
+
+/* ArmanBot Dark Mode Polarity */
+[data-theme="dark"] .kb-panel {
+  border-color: #69F5C7;
+  box-shadow: 8px 8px 0 #04050B;
+}
+
+[data-theme="dark"] .armanbot-header,
+[data-theme="dark"] .armanbot-title,
+[data-theme="dark"] .armanbot-subtitle,
+[data-theme="dark"] .armanbot-clear-btn,
+[data-theme="dark"] .chat-msg--user .chat-bubble,
+[data-theme="dark"] .chat-source-pill,
+[data-theme="dark"] .kb-node,
+[data-theme="dark"] .kb-step.is-active,
+[data-theme="dark"] .kb-step.is-done {
+  color: #101020 !important;
+}
+
+[data-theme="dark"] .armanbot-messages,
+[data-theme="dark"] .armanbot-form {
+  background-color: #181B34;
+}
+
+[data-theme="dark"] .armanbot-suggestions-wrap {
+  background-color: #202446;
+  border-top-color: #69F5C7;
+}
+
+[data-theme="dark"] .armanbot-suggestions-label,
+[data-theme="dark"] .chat-msg-meta {
+  color: #D2CEF2;
+}
+
+[data-theme="dark"] .chat-msg--bot .chat-bubble,
+[data-theme="dark"] .armanbot-chip,
+[data-theme="dark"] .armanbot-input {
+  background-color: #23274A;
+  color: #F8F6FF;
+  border-color: #C9B8FF;
+}
+
+[data-theme="dark"] .armanbot-chip:hover {
+  background-color: #FFE45C;
+  color: #101020;
+}
+
+[data-theme="dark"] .armanbot-input::placeholder {
+  color: #B4AFD8;
+}
+
+[data-theme="dark"] .typing-dot {
+  background-color: #69F5C7;
+}
+
+/* Certification Gallery Dark Mode Polarity */
+[data-theme="dark"] .cert-card--info,
+[data-theme="dark"] .cert-card-face--back {
+  background-color: #181B34;
+}
+
+[data-theme="dark"] .cert-info-summary,
+[data-theme="dark"] .cert-zoom-toolbar,
+[data-theme="dark"] .cert-back-img-wrap {
+  background-color: #23274A;
+  color: #D2CEF2;
+  border-color: #C9B8FF;
+}
+
+[data-theme="dark"] .cert-back-label {
+  color: #F8F6FF;
+}
+
+[data-theme="dark"] .cert-preview-hint-text,
+[data-theme="dark"] .cert-zoom-hint {
+  color: #D2CEF2;
+}
+
+[data-theme="dark"] .cert-num,
+[data-theme="dark"] .cert-category-badge,
+[data-theme="dark"] .cert-status-badge,
+[data-theme="dark"] .cert-flip-btn,
+[data-theme="dark"] .cert-view-btn,
+[data-theme="dark"] .cert-back-verify-link,
+[data-theme="dark"] .cert-info-only-pill,
+[data-theme="dark"] .cert-zoom-btn,
+[data-theme="dark"] .cert-zoom-readout,
+[data-theme="dark"] .cert-copy-id-btn {
+  color: #101020 !important;
+}
+
+/* Contact & Footer Dark Mode Polarity */
+[data-theme="dark"] .contact-section {
+  background: linear-gradient(155deg, #101436 0%, #070812 100%);
+  border-top-color: #69F5C7;
+}
+
+[data-theme="dark"] .contact-card-banner,
+[data-theme="dark"] .contact-card-banner .channels-title,
+[data-theme="dark"] .contact-card-banner .contact-email-kicker,
+[data-theme="dark"] .contact-card-banner .contact-big-email,
+[data-theme="dark"] .contact-card-banner .contact-copy-btn,
+[data-theme="dark"] .contact-card-banner .contact-copy-status,
+[data-theme="dark"] .contact-card-banner .channels-status,
+[data-theme="dark"] .contact-social-btn,
+[data-theme="dark"] .contact-hand-sticker,
+[data-theme="dark"] .footer-logo-mark,
+[data-theme="dark"] .footer-back-top,
+[data-theme="dark"] .footer-social-link {
+  color: #101020 !important;
+}
+
+[data-theme="dark"] .footer-thanks {
+  color: #FFE45C;
 }

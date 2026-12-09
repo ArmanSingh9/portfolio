@@ -12,6 +12,8 @@ import { initProjects } from './projects.js';
 import { initCertifications } from './certifications.js';
 import { initTheme } from './theme.js';
 import { initCodingActivity } from './coding-activity.js';
+import { initArmanBot } from './armanbot.js';
+import { initContact } from './contact.js';
 import { initMotion, initScrollReveal } from './motion.js';
 
 function initDynamicYear() {
@@ -40,6 +42,10 @@ document.addEventListener('DOMContentLoaded', () => {
   initCertifications();
   // Initialize coding activity (live GitHub + LeetCode data)
   initCodingActivity();
+  // Initialize ArmanBot local retrieval assistant & 3D knowledge graph
+  initArmanBot();
+  // Initialize contact copy interaction & footer back-to-top
+  initContact();
   // Initialize premium motion system (cursor)
   initMotion();
   // Initialize scroll reveals

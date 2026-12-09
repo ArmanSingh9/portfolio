@@ -1,10 +1,14 @@
 /* ==========================================================================
-   CERTIFICATIONS SECTION STYLES — GLOBAL NEO-BRUTALIST ALIGNMENT
+   CERTIFICATIONS GALLERY & 3D FLIP CARDS — NEO-BRUTALIST STYLE
    Arman Singh — Portfolio
+   Responsive Grid:
+     Mobile  (< 680px)     -> 1 column
+     Tablet  (680px-1059px)-> 2 columns
+     Desktop (>= 1060px)   -> 3 columns
    ========================================================================== */
 
 /* ------------------------------------------------------------------------
-   1. Section Layout & Container
+   1. Section & Responsive Grid Layout
    ------------------------------------------------------------------------ */
 .certifications-section {
   position: relative;
@@ -15,63 +19,157 @@
 .cert-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-5);
+  gap: var(--space-6);
   margin-top: var(--space-8);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 680px) {
   .cert-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-6);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1060px) {
+  .cert-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1.35rem, 2.2vw, 1.85rem);
   }
 }
 
 /* ------------------------------------------------------------------------
-   2. Certification Item Card (Paper & Ink)
+   2. 3D Flip Scene & Shared Card Shell
    ------------------------------------------------------------------------ */
+.cert-card-scene {
+  perspective: 1200px;
+  min-width: 0;
+  display: flex;
+}
+
+.cert-card-inner {
+  position: relative;
+  width: 100%;
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cert-card-scene.is-flipped .cert-card-inner {
+  transform: rotateY(180deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cert-card-scene:not(.is-force-front):hover .cert-card-inner {
+    transform: rotateY(180deg);
+  }
+}
+
 .cert-card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   background-color: var(--white);
   color: var(--ink);
-  border: var(--border-ink);
+  border: var(--border-ink-thick);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
-  padding: var(--space-6);
+  box-shadow: 7px 7px 0 var(--ink);
+  padding: 1.45rem 1.35rem 1.25rem;
   position: relative;
-  transition:
-    transform var(--transition-base),
-    box-shadow var(--transition-base);
+  overflow: hidden;
+  min-width: 0;
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
 }
 
-.cert-card[data-cert-key] {
+.cert-card-face {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.cert-card-face--front {
+  z-index: 2;
+  transform: rotateY(0deg);
+  pointer-events: auto;
   cursor: pointer;
 }
 
-.cert-card:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: var(--shadow-card-hover);
+.cert-card-face--back {
+  transform: rotateY(180deg);
+  background-color: var(--paper-alt);
+  pointer-events: none;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.15rem;
 }
 
-.cert-card--additional {
+.cert-card-scene.is-flipped .cert-card-face--front {
+  pointer-events: none;
+}
+
+.cert-card-scene.is-flipped .cert-card-face--back {
+  pointer-events: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cert-card-scene:not(.is-force-front):hover .cert-card-face--front {
+    pointer-events: none;
+  }
+
+  .cert-card-scene:not(.is-force-front):hover .cert-card-face--back {
+    pointer-events: auto;
+  }
+}
+
+/* Info-only card variant (no flip) */
+.cert-card--info {
   background-color: var(--paper-alt);
 }
 
-/* Card Header */
+.cert-card--info:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 10px 10px 0 var(--ink);
+}
+
+/* Top colourful accent strip */
+.cert-card-accent-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.cert-card--accent-yellow .cert-card-accent-strip   { background-color: var(--yellow); }
+.cert-card--accent-mint .cert-card-accent-strip     { background-color: var(--mint); }
+.cert-card--accent-lavender .cert-card-accent-strip { background-color: var(--lavender); }
+.cert-card--accent-orange .cert-card-accent-strip   { background-color: var(--orange); }
+.cert-card--accent-pink .cert-card-accent-strip     { background-color: var(--pink); }
+
+/* ------------------------------------------------------------------------
+   3. Front Face Content & Badges
+   ------------------------------------------------------------------------ */
+.cert-front-body {
+  padding-top: 0.35rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
 .cert-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: 0.45rem;
   margin-bottom: var(--space-3);
 }
 
 .cert-header-left {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 0.45rem;
 }
 
 .cert-num {
@@ -86,12 +184,17 @@
   letter-spacing: var(--letter-spacing-mono);
 }
 
+.cert-card--accent-yellow .cert-num   { background-color: var(--yellow); }
+.cert-card--accent-mint .cert-num     { background-color: var(--mint); }
+.cert-card--accent-orange .cert-num   { background-color: var(--orange); }
+.cert-card--accent-pink .cert-num     { background-color: var(--pink); }
+
 .cert-category-badge {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: var(--font-weight-bold);
-  letter-spacing: 0.06em;
-  padding: 0.18rem 0.6rem;
+  letter-spacing: 0.05em;
+  padding: 0.16rem 0.55rem;
   border-radius: var(--radius-full);
   border: 2px solid var(--ink);
   text-transform: uppercase;
@@ -107,16 +210,15 @@
   color: var(--ink);
 }
 
-/* Status / Verified Badge */
 .cert-status-badge {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.66rem;
   font-weight: var(--font-weight-bold);
-  letter-spacing: 0.04em;
-  padding: 0.2rem 0.65rem;
+  letter-spacing: 0.03em;
+  padding: 0.18rem 0.58rem;
   border-radius: var(--radius-full);
   background-color: var(--mint);
   border: 2px solid var(--ink);
@@ -140,18 +242,16 @@
   background-color: var(--ink);
 }
 
-/* Card Title */
 .cert-title {
   font-family: var(--font-display);
-  font-size: var(--font-size-md);
+  font-size: 1.08rem;
   font-weight: var(--font-weight-regular);
   color: var(--ink);
   letter-spacing: -0.01em;
-  line-height: var(--line-height-snug);
+  line-height: 1.25;
   margin-bottom: var(--space-2);
 }
 
-/* Issuer and Partner */
 .cert-issuer-line {
   font-family: var(--font-sans);
   font-size: var(--font-size-xs);
@@ -160,7 +260,7 @@
   margin-bottom: var(--space-3);
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 0.35rem;
   flex-wrap: wrap;
 }
 
@@ -170,17 +270,16 @@
   font-weight: var(--font-weight-medium);
 }
 
-/* Credential ID row */
 .cert-credential-row {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  margin-bottom: var(--space-4);
+  gap: 0.45rem;
+  margin-bottom: var(--space-3);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--ink);
   background-color: var(--paper-alt);
-  padding: 0.35rem 0.7rem;
+  padding: 0.32rem 0.65rem;
   border-radius: var(--radius-sm);
   border: 2px dashed var(--ink);
   width: fit-content;
@@ -195,7 +294,7 @@
 .cert-id-value {
   color: var(--primary-dark);
   font-weight: var(--font-weight-bold);
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   word-break: break-all;
 }
 
@@ -209,6 +308,7 @@
   justify-content: center;
   padding: 3px 5px;
   border-radius: var(--radius-full);
+  flex-shrink: 0;
   transition: background-color var(--transition-fast), transform var(--transition-fast);
 }
 
@@ -221,6 +321,68 @@
   background-color: var(--mint);
 }
 
+/* Preview hint & accessible Flip button */
+.cert-preview-hint {
+  margin-top: auto;
+  padding: 0.55rem 0 0.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.cert-preview-hint-text {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--ink-muted);
+  font-weight: var(--font-weight-semibold);
+}
+
+.cert-flip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--ink);
+  background-color: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-full);
+  box-shadow: 2px 2px 0 var(--ink);
+  padding: 0.24rem 0.65rem;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.cert-flip-btn:hover {
+  background-color: var(--lavender);
+  transform: translate(-1px, -1px);
+}
+
+/* Info-only card summary */
+.cert-info-summary {
+  font-size: var(--font-size-xs);
+  line-height: 1.58;
+  color: var(--ink-muted);
+  background-color: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 0.72rem 0.85rem;
+  margin: auto 0 var(--space-3);
+}
+
+.cert-info-only-pill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--ink);
+  background-color: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-full);
+  padding: 0.22rem 0.65rem;
+}
+
 /* Card Footer Meta */
 .cert-footer-meta {
   display: flex;
@@ -230,7 +392,8 @@
   border-top: 2px solid rgba(16, 16, 32, 0.16);
   font-family: var(--font-mono);
   font-size: var(--font-size-xs);
-  gap: var(--space-3);
+  gap: var(--space-2);
+  flex-wrap: wrap;
 }
 
 .cert-date {
@@ -244,13 +407,13 @@
   align-items: center;
   gap: 6px;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   font-weight: var(--font-weight-bold);
   color: var(--ink);
   background-color: var(--orange);
   border: 2px solid var(--ink);
   box-shadow: 3px 3px 0 var(--ink);
-  padding: 0.4rem 0.9rem;
+  padding: 0.38rem 0.82rem;
   border-radius: var(--radius-full);
   cursor: pointer;
   transition:
@@ -271,7 +434,77 @@
 }
 
 /* ------------------------------------------------------------------------
-   3. Certificate Viewer Modal (Neo-Brutalist Paper & Ink)
+   4. Back Face (Authentic Certificate Thumbnail)
+   ------------------------------------------------------------------------ */
+.cert-back-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.cert-back-label {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cert-back-img-wrap {
+  flex: 1 1 auto;
+  min-height: 155px;
+  max-height: 185px;
+  background-color: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  box-shadow: 3px 3px 0 var(--ink);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem;
+}
+
+.cert-back-img {
+  max-width: 100%;
+  max-height: 165px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.cert-back-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.cert-back-verify-link {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--ink);
+  background-color: var(--mint);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-full);
+  padding: 0.34rem 0.72rem;
+  text-decoration: none;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: background-color var(--transition-fast);
+}
+
+.cert-back-verify-link:hover {
+  background-color: var(--yellow);
+}
+
+/* ------------------------------------------------------------------------
+   5. Fullscreen Certificate Viewer Modal & Zoom Controls
    ------------------------------------------------------------------------ */
 .cert-modal-backdrop {
   position: fixed;
@@ -283,13 +516,20 @@
   justify-content: center;
   padding: var(--space-4);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity var(--transition-smooth);
+  transition:
+    opacity var(--transition-smooth),
+    visibility 0s linear 280ms;
 }
 
 .cert-modal-backdrop.is-active {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
+  transition:
+    opacity var(--transition-smooth),
+    visibility 0s linear 0s;
 }
 
 .cert-modal-dialog {
@@ -298,14 +538,29 @@
   border: var(--border-ink-thick);
   border-radius: var(--radius-md);
   width: 100%;
-  max-width: 860px;
-  max-height: 90vh;
+  max-width: 920px;
+  max-height: 92vh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   box-shadow: 10px 10px 0 var(--ink);
   transform: scale(0.96) translateY(8px);
-  transition: transform var(--transition-smooth);
+  transition:
+    transform var(--transition-smooth),
+    width var(--transition-fast),
+    height var(--transition-fast),
+    max-width var(--transition-fast);
+}
+
+.cert-modal-dialog.is-fullscreen {
+  max-width: 98vw;
+  width: 98vw;
+  height: 95vh;
+  max-height: 95vh;
+}
+
+.cert-modal-dialog:focus {
+  outline: none;
 }
 
 .cert-modal-backdrop.is-active .cert-modal-dialog {
@@ -324,6 +579,7 @@
 
 .cert-modal-title-group {
   flex: 1;
+  min-width: 0;
 }
 
 .cert-modal-meta-top {
@@ -388,7 +644,15 @@
   color: var(--primary-dark);
 }
 
-.cert-modal-close {
+.cert-modal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.cert-modal-close,
+.cert-modal-fullscreen-btn {
   background: var(--white);
   border: var(--border-ink);
   box-shadow: 2px 2px 0 var(--ink);
@@ -401,7 +665,12 @@
   border-radius: var(--radius-full);
   cursor: pointer;
   transition: background-color var(--transition-fast), transform var(--transition-fast);
-  flex-shrink: 0;
+}
+
+.cert-modal-fullscreen-btn:hover,
+.cert-modal-fullscreen-btn[aria-pressed="true"] {
+  background-color: var(--mint);
+  transform: translate(-1px, -1px);
 }
 
 .cert-modal-close:hover {
@@ -409,8 +678,60 @@
   transform: translate(-1px, -1px);
 }
 
+/* Zoom Controls Toolbar */
+.cert-zoom-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding: 0.55rem var(--space-6);
+  background-color: var(--paper-alt);
+  border-bottom: var(--border-ink);
+}
+
+.cert-zoom-hint {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.cert-zoom-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.cert-zoom-btn,
+.cert-zoom-readout {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--ink);
+  background-color: var(--white);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  box-shadow: 2px 2px 0 var(--ink);
+  padding: 0.25rem 0.65rem;
+  cursor: pointer;
+  transition: background-color 140ms ease;
+}
+
+.cert-zoom-btn:hover:not(:disabled),
+.cert-zoom-readout:hover {
+  background-color: var(--yellow);
+}
+
+.cert-zoom-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .cert-modal-body {
-  padding: var(--space-6);
+  padding: var(--space-5) var(--space-6);
   overflow-y: auto;
   flex: 1;
   display: flex;
@@ -423,11 +744,22 @@
   background-color: var(--paper-alt);
   border: var(--border-ink);
   border-radius: var(--radius-sm);
-  overflow: hidden;
+  overflow: auto;
+  max-height: 62vh;
   box-shadow: 4px 4px 0 var(--ink);
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 0.5rem;
+}
+
+.cert-modal-dialog.is-fullscreen .cert-modal-img-container {
+  max-height: 68vh;
+}
+
+.cert-modal-img-container.is-zoomed {
+  align-items: flex-start;
+  justify-content: flex-start;
 }
 
 .cert-modal-img {
@@ -435,6 +767,7 @@
   height: auto;
   display: block;
   object-fit: contain;
+  transition: width 180ms ease;
 }
 
 .cert-modal-description {
@@ -446,6 +779,7 @@
   padding: var(--space-4);
   border-radius: var(--radius-sm);
   border: 2px solid var(--ink);
+  margin: 0;
 }
 
 .cert-modal-footer {
@@ -456,11 +790,13 @@
   border-top: var(--border-ink);
   background-color: var(--paper-alt);
   gap: var(--space-4);
+  flex-wrap: wrap;
 }
 
 .cert-modal-footer-left {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--space-3);
 }
 
@@ -471,7 +807,7 @@
 }
 
 /* ------------------------------------------------------------------------
-   4. Viewport Transitions & Responsiveness
+   6. Viewport Transitions & Accessibility
    ------------------------------------------------------------------------ */
 .certifications-reveal {
   opacity: 0;
@@ -493,20 +829,38 @@
     transition: none !important;
   }
 
-  .cert-card:hover {
+  .cert-card-inner,
+  .cert-modal-img {
+    transition: none !important;
+  }
+
+  /* Accessible non-rotating swap under reduced motion */
+  .cert-card-scene:hover .cert-card-inner,
+  .cert-card-scene.is-flipped .cert-card-inner {
     transform: none !important;
+  }
+
+  .cert-card-scene.is-flipped .cert-card-face--front {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .cert-card-scene.is-flipped .cert-card-face--back {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
   }
 }
 
 @media (max-width: 640px) {
   .cert-card {
-    padding: var(--space-4) var(--space-5);
+    padding: 1.25rem 1.1rem 1.1rem;
   }
 
   .cert-footer-meta {
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--space-3);
+    gap: var(--space-2);
   }
 
   .cert-view-btn {
@@ -519,8 +873,9 @@
   }
 
   .cert-modal-header,
-  .cert-modal-body {
-    padding: var(--space-4);
+  .cert-modal-body,
+  .cert-zoom-toolbar {
+    padding: var(--space-3) var(--space-4);
   }
 
   .cert-modal-footer {

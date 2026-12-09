@@ -1,6 +1,11 @@
 /* ============================================================================
-   CODING ACTIVITY & GITHUB SECTION — GLOBAL NEO-BRUTALIST ALIGNMENT
+   DEVELOPER CODING ACTIVITY DASHBOARD — NEO-BRUTALIST STYLE
    Arman Singh — Portfolio
+   Card Identities:
+     GitHub        -> Off-white & Black
+     LeetCode      -> Orange & Yellow
+     CodeChef      -> Lavender
+     GeeksforGeeks -> Mint Green
    ============================================================================ */
 
 /* ─── Section Container ────────────────────────────────────────────────────── */
@@ -10,63 +15,131 @@
   position: relative;
 }
 
-/* ─── Section Grid: Two Columns on Desktop ──────────────────────────────────── */
-.coding-activity-grid {
+/* ─── Dashboard Bento Grid ─────────────────────────────────────────────────── */
+.coding-dashboard-grid {
   display: grid;
-  gap: 2rem;
+  gap: clamp(1.5rem, 3vw, 2.25rem);
   grid-template-columns: 1fr;
-  grid-template-areas:
-    "github"
-    "platforms";
+  align-items: stretch;
 }
 
-@media (min-width: 900px) {
-  .coding-activity-grid {
-    grid-template-columns: 1fr 1fr;
-    grid-template-areas:
-      "github platforms";
+@media (min-width: 960px) {
+  .coding-dashboard-grid {
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
   }
 }
 
-/* ─── Column Headers ────────────────────────────────────────────────────────── */
-.coding-col-header {
-  margin-bottom: 1rem;
+.platforms-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
 }
 
-.coding-col-title {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink);
-  background-color: var(--lavender);
-  border: 2px solid var(--ink);
-  border-radius: var(--radius-full);
-  box-shadow: 2px 2px 0 var(--ink);
-  padding: 0.25rem 0.75rem;
+.compact-platforms-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  flex-grow: 1;
 }
 
-/* ─── BASE CARD ──────────────────────────────────────────────────────────────── */
+@media (min-width: 580px) {
+  .compact-platforms-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* ─── Base Neo-Brutalist Dashboard Card ────────────────────────────────────── */
 .coding-card {
-  background: var(--white);
+  background-color: var(--white);
   color: var(--ink);
-  border: var(--border-ink);
+  border: var(--border-ink-thick);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-card);
-  padding: 1.5rem;
-  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  box-shadow: 7px 7px 0 var(--ink);
+  padding: clamp(1.2rem, 2.8vw, 1.65rem);
+  transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
   position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   overflow: hidden;
 }
 
 .coding-card:hover {
   transform: translate(-3px, -3px);
-  box-shadow: var(--shadow-card-hover);
+  box-shadow: 10px 10px 0 var(--ink);
 }
 
-/* ─── DATA STATE SYSTEM (loading / loaded / error) ───────────────────────────── */
+/* Top card banner bar */
+.coding-card-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: calc(clamp(1.2rem, 2.8vw, 1.65rem) * -1) calc(clamp(1.2rem, 2.8vw, 1.65rem) * -1) 1.25rem;
+  padding: 0.55rem clamp(1.1rem, 2.5vw, 1.5rem);
+  border-bottom: var(--border-ink);
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+}
+
+.coding-card-bar--github {
+  background-color: var(--ink);
+  color: var(--white);
+}
+
+.coding-card-bar--leetcode {
+  background: linear-gradient(90deg, var(--orange) 0%, var(--yellow) 100%);
+  color: var(--ink);
+}
+
+.coding-live-pill {
+  font-size: 0.63rem;
+  padding: 0.14rem 0.5rem;
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--ink);
+  background-color: var(--yellow);
+  color: var(--ink);
+  letter-spacing: 0.06em;
+}
+
+.coding-card[data-state="loaded"] .coding-live-pill {
+  background-color: var(--mint);
+}
+
+.coding-card[data-state="error"] .coding-live-pill {
+  background-color: var(--pink);
+}
+
+.coding-card-bar--leetcode .coding-live-pill {
+  background-color: var(--white);
+}
+
+/* Per-Card Identities */
+.coding-card--github {
+  background-color: var(--white);
+  color: var(--ink);
+}
+
+.coding-card--leetcode {
+  background-color: var(--white);
+  color: var(--ink);
+}
+
+.coding-card--codechef {
+  background-color: var(--lavender);
+  color: var(--ink);
+}
+
+.coding-card--gfg {
+  background-color: var(--mint);
+  color: var(--ink);
+}
+
+/* ─── Skeleton Loading & State Handling ────────────────────────────────────── */
 .coding-card[data-state="loading"] .skel {
   background: linear-gradient(
     90deg,
@@ -75,15 +148,28 @@
     var(--paper-alt) 75%
   );
   background-size: 200% 100%;
-  animation: skeleton-pulse 1.5s ease infinite;
-  border-radius: 8px;
+  animation: skeleton-pulse 1.35s ease infinite;
+  border-radius: 6px;
   color: transparent !important;
+  border-color: transparent;
   user-select: none;
   pointer-events: none;
 }
 
-.coding-card[data-state="loading"] .live-data {
-  opacity: 0;
+.coding-card--leetcode[data-state="loading"] .skel {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 228, 92, 0.38) 25%,
+    rgba(255, 101, 47, 0.42) 50%,
+    rgba(255, 228, 92, 0.38) 75%
+  );
+  background-size: 200% 100%;
+}
+
+.coding-card[data-state="loading"] .skel-ring .lc-ring-track {
+  stroke: var(--lavender);
+  opacity: 0.45;
+  animation: ring-pulse 1.4s ease-in-out infinite;
 }
 
 .coding-card[data-state="loaded"] .skel {
@@ -91,30 +177,32 @@
   animation: none;
 }
 
-.coding-card[data-state="loaded"] .live-data {
-  opacity: 1;
-  transition: opacity 0.25s ease;
-}
-
 .coding-card[data-state="error"] .live-data {
   display: none;
 }
 
 .coding-card[data-state="error"] .error-fallback {
-  display: flex !important;
+  display: flex;
 }
 
 .error-fallback {
   display: none;
   align-items: center;
-  gap: 0.5rem;
-  color: var(--ink-muted);
-  font-size: 0.82rem;
-  font-weight: 600;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  background-color: var(--paper-alt);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.9rem;
+  margin-bottom: 1rem;
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: var(--font-weight-semibold);
 }
 
 .error-fallback a {
-  color: var(--primary) !important;
+  color: var(--primary);
+  font-weight: var(--font-weight-bold);
   text-decoration: underline;
 }
 
@@ -123,53 +211,76 @@
   100% { background-position: -200% 0; }
 }
 
-/* ─── GITHUB CARD ─────────────────────────────────────────────────────────────── */
-.github-col {
-  grid-area: github;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+@keyframes ring-pulse {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 0.75; }
 }
 
+/* ─── GitHub Card ──────────────────────────────────────────────────────────── */
 .gh-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-bottom: 1.15rem;
 }
 
 .gh-identity {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.8rem;
+  min-width: 0;
 }
 
-.gh-icon {
-  width: 40px;
-  height: 40px;
-  background: var(--yellow);
-  border: 2px solid var(--ink);
+.gh-avatar-frame {
+  width: 48px;
+  height: 48px;
   border-radius: var(--radius-sm);
-  box-shadow: 2px 2px 0 var(--ink);
+  border: 2.5px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  background-color: var(--paper-alt);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--ink);
+  overflow: hidden;
   flex-shrink: 0;
 }
 
+.gh-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gh-avatar-img[hidden] {
+  display: none;
+}
+
+.gh-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+}
+
 .gh-icon svg {
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   fill: currentColor;
+}
+
+.gh-identity-text {
+  min-width: 0;
 }
 
 .gh-username {
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 1.1rem;
   color: var(--ink);
-  line-height: 1.2;
+  line-height: 1.15;
+  display: block;
 }
 
 .gh-username-tag {
@@ -177,123 +288,157 @@
   font-size: 0.72rem;
   color: var(--ink-muted);
   display: block;
-  font-weight: 500;
+  font-weight: var(--font-weight-semibold);
 }
 
-.gh-profile-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.75rem;
-  font-weight: 700;
+.gh-bio {
+  margin: 0.25rem 0 0;
+  font-size: 0.76rem;
+  line-height: 1.4;
+  color: var(--ink-muted);
+}
+
+.gh-profile-btn {
+  background-color: var(--ink);
+  color: var(--white);
+  border-color: var(--ink);
+  box-shadow: 3px 3px 0 var(--orange);
+  padding: 0.55rem 0.95rem;
+  font-size: 0.76rem;
+}
+
+.gh-profile-btn:hover {
+  background-color: var(--yellow);
   color: var(--ink);
-  background: var(--yellow);
-  text-decoration: none;
-  border: 2px solid var(--ink);
-  border-radius: var(--radius-full);
-  box-shadow: 2px 2px 0 var(--ink);
-  padding: 0.4rem 0.85rem;
-  transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
-  flex-shrink: 0;
-}
-
-.gh-profile-link:hover {
-  background: var(--orange);
-  transform: translate(-2px, -2px);
   box-shadow: 4px 4px 0 var(--ink);
-}
-
-.gh-profile-link svg {
-  width: 11px;
-  height: 11px;
 }
 
 /* GitHub Stats Row */
 .gh-stats-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.75rem;
-  margin-bottom: 1.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 1.15rem;
 }
 
 .gh-stat {
-  background: var(--paper-alt);
+  background-color: var(--paper-alt);
   border: 2px solid var(--ink);
   border-radius: var(--radius-sm);
-  padding: 0.875rem 0.75rem;
+  box-shadow: 3px 3px 0 var(--ink);
+  padding: 0.8rem 0.55rem;
   text-align: center;
 }
 
 .gh-stat-number {
   display: block;
   font-family: var(--font-display);
-  font-size: 1.35rem;
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
   color: var(--ink);
   font-variant-numeric: tabular-nums;
-  min-height: 1.8rem;
+  line-height: 1.2;
+  min-height: 1.5rem;
 }
 
 .gh-stat-number.skel {
-  width: 2.5rem;
-  height: 1.4rem;
-  margin: 0 auto 0.2rem;
+  width: 2.8rem;
+  height: 1.45rem;
+  margin: 0 auto 0.25rem;
 }
 
 .gh-stat-label {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   color: var(--ink-muted);
   text-transform: uppercase;
-  letter-spacing: 0.07em;
-  font-weight: 700;
+  letter-spacing: 0.06em;
+  font-weight: var(--font-weight-bold);
 }
 
-/* Contribution Graph */
+/* Contribution Heatmap */
 .gh-graph-area {
-  background: var(--paper-alt);
+  background-color: var(--paper-alt);
   border: 2px solid var(--ink);
   border-radius: var(--radius-sm);
-  padding: 1rem;
-  margin-bottom: 1.25rem;
+  padding: 0.85rem;
+  margin-bottom: 1.15rem;
+  min-width: 0;
+  width: 100%;
+}
+
+.gh-graph-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
 }
 
 .gh-graph-label {
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   text-transform: uppercase;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
   color: var(--ink);
-  margin-bottom: 0.75rem;
+  margin: 0;
+}
+
+.gh-graph-handle {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--ink-muted);
+}
+
+.gh-graph-scroll {
+  overflow-x: auto;
+  border-radius: 6px;
+  max-width: 100%;
 }
 
 .gh-graph-img {
   width: 100%;
+  min-width: 440px;
   height: auto;
   display: block;
-  border-radius: 10px;
+  border-radius: 6px;
 }
 
-/* Project Repos List */
+.gh-chart-fallback {
+  margin: 0.35rem 0 0;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  font-weight: var(--font-weight-semibold);
+}
+
+.gh-chart-fallback a {
+  color: var(--primary);
+  font-weight: var(--font-weight-bold);
+  text-decoration: underline;
+}
+
+/* Featured Repositories */
 .gh-repos-section {
   border-top: 2px solid var(--ink);
-  padding-top: 1.25rem;
+  padding-top: 1.05rem;
+  margin-top: auto;
 }
 
 .gh-repos-label {
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.09em;
   color: var(--ink-muted);
-  margin-bottom: 0.875rem;
+  margin-bottom: 0.75rem;
 }
 
 .gh-repo-list {
   display: flex;
   flex-direction: column;
-  gap: 0.625rem;
+  gap: 0.6rem;
   list-style: none;
   padding: 0;
   margin: 0;
@@ -304,55 +449,71 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.65rem 0.9rem;
-  background: var(--paper-alt);
+  padding: 0.65rem 0.85rem;
+  background-color: var(--paper-alt);
   border: 2px solid var(--ink);
   border-radius: var(--radius-sm);
-  transition: background-color var(--transition-fast), transform var(--transition-fast);
+  transition: background-color 160ms ease, transform 160ms ease;
 }
 
 .gh-repo-item:hover {
-  background: var(--lavender);
+  background-color: var(--yellow);
   transform: translate(-1px, -1px);
 }
 
-.gh-repo-name {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--ink);
-  flex: 1;
+.gh-repo-main {
   min-width: 0;
+  flex: 1;
+}
+
+.gh-repo-name {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--ink);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+.gh-repo-sub {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gh-repo-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
 .gh-repo-lang {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.67rem;
   color: var(--ink);
-  background: var(--yellow);
-  padding: 0.15rem 0.55rem;
+  background-color: var(--white);
+  padding: 0.16rem 0.55rem;
   border-radius: var(--radius-full);
   border: 1.5px solid var(--ink);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   white-space: nowrap;
 }
 
 .gh-repo-link {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--primary);
+  gap: 0.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: var(--font-weight-bold);
+  color: var(--ink);
   text-decoration: underline;
   white-space: nowrap;
-  transition: color var(--transition-fast);
-}
-
-.gh-repo-link:hover {
-  color: var(--primary-dark);
 }
 
 .gh-repo-link svg {
@@ -360,268 +521,398 @@
   height: 12px;
 }
 
-/* ─── PLATFORM CARDS ──────────────────────────────────────────────────────────── */
-.platforms-col {
-  grid-area: platforms;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.platform-card-inner {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-}
-
+/* ─── LeetCode Card (Orange & Yellow Identity) ─────────────────────────────── */
 .platform-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.platform-header--compact {
+  margin-bottom: 0.8rem;
 }
 
 .platform-identity {
   display: flex;
   align-items: center;
   gap: 0.75rem;
+  min-width: 0;
 }
 
 .platform-logo {
-  width: 38px;
-  height: 38px;
+  width: 42px;
+  height: 42px;
   border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  font-family: var(--font-display);
-  font-size: 0.85rem;
   color: var(--ink);
   border: 2px solid var(--ink);
-  box-shadow: 2px 2px 0 var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
 }
 
-.platform-logo--lc { background: var(--yellow); }
-.platform-logo--cc { background: var(--lavender); }
-.platform-logo--gfg { background: var(--mint); }
+.platform-logo--lc {
+  background: linear-gradient(135deg, var(--yellow) 0%, var(--orange) 100%);
+}
+
+.platform-logo--cc {
+  background-color: var(--white);
+}
+
+.platform-logo--gfg {
+  background-color: var(--white);
+}
 
 .platform-name {
+  display: block;
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: var(--ink);
-  line-height: 1.2;
+  line-height: 1.15;
 }
 
 .platform-username {
   font-size: 0.72rem;
   color: var(--ink-muted);
   display: block;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   font-family: var(--font-mono);
 }
 
-.platform-view-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--ink);
-  background: var(--white);
-  text-decoration: none;
-  border: 2px solid var(--ink);
+.platform-badge-tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: var(--font-weight-bold);
+  padding: 0.18rem 0.55rem;
   border-radius: var(--radius-full);
-  box-shadow: 2px 2px 0 var(--ink);
-  padding: 0.35rem 0.75rem;
-  transition: background-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
-  flex-shrink: 0;
+  border: 2px solid var(--ink);
+  background-color: var(--white);
+  color: var(--ink);
+  white-space: nowrap;
 }
 
-.platform-view-link:hover {
-  background: var(--mint);
-  transform: translate(-2px, -2px);
-  box-shadow: 4px 4px 0 var(--ink);
+.platform-view-link {
+  background-color: var(--white);
+  color: var(--ink);
+  border-color: var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  padding: 0.45rem 0.85rem;
+  font-size: 0.74rem;
+}
+
+.coding-card--leetcode .platform-view-link {
+  background-color: var(--yellow);
+}
+
+.coding-card--leetcode .platform-view-link:hover {
+  background-color: var(--orange);
+}
+
+.coding-card--codechef .platform-view-link:hover,
+.coding-card--gfg .platform-view-link:hover {
+  background-color: var(--yellow);
 }
 
 .platform-view-link svg {
-  width: 10px;
-  height: 10px;
+  width: 11px;
+  height: 11px;
 }
 
-/* Stats Grid within platform cards */
-.platform-stats-grid {
+/* LeetCode Overview: Ring + 4 Stat Cards */
+.lc-overview {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.625rem;
-  margin-bottom: 1rem;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.1rem;
 }
 
-.platform-stats-grid--3 {
-  grid-template-columns: repeat(3, 1fr);
+@media (min-width: 520px) {
+  .lc-overview {
+    grid-template-columns: 126px minmax(0, 1fr);
+  }
+}
+
+.lc-ring-wrap {
+  position: relative;
+  width: 124px;
+  height: 124px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--paper-alt);
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-full);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.lc-ring-svg {
+  transform: rotate(-90deg);
+  display: block;
+}
+
+.lc-ring-track {
+  fill: none;
+  stroke: rgba(16, 16, 32, 0.12);
+  stroke-width: 11;
+}
+
+.lc-ring-seg {
+  fill: none;
+  stroke-width: 11;
+  stroke-linecap: butt;
+  stroke-dasharray: 0 289.03;
+  stroke-dashoffset: 0;
+  transition: stroke-dasharray 650ms cubic-bezier(0.22, 1, 0.36, 1), stroke-dashoffset 650ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lc-ring-seg--easy { stroke: var(--mint); }
+.lc-ring-seg--medium { stroke: var(--yellow); }
+.lc-ring-seg--hard { stroke: var(--orange); }
+
+.lc-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.lc-ring-total {
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  min-width: 2.2rem;
+  min-height: 1.4rem;
+  text-align: center;
+}
+
+.lc-ring-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.lc-breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
 }
 
 .platform-stat {
-  background: var(--paper-alt);
+  background-color: var(--paper-alt);
   border: 2px solid var(--ink);
   border-radius: var(--radius-sm);
-  padding: 0.75rem 0.65rem;
+  box-shadow: 2px 2px 0 var(--ink);
+  padding: 0.65rem 0.6rem;
   text-align: center;
 }
+
+.platform-stat--easy { border-left: 5px solid var(--mint); }
+.platform-stat--medium { border-left: 5px solid var(--yellow); }
+.platform-stat--hard { border-left: 5px solid var(--orange); }
+.platform-stat--rank { background-color: var(--yellow); }
 
 .platform-stat-num {
   display: block;
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
-  min-height: 1.6rem;
+  line-height: 1.15;
+  min-height: 1.4rem;
+}
+
+.platform-stat-num--sm {
+  font-size: 0.98rem;
+  padding-top: 0.14rem;
 }
 
 .platform-stat-num.skel {
-  width: 2rem;
+  width: 2.5rem;
   height: 1.2rem;
   margin: 0 auto 0.2rem;
 }
 
 .platform-stat-label {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.64rem;
   color: var(--ink-muted);
   text-transform: uppercase;
-  letter-spacing: 0.07em;
-  font-weight: 700;
-  line-height: 1.3;
+  letter-spacing: 0.06em;
+  font-weight: var(--font-weight-bold);
 }
 
-/* Recent Submission */
+.platform-stat--rank .platform-stat-label {
+  color: var(--ink);
+}
+
+/* Recent Submission Row */
 .platform-recent {
   border-top: 2px solid var(--ink);
-  padding-top: 0.875rem;
+  padding-top: 0.85rem;
   display: flex;
-  align-items: flex-start;
-  gap: 0.625rem;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: auto;
 }
 
 .platform-recent-label {
   font-family: var(--font-mono);
   font-size: 0.65rem;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: var(--primary);
+  color: var(--ink);
+  background-color: var(--orange);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-xs);
+  padding: 0.12rem 0.45rem;
   white-space: nowrap;
-  padding-top: 0.1rem;
+}
+
+.platform-recent-main {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  min-width: 0;
+  flex: 1;
 }
 
 .platform-recent-value {
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   color: var(--ink);
-  font-weight: 600;
+  font-weight: var(--font-weight-bold);
 }
 
 .platform-recent-value.skel {
-  width: 100%;
+  display: inline-block;
+  width: 140px;
   height: 1rem;
 }
 
 .platform-lang-tag {
   display: inline-block;
-  margin-left: 0.35rem;
   font-size: 0.65rem;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   font-family: var(--font-mono);
   color: var(--ink);
-  background: var(--lavender);
+  background-color: var(--yellow);
   border: 1.5px solid var(--ink);
   border-radius: var(--radius-full);
-  padding: 0.05rem 0.45rem;
-  vertical-align: middle;
+  padding: 0.08rem 0.5rem;
 }
 
-/* Fallback card state (CodeChef, GFG — no live API) */
+.platform-lang-tag[hidden] {
+  display: none;
+}
+
+/* ─── CodeChef & GeeksforGeeks Compact Colourful Cards ───────────────────────── */
+.coding-card--codechef .platform-username,
+.coding-card--gfg .platform-username {
+  color: var(--ink);
+  opacity: 0.82;
+}
+
 .platform-no-api-note {
-  font-size: 0.8rem;
-  color: var(--ink-muted);
-  line-height: 1.5;
+  font-size: 0.78rem;
+  color: var(--ink);
+  line-height: 1.55;
   margin-bottom: 1rem;
   flex: 1;
 }
 
 .platform-cta-area {
   border-top: 2px solid var(--ink);
-  padding-top: 0.875rem;
+  padding-top: 0.8rem;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
 }
 
-.platform-cta-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--primary);
-  text-decoration: underline;
-  transition: color var(--transition-fast);
+.platform-cta-area .platform-view-link {
+  width: 100%;
+  justify-content: space-between;
 }
 
-.platform-cta-link:hover {
-  color: var(--primary-dark);
+/* ─── Motion Reveal & Reduced Motion ───────────────────────────────────────── */
+.coding-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.platform-cta-link svg {
-  width: 12px;
-  height: 12px;
+.coding-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
 }
 
-.platform-focus-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--ink);
-  background: var(--mint);
-  border: 2px solid var(--ink);
-  border-radius: var(--radius-full);
-  padding: 0.3rem 0.8rem;
-  margin-bottom: 1rem;
-  width: fit-content;
+@media (prefers-reduced-motion: reduce) {
+  .coding-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .coding-card:hover {
+    transform: none !important;
+  }
+
+  .lc-ring-seg,
+  .coding-card[data-state="loading"] .skel,
+  .coding-card[data-state="loading"] .skel-ring .lc-ring-track {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
-.platform-focus-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--orange);
-  border: 1.5px solid var(--ink);
-  flex-shrink: 0;
-}
-
-/* ─── Responsive ─────────────────────────────────────────────────────────────── */
+/* ─── Responsive Tweaks (320px–540px) ──────────────────────────────────────── */
 @media (max-width: 540px) {
   .coding-card {
-    padding: 1.125rem;
+    padding: 1.1rem;
   }
 
-  .gh-stats-row,
-  .platform-stats-grid--3 {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.5rem;
+  .coding-card-bar {
+    margin: -1.1rem -1.1rem 1rem;
+    padding: 0.5rem 1.1rem;
   }
 
-  .platform-stats-grid {
-    grid-template-columns: repeat(2, 1fr);
+  .gh-stats-row {
+    gap: 0.45rem;
   }
 
-  .gh-stat-number {
-    font-size: 1.1rem;
+  .gh-stat {
+    padding: 0.65rem 0.35rem;
   }
 
-  .platform-stat-num {
-    font-size: 1.05rem;
+  .gh-repo-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .gh-repo-main {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .gh-repo-meta {
+    width: 100%;
+    justify-content: space-between;
   }
 }
